@@ -427,8 +427,8 @@ const TurnBack: React.FC<{t: number}> = ({t}) => {
   if (t < a || t > b + 0.05) return null;
   const o = pt(t, b - 0.3, b, ease.in);
   return (
-    <div style={{position: 'absolute', left: 0, right: 0, top: 560, display: 'flex', justifyContent: 'center', opacity: 1 - o, transform: `scale(${1 + 0.05 * pt(t, a, b, (x) => x)})`}}>
-      <Rise t={t} at={a} text="NEURACHAT" stagger={0.035} style={{fontFamily: ANTON, fontSize: 250, lineHeight: 1.05, background: `linear-gradient(180deg, ${WA} 0%, ${WA_D} 100%)`, WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent'}} />
+    <div style={{position: 'absolute', left: 0, right: 0, top: 650, display: 'flex', justifyContent: 'center', opacity: 1 - o, transform: `scale(${1 + 0.05 * pt(t, a, b, (x) => x)})`}}>
+      <Rise t={t} at={a} text="NEURACHAT" stagger={0.035} style={{fontFamily: ANTON, fontSize: 205, lineHeight: 1.05, background: `linear-gradient(180deg, ${WA} 0%, ${WA_D} 100%)`, WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent'}} />
     </div>
   );
 };
@@ -441,10 +441,10 @@ const TurnFront: React.FC<{t: number}> = ({t}) => {
   return (
     <>
       <AbsoluteFill style={{background: 'white', opacity: flash * 0.85}} />
-      <div style={{position: 'absolute', left: 540 - 85, top: 300, perspective: 900, opacity: m1(lg * 2) * (1 - pt(t, b - 0.3, b, ease.in))}}>
+      <div style={{position: 'absolute', left: 540 - 85, top: 360, perspective: 900, opacity: m1(lg * 2) * (1 - pt(t, b - 0.3, b, ease.in))}}>
         <div style={{transform: `rotateY(${(1 - lg) * 180 + Math.sin(t * 1.5) * 10}deg) translateY(${Math.sin(t * 2) * 6}px)`}}><Tile logo="brand/nc-logo.png" s={170} dark /></div>
       </div>
-      <div style={{position: 'absolute', left: 0, right: 0, top: 500, display: 'flex', justifyContent: 'center', opacity: imp * (1 - pt(t, b - 0.3, b, ease.in)), transform: `translateY(${(1 - imp) * 20}px)`}}>
+      <div style={{position: 'absolute', left: 0, right: 0, top: 560, display: 'flex', justifyContent: 'center', opacity: imp * (1 - pt(t, b - 0.3, b, ease.in)), transform: `translateY(${(1 - imp) * 20}px)`}}>
         <div style={{display: 'flex', alignItems: 'center', gap: 12, padding: '10px 24px 10px 12px', borderRadius: 999, ...darkGlass}}>
           <Ico n="check_mark_button" s={44} />
           <span style={{fontFamily: SANS, fontWeight: 700, fontSize: 30, color: 'white'}}>Implemented at the salon</span>
