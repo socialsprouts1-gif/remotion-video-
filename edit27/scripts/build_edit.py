@@ -6,7 +6,7 @@ import json, os, re, subprocess
 import numpy as np
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-FPS, END_CARD = 30, 2.6
+FPS, END_CARD = 30, 3.4
 SRC = os.path.join(ROOT, "public", "audio", "voice.wav")
 D = json.load(open(os.path.join(ROOT, "src", "segs.json")))
 words, S = D["words"], D["syl"]

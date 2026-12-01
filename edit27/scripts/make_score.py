@@ -227,112 +227,108 @@ def glitch(d=0.2):
     return np.round(x * 3) / 3 * (np.sin(2 * np.pi * 31 * t) > 0) * np.exp(-t / (d / 2.5))
 
 
-# ---- music: modern tech groove in A minor, 118 bpm, low under the voice; lifts in the full-graphic scenes
-BEAT = 60 / 118
+# ---- music: warm, uplifting groove in C major, 100 bpm, low under the voice
+BEAT = 60 / 100
 BAR = 4 * BEAT
-chords = [([57, 60, 64], 33), ([53, 57, 60], 29), ([48, 52, 55], 36), ([55, 59, 62], 31)]
-arp = [0, 2, 1, 2, 0, 2, 1, 2]
-lift = [(0, W[13] - 0.1), (W[62] - 0.1, W[72] - 0.1), (W[102] - 0.1, W[116] - 0.1)]
-danger = (W[42] - 0.1, W[72] - 0.1)
+chords = [([60, 64, 67, 71], 36), ([57, 60, 64, 67], 33), ([53, 57, 60, 64], 29), ([55, 59, 62, 65], 31)]
+arp = [0, 2, 1, 3, 0, 2, 1, 2]
+lift = [(W[72] - 0.1, W[88] - 0.1), (W[109] - 0.1, SPEECH)]
+low = (W[60] - 0.1, W[72] - 0.1)
 nb = int(SPEECH / BAR) + 1
 for k in range(nb):
     t0 = k * BAR
     if t0 > SPEECH - 0.2:
         break
     notes, root = chords[k % 4]
-    place(pad(notes, BAR + 0.4, attack=0.25, release=0.8, harm=4), t0, gain=0.028, verb=0.5)
-    place(pluck(root, 0.45, 0.2), t0, gain=0.08)
-    place(pluck(root + 12, 0.25, 0.2), t0 + BEAT * 1.5, gain=0.04)
-    place(pluck(root, 0.3, 0.2), t0 + BEAT * 2.5, gain=0.06)
-    for s in range(8):
-        ts = t0 + s * BEAT / 2
+    dg = low[0] <= t0 < low[1]
+    place(pad(notes, BAR + 0.4, attack=0.3, release=0.9, harm=4), t0, gain=0.03, verb=0.6)
+    place(ep(notes[:3], BAR * 0.9), t0, gain=0.02, verb=0.4)
+    place(pluck(root, 0.5, 0.15), t0, gain=0.075)
+    place(pluck(root, 0.3, 0.15), t0 + BEAT * 2.5, gain=0.05)
+    for s_ in range(8):
+        ts = t0 + s_ * BEAT / 2
         if ts > SPEECH - 0.2:
             break
-        up = any(a <= ts < b for a, b in lift)
-        dg = danger[0] <= ts < danger[1]
-        note = notes[arp[s]] + (12 if not dg else 0)
-        place(pluck(note, 0.12, 0.7), ts, gain=0.018 * (1.5 if up else 1), pan=-0.4 if s % 2 else 0.4, verb=0.35)
-        if s % 2 == 0:
-            place(kick(0.5), ts, gain=0.055 if up else 0.035)
+        up = any(a_ <= ts < b_ for a_, b_ in lift)
+        if not dg:
+            place(pluck(notes[arp[s_]] + 12, 0.14, 0.5), ts, gain=0.016 * (1.4 if up else 1), pan=-0.35 if s_ % 2 else 0.35, verb=0.4)
+        if s_ % 4 == 0:
+            place(kick(0.45), ts, gain=0.05 if up else 0.032)
+        elif s_ % 2 == 0:
+            place(fft_band(rng.standard_normal(int(0.12 * SR)), 1200, 8000) * np.exp(-tax(0.12) / 0.035), ts, gain=0.03 if up else 0.018)
         else:
-            place(hat(), ts, gain=0.03, pan=0.2)
-        if s in (2, 6):
-            place(fft_band(rng.standard_normal(int(0.12 * SR)), 900, 7000) * np.exp(-tax(0.12) / 0.03), ts, gain=0.035 if up else 0.02)
+            place(hat(), ts, gain=0.022, pan=0.2)
 
 def pop(t0, g=0.07, upd=True):
     place(bubble(upd), t0, gain=g)
     place(thud(0.08), t0, gain=g * 0.8)
 
-def stamp(t0, g=0.16):
-    place(impact(0.8, 1.4), t0, gain=g, verb=0.4)
-    place(thud(0.15), t0, gain=0.12)
+def swoosh(t0, g=0.07, down=False):
+    if down:
+        place(whoosh(0.4, 6000, 500, 0.5), t0 - 0.4, gain=g)
+    else:
+        place(whoosh(0.35, 500, 7000, 0.8), t0 - 0.35, gain=g)
 
-# intro: hits on 2026 / marketing / enough nahi
-place(impact(0.9, 1.6), W[0] - 0.05, gain=0.14, verb=0.4)
-place(whoosh(0.3, 600, 8000, 0.85), W[2] - 0.32, gain=0.07)
-place(whoosh(0.3, 500, 8000, 0.85), W[7] - 0.35, gain=0.09)
-place(impact(0.6, 1.0), W[8] - 0.06, gain=0.1)
-place(glitch(0.22), W[10] - 0.04, gain=0.06)
-stamp(W[11] - 0.05, 0.12)
-# into the split
-place(whoosh(0.35, 6000, 500, 0.5), W[13] - 0.4, gain=0.08)
-place(whoosh(0.3, 500, 7000, 0.8), W[16] - 0.35, gain=0.07, pan=-0.4)
-pop(W[17] - 0.06, 0.06)
-for i in range(6):
-    place(blip(1300 + i * 120, 0.03), W[21] - 0.08 + i * 0.06, gain=0.03)
+# hook: soft hit + star chimes
+place(impact(0.6, 1.4), 0.0, gain=0.09, verb=0.5)
+for i in range(5):
+    place(bell(84 + [0, 2, 4, 7, 9][i], 0.3), 0.3 + i * 0.09, gain=0.03, verb=0.5)
+swoosh(W[5] - 0.1, 0.05)
+# NeuraChat + WhatsApp + automation
+swoosh(W[19] - 0.15, 0.07)
+pop(W[19] - 0.05, 0.06)
+pop(W[21] - 0.05, 0.05)
+pop(W[22] - 0.0, 0.05, False)
+for i in range(5):
+    place(bell(88 + [0, 2, 4, 7, 9][i], 0.25), W[33] - 0.1 + i * 0.09, gain=0.025, verb=0.5)
+# into the card: inbox
+swoosh(10.45, 0.08)
+for i in range(7):
+    place(ping(1400, 1100), 10.95 + i * 0.5 + (1.6 if i > 3 else 0), gain=0.03, pan=(i % 3 - 1) * 0.4)
+for i in (47, 52, 58):
+    place(tick(), W[i] - 0.1, gain=0.05)
+    place(blip(1600, 0.04), W[i] - 0.08, gain=0.03)
+# problem: notification pile-up, then the hourglass
+swoosh(19.75, 0.07)
 for i in range(8):
-    place(blip(900 + i * 90, 0.03), W[26] - 0.1 + i * 0.12, gain=0.03, pan=(i / 4 - 1))
-# something missing
-place(whoosh(0.3, 5000, 700, 0.6), W[34] - 0.3, gain=0.06)
-pop(W[37] - 0.06, 0.07)
-pop(W[38] - 0.06, 0.06, False)
-# the inbox
-place(whoosh(0.35, 500, 7000, 0.8), W[42] - 0.4, gain=0.08)
-for i in (43, 45, 47):
-    place(ping(1400, 1100), W[i] - 0.05, gain=0.035)
-place(ding(), W[55] - 0.06, gain=0.04)
-t = W[57] - 0.05
-while t < W[59] + 0.2:
-    place(tick(), t, gain=0.025)
-    t += 0.05
-stamp(W[60] - 0.06, 0.18)
-# customers lost
-place(whoosh(0.4, 6000, 400, 0.5), W[62] - 0.4, gain=0.07)
-for i in range(24):
-    place(blip(1100 - (i % 6) * 60, 0.03), W[62] + 0.15 + i * 0.025, gain=0.02)
-place(riser(0.9, 300, 4000), W[68] - 1.0, gain=0.04)
-stamp(W[68] - 0.08, 0.2)
-for i in range(10):
-    place(bubble(False), W[68] + 0.1 + i * 0.12, gain=0.03, pan=rnd(i) * 2 - 1)
-# marketing + automation
-place(whoosh(0.35, 500, 7000, 0.8), W[72] - 0.4, gain=0.08)
-pop(W[73] - 0.08, 0.07)
-place(thud(0.1), W[75] - 0.08, gain=0.08)
-place(impact(0.6, 1.2), W[78] - 0.08, gain=0.1, verb=0.4)
-place(bell(81, 0.5), W[81] - 0.05, gain=0.04, verb=0.5)
-# AI agent steps
-for n, i in enumerate((84, 90, 94, 98)):
-    place(whoosh(0.22, 600, 7000, 0.85), W[i] - 0.3, gain=0.06, pan=0.3)
-    place(bell(76 + [0, 3, 7, 10][n], 0.35), W[i] - 0.08, gain=0.04, verb=0.5)
-    place(ding(), W[i] + 0.25, gain=0.03)
-# the truth
-place(whoosh(0.4, 6000, 500, 0.5), W[102] - 0.4, gain=0.07)
-place(impact(0.7, 1.2), W[106] - 0.08, gain=0.12)
-place(riser(1.2, 200, 6000), W[113] - 1.2, gain=0.05)
-place(impact(1.0, 2.0), W[113] - 0.08, gain=0.2, verb=0.5)
-for i in range(4):
-    pop(W[113] + 0.1 + i * 0.08, 0.04)
-# DM + guide
-place(whoosh(0.35, 500, 7000, 0.8), W[116] - 0.4, gain=0.07)
-for i in range(8):
-    place(keyclick(), W[122] - 0.05 + i * 0.06, gain=0.06)
-place(ping(1500, 1900), W[124] - 0.06, gain=0.05)
-pop(W[130] - 0.08, 0.06)
-# follow
-place(impact(0.6, 1.2), W[135] - 0.1, gain=0.1, verb=0.4)
-place(ding(), W[137] - 0.05, gain=0.06)
-place(impact(0.8, 2.4), SPEECH, gain=0.15, verb=0.5)
-place(pad([57, 64, 69, 72], TL["endCard"], attack=0.05, release=1.0, harm=4), SPEECH, gain=0.05, verb=0.7)
+    place(ping(1500 + (i % 3) * 120, 1150), W[60] + i * 0.24, gain=0.025, pan=(i % 2 - 0.5))
+place(thud(0.12), W[64] - 0.1, gain=0.06)
+place(riser(0.8, 300, 3000), W[68] - 0.85, gain=0.03)
+place(impact(0.7, 1.2), W[68] - 0.1, gain=0.11, verb=0.4)
+t = W[68]
+while t < 23.6:
+    place(tick(t * 10 % 2 < 1), t, gain=0.02)
+    t += 0.25
+# Lekin NeuraChat: the turn
+place(riser(1.0, 200, 5000), 23.78 - 1.0, gain=0.035)
+swoosh(23.85, 0.08)
+place(impact(0.8, 1.8), 24.0, gain=0.12, verb=0.5)
+pop(W[74] - 0.05, 0.05)
+place(whoosh(0.3, 400, 4000, 0.7), W[78] - 0.3, gain=0.04)
+place(ding(), W[80] - 0.05, gain=0.04)
+pop(W[82] - 0.05, 0.06)
+pop(W[84] - 0.05, 0.06)
+# auto reply
+pop(29.7, 0.05)
+place(ping(1300, 1700), W[91] - 0.05, gain=0.05)
+for i in range(3):
+    place(tick(), W[93] - 0.1 + i * 0.12, gain=0.035)
+# gains
+swoosh(32.45, 0.07)
+for n, at in enumerate((32.75, W[97] - 0.1, W[102] - 0.1)):
+    place(bell(79 + [0, 4, 7][n], 0.35), at + 0.15, gain=0.04, verb=0.5)
+    place(thud(0.08), at, gain=0.05)
+place(whoosh(0.5, 3000, 400, 0.4), W[106] - 0.15, gain=0.04)
+# verdict
+place(impact(0.6, 1.6), W[109] - 0.1, gain=0.08, verb=0.5)
+for i in range(5):
+    place(bell(84 + [0, 2, 4, 7, 9][i], 0.35), W[110] + i * 0.09, gain=0.03, verb=0.6)
+place(bell(91, 0.6), W[121] - 0.05, gain=0.04, verb=0.6)
+# end card
+swoosh(SPEECH, 0.07)
+place(impact(0.8, 2.4), SPEECH + 0.3, gain=0.12, verb=0.5)
+place(pad([60, 64, 67, 72], TL["endCard"], attack=0.05, release=1.0, harm=4), SPEECH, gain=0.05, verb=0.7)
+pop(SPEECH + 0.9, 0.06)
 
 # ------------------------------------------------------------------ room + master
 def ir(d=3.2):

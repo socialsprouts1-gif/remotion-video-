@@ -2,7 +2,7 @@
 """speech_pieces.txt -> src/segs.json (words, rough syllable weights, word ranges per piece)."""
 import json, os, re
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-SPECIAL = {"2026": 5, "AI": 2, "AI-related": 5, "WhatsApp": 2, "follow-up": 3}
+SPECIAL = {"WhatsApp": 2, "NeuraChat": 3, "kabhi-kabhi": 4, "time-consuming": 4, "enquiries": 4, "automation": 4, "efficiently": 4, "organised": 3}
 def syl(w):
     k = re.sub(r'[^\w-]', '', w)
     if k in SPECIAL: return SPECIAL[k]
