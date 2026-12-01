@@ -1,0 +1,14 @@
+0.31 3.30 | Claude Code ke liye har mahine paise de rahe ho? Shayad zaroorat nahi hai.
+3.78 7.81 | Dekho, Claude Code ek gaadi ki body jaisa hai, aur engine aapka AI model hai,
+8.32 11.13 | jo aap khud badal sakte ho. Toh maine test kiye nau alag setups,
+11.67 12.37 | same paanch kaam.
+12.85 15.70 | Aur aap teen tareekon se Claude Code free mein chala sakte ho,
+16.00 17.45 | aur results sunke shock ho jaoge.
+17.97 21.23 | Pehla, OpenCode, ek free tool jiske andar aapko free models milenge,
+21.91 25.85 | aur score sunke aap hairaan ho jaoge, mere Claude Code se bhi zyada achhe results de raha hai.
+26.51 30.51 | Doosra, aap Claude Code ke andar DeepSeek use kar sakte ho, jiski accuracy 97 percent aa rahi hai,
+31.57 34.15 | aur mere paanchon kaam ka total sirf paanch rupaye aaya hai.
+34.83 37.21 | Aur teesra, aap apne laptop pe local model chala sakte ho.
+38.02 40.58 | Bas yeh thoda accuracy mein lack karega, aur aapko bugs dekhne padenge.
+41.67 46.48 | Sach bataun, main abhi bhi paid subscription use karta hoon, par agar aapka budget tight hai, toh free mein bhi kaam chal jaayega.
+46.81 51.65 | Comment karo DETAILS, main poora setup aapko DM kar doonga, aur aise content ke liye follow karo Neura Talks.
