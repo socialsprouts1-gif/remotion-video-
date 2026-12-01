@@ -1,0 +1,11 @@
+Bhai, aaj hai WhatsApp automation seekhne ka Day 6.
+Aaj seekhenge WhatsApp pe payment lena.
+Abhi kya hota hai? Customer bolta hai, "UPI number bhejo". Phir screenshot maango, aur match karo.
+Ab booking confirm hote hi, system khud payment link bhejega.
+Customer UPI se ek tap mein pay karega.
+Payment hote hi, receipt WhatsApp par, aur Google Sheet mein "Paid" mark.
+Aur agar pay nahi kiya? Toh ek din baad automatic reminder.
+Matlab payment ke peeche bhaagna band.
+Kal, Day 7 mein, hum Google reviews automate karenge.
+Day 6 ka free guide chahiye? Comment karo "GUIDE", main DM mein bhej dunga.
+Video save karo, aur follow kar lo, varna Day 7 miss ho jayega!
