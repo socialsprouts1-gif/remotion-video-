@@ -232,7 +232,7 @@ BEAT = 60 / 100
 BAR = 4 * BEAT
 chords = [([60, 64, 67, 71], 36), ([57, 60, 64, 67], 33), ([53, 57, 60, 64], 29), ([55, 59, 62, 65], 31)]
 arp = [0, 2, 1, 3, 0, 2, 1, 2]
-lift = [(W[72] - 0.1, W[88] - 0.1), (W[109] - 0.1, SPEECH)]
+lift = [(10.5, 14.07), (W[72] - 0.1, 29.73), (W[109] - 0.1, SPEECH)]
 low = (W[60] - 0.1, W[72] - 0.1)
 nb = int(SPEECH / BAR) + 1
 for k in range(nb):
@@ -251,23 +251,105 @@ for k in range(nb):
             break
         up = any(a_ <= ts < b_ for a_, b_ in lift)
         if not dg:
-            place(pluck(notes[arp[s_]] + 12, 0.14, 0.5), ts, gain=0.009 * (1.3 if up else 1), pan=-0.35 if s_ % 2 else 0.35, verb=0.4)
+            place(pluck(notes[arp[s_]] + 12, 0.14, 0.5), ts, gain=0.015 * (1.3 if up else 1), pan=-0.35 if s_ % 2 else 0.35, verb=0.4)
         if s_ % 4 == 0:
-            place(kick(0.45), ts, gain=0.03 if up else 0.02)
+            place(kick(0.45), ts, gain=0.045 if up else 0.03)
         elif s_ % 2 == 0:
-            place(fft_band(rng.standard_normal(int(0.12 * SR)), 1200, 8000) * np.exp(-tax(0.12) / 0.035), ts, gain=0.014 if up else 0.008)
+            place(fft_band(rng.standard_normal(int(0.12 * SR)), 1200, 8000) * np.exp(-tax(0.12) / 0.035), ts, gain=0.025 if up else 0.015)
         else:
-            place(hat(), ts, gain=0.01, pan=0.2)
+            place(hat(), ts, gain=0.02, pan=0.2)
 
-# sound design kept to a minimum: soft air on the section changes, one warm swell at the turn, end
-def air(t0, g=0.035):
-    place(whoosh(0.6, 300, 3500, 0.6), t0 - 0.45, gain=g, verb=0.5)
+def pop(t0, g=0.06, upd=True):
+    place(bubble(upd), t0, gain=g)
+    place(thud(0.08), t0, gain=g * 0.7)
 
-for at in (W[19] - 0.15, 10.8, 20.05, W[73] - 0.1, W[88] - 0.1):
-    air(at)
-place(pad([60, 64, 67, 72], 3.0, attack=0.8, release=1.5, harm=3), 23.4, gain=0.04, verb=0.7)
-place(pad([60, 64, 67, 72], TL["endCard"], attack=0.4, release=1.0, harm=3), SPEECH - 0.2, gain=0.05, verb=0.7)
-place(bell(84, 0.9), SPEECH + 0.4, gain=0.02, verb=0.7)
+def zoom_in(t0, g=0.08):
+    place(whoosh(0.45, 400, 7000, 0.85), t0 - 0.4, gain=g)
+    place(thud(0.12), t0, gain=0.06)
+
+def zoom_out(t0, g=0.07):
+    place(whoosh(0.45, 7000, 500, 0.3), t0 - 0.05, gain=g)
+
+# A hook
+place(impact(0.7, 1.6), 0.0, gain=0.1, verb=0.5)
+for i in range(6):
+    place(thud(0.06), 0.25 + i * 0.06, gain=0.035)
+for i in range(5):
+    place(bell(84 + [0, 2, 4, 7, 9][i], 0.25), 0.55 + i * 0.1, gain=0.025, verb=0.5)
+pop(0.15, 0.04)
+place(whoosh(0.3, 600, 5000, 0.8), W[5] - 0.35, gain=0.05)
+# B integration
+pop(W[19] - 0.15, 0.06)
+pop(W[21] - 0.1, 0.06)
+for i in range(6):
+    place(blip(1300 + i * 110, 0.03), W[21] + 0.3 + i * 0.36, gain=0.02, pan=-0.3 + i * 0.12)
+place(keyclick(), W[22] - 0.05, gain=0.05)
+pop(W[28] + 0.1, 0.06)
+t = W[33] - 0.1
+for i in range(10):
+    place(tick(), t + i * 0.09, gain=0.02)
+place(ding(), W[33] + 0.85, gain=0.04)
+# C phone cutaway
+zoom_in(10.5)
+place(impact(0.6, 1.2), 10.55, gain=0.08)
+for k in range(8):
+    place(ping(1400, 1100), 10.95 + k * 0.32, gain=0.03, pan=(k % 2 - 0.5))
+zoom_out(14.07)
+# D categories
+for i in (47, 52, 58):
+    place(whoosh(0.25, 800, 6000, 0.8), W[i] - 0.3, gain=0.04)
+    pop(W[i] - 0.05, 0.05)
+# E problem
+place(whoosh(0.4, 5000, 500, 0.5), 19.85, gain=0.05)
+for i in range(6):
+    place(ping(1600, 1250), 20.15 + i * 0.32, gain=0.025, pan=(i % 2 - 0.5))
+t = 20.1
+while t < W[68] - 0.1:
+    place(tick(t * 7 % 2 < 1), t, gain=0.015)
+    t += 0.12
+place(riser(0.9, 300, 4000), W[68] - 0.95, gain=0.035)
+place(impact(1.0, 1.6), W[68] - 0.08, gain=0.16, verb=0.4)
+place(glitch(0.2), W[68] - 0.06, gain=0.04)
+# F the turn
+place(riser(0.7, 400, 6000), W[72] - 0.75, gain=0.03)
+place(impact(0.8, 2.0), W[72] - 0.05, gain=0.14, verb=0.5)
+place(bell(88, 0.6), W[72] - 0.03, gain=0.03, verb=0.6)
+for i in range(9):
+    place(thud(0.05), W[73] - 0.1 + i * 0.035, gain=0.025)
+pop(W[74] - 0.05, 0.05)
+# G dashboard cutaway
+zoom_in(26.63)
+place(whoosh(1.4, 300, 3000, 0.6), 26.8, gain=0.04)
+place(ding(), W[80] - 0.05, gain=0.04)
+for i in (82, 84):
+    place(whoosh(0.3, 500, 7000, 0.85), W[i] - 0.3, gain=0.05)
+    place(thud(0.1), W[i] - 0.05, gain=0.07)
+    place(bell(83 + (i - 82) * 2, 0.3), W[i] + 0.15, gain=0.03, verb=0.5)
+zoom_out(29.73)
+# H auto reply
+pop(29.85, 0.05)
+place(ping(1300, 1700), W[91] - 0.05, gain=0.045)
+pop(W[91] + 0.3, 0.04)
+# I gains
+for at in (32.6, W[97] - 0.1, W[102] - 0.1):
+    place(whoosh(0.25, 700, 6000, 0.85), at - 0.2, gain=0.04)
+    place(thud(0.09), at + 0.05, gain=0.06)
+    place(ding(), at + 0.3, gain=0.025)
+place(whoosh(0.6, 3000, 300, 0.4), W[106] - 0.1, gain=0.035)
+# J/K verdict
+place(impact(0.7, 1.6), W[109] - 0.08, gain=0.1, verb=0.5)
+for i in range(7):
+    place(thud(0.05), W[109] + i * 0.05, gain=0.025)
+for i in range(5):
+    place(bell(84 + [0, 2, 4, 7, 9][i], 0.3), W[110] - 0.1 + i * 0.1, gain=0.03, verb=0.6)
+pop(W[121] - 0.15, 0.06)
+place(impact(0.6, 1.2), W[121] - 0.08, gain=0.09)
+pop(W[125] - 0.1, 0.05)
+# L end
+zoom_in(SPEECH - 0.05)
+place(impact(0.8, 2.6), SPEECH + 0.2, gain=0.12, verb=0.6)
+place(pad([60, 64, 67, 72], TL["endCard"], attack=0.2, release=1.0, harm=4), SPEECH, gain=0.05, verb=0.7)
+pop(SPEECH + 0.9, 0.06)
 
 # ------------------------------------------------------------------ room + master
 def ir(d=3.2):
