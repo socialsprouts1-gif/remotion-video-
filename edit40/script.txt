@@ -1,0 +1,10 @@
+Bhai, aaj hai WhatsApp automation seekhne ka Day 9. Bonus episode.
+Sabse zyada sawaal aaya: "yeh sab banta kaise hai?" Toh aaj tools dekhte hain.
+Ek. WhatsApp Business API. Normal WhatsApp app se automation nahi hota. Official API chahiye, warna number ban ho sakta hai.
+Do. n8n. Yeh dimaag hai, jo saare steps ko jodta hai.
+Teen. AI model, smart replies ke liye.
+Chaar. Google Sheets, aapka simple CRM.
+Paanch. Razorpay jaisa payment gateway, payment links ke liye.
+Bas. Yeh paanch tools, aur aapka poora system ready.
+Khud setup nahi karna? Comment karo "SETUP", hum aapke liye bana denge.
+Video save karo, share karo, aur follow karo Neuraxine!
