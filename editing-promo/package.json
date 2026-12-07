@@ -1,0 +1,19 @@
+{
+  "name": "editing-promo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Video editing agency promo / portfolio piece – 9:16, 1:1, 16:9",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "vo": "python3 scripts/build_vo.py",
+    "timing": "python3 scripts/build_vo.py --from-recordings && python3 scripts/make_audio.py",
+    "audio": "python3 scripts/make_audio.py",
+    "placeholders": "python3 scripts/make_placeholders.py",
+    "render:9x16": "remotion render src/index.ts Promo-9x16 out/editing-promo-9x16.mp4",
+    "render:1x1": "remotion render src/index.ts Promo-1x1 out/editing-promo-1x1.mp4",
+    "render:16x9": "remotion render src/index.ts Promo-16x9 out/editing-promo-16x9.mp4",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {"@remotion/cli": "4.0.534", "react": "19.1.0", "react-dom": "19.1.0", "remotion": "4.0.534"},
+  "devDependencies": {"@types/react": "19.1.0", "typescript": "5.6.3"}
+}
