@@ -1,0 +1,26 @@
+{
+  "name": "quotation-pramod",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Neuraxine quotation explainer for Mr. Pramod Vishwakarma (Dal Mill Machinery) – 9:16 + 16:9",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "vo": "python3 scripts/build_vo.py",
+    "timing": "python3 scripts/build_vo.py --from-recordings && python3 scripts/make_music.py",
+    "music": "python3 scripts/make_music.py",
+    "stills": "node scripts/stills.mjs",
+    "render:9x16": "remotion render src/index.ts Quotation-9x16 out/quotation-explainer-9x16.mp4",
+    "render:16x9": "remotion render src/index.ts Quotation-16x9 out/quotation-explainer-16x9.mp4",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.534",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "remotion": "4.0.534"
+  },
+  "devDependencies": {
+    "@types/react": "19.1.0",
+    "typescript": "5.6.3"
+  }
+}
