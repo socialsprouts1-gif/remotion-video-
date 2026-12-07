@@ -1,5 +1,5 @@
 import React from 'react';
-import {interpolate, useCurrentFrame} from 'remotion';
+import {Freeze, interpolate, useCurrentFrame} from 'remotion';
 import {scenes} from '../content';
 import {C, FONT, Footage, Headline, Phone, SceneFrame, Sfx, T, Voice, ramp, segF, useSp} from '../ui';
 import {Icon} from '../icons';
@@ -37,7 +37,13 @@ export const Hook: React.FC = () => {
                 opacity: 1 - ex,
               }}
             >
-              <Footage slot="raw" w={W} h={H} radius={26} figure grey={f > freeze ? 1 : 0.4} />
+              {f > freeze ? (
+                <Freeze frame={freeze}>
+                  <Footage slot="raw" w={W} h={H} radius={26} grey={1} label />
+                </Freeze>
+              ) : (
+                <Footage slot="raw" w={W} h={H} radius={26} grey={0.85} label />
+              )}
               {f >= freeze && f < cut && (
                 <div style={{position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 18}}>
                   {[0, 1].map((k) => <div key={k} style={{width: 26, height: 96, borderRadius: 6, background: C.text, opacity: 0.9}} />)}
@@ -59,13 +65,9 @@ export const Hook: React.FC = () => {
       {f >= boom && (
         <div style={{position: 'absolute', left: X, top: Y, transform: `scale(${0.55 + 0.45 * polished})`, opacity: Math.min(1, polished * 2), transformOrigin: '50% 50%'}}>
           <Phone w={W}>
-            <Footage slot="polished" w={W} h={W * 1.95} radius={0} label={false}>
-              <div style={{position: 'absolute', top: 30, left: 18, right: 18, height: 5, borderRadius: 3, background: 'rgba(242,242,240,0.3)'}}>
+            <Footage slot="polished" w={W * 0.92} h={W * 1.87} radius={0} startAt={boom}>
+              <div style={{position: 'absolute', top: 52, left: 18, right: 18, height: 5, borderRadius: 3, background: 'rgba(242,242,240,0.3)'}}>
                 <div style={{width: `${ramp(f, boom, 60) * 100}%`, height: '100%', borderRadius: 3, background: C.text}} />
-              </div>
-              <div style={{position: 'absolute', top: 120, left: 0, right: 0, textAlign: 'center'}}>
-                <T size={50} w={800} style={{letterSpacing: -1, transform: `scale(${sp(boom + 8, {damping: 10})})`}}>STOP</T>
-                <T size={50} w={800} style={{letterSpacing: -1, transform: `scale(${sp(boom + 12, {damping: 10})})`}}>SCROLLING</T>
               </div>
             </Footage>
           </Phone>
@@ -82,7 +84,7 @@ export const Hook: React.FC = () => {
       <div style={{position: 'absolute', left: 0, top: 664, width: 1000, height: 92, borderRadius: 18, background: C.panel, border: '2px solid #2A2A2A', opacity: 1 - ramp(f, boom, 10), overflow: 'hidden'}}>
         {Array.from({length: 25}, (_, i) => <div key={i} style={{position: 'absolute', left: 20 + i * 40, top: 6, width: 2, height: i % 5 ? 8 : 14, background: C.muted}} />)}
         <div style={{position: 'absolute', left: 20, right: 20, top: 30, height: 48, borderRadius: 10, background: '#3A3A38', display: 'flex', alignItems: 'center', paddingLeft: 14}}>
-          <span style={{fontFamily: FONT, fontWeight: 800, fontSize: 20, color: C.muted, letterSpacing: 2}}>RAW CLIP · 00:47</span>
+          <span style={{fontFamily: FONT, fontWeight: 800, fontSize: 20, color: C.muted, letterSpacing: 2}}>RAW CLIP · 00:08</span>
         </div>
         {f >= cut && <div style={{position: 'absolute', left: ph - 3, top: 26, width: 6 + split * 14, height: 56, background: C.panel}} />}
         <div style={{position: 'absolute', left: ph - 2, top: 0, width: 4, height: 92, background: C.text}} />

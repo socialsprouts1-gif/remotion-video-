@@ -13,7 +13,7 @@ export const Cta: React.FC = () => {
   const pulse = 1 + 0.045 * Math.sin((f - btnAt) / 5);
   const ring = ((f - btnAt) % 36) / 36;
   const cur = sp(tap - 14, {damping: 20});
-  const grid: FootageSlot[] = ['polished', 'reel', 'product', 'reel2', 'adAfter', 'talkingHead'];
+  const grid: FootageSlot[] = ['polished', 'mg1', 'talking1', 'reel1', 'product', 'feed1'];
   return (
     <SceneFrame id="cta" headline={<Headline text={`*${agency.name}*`} at={4} kicker={S.kicker} />}>
       <Voice id="cta" />
@@ -33,7 +33,7 @@ export const Cta: React.FC = () => {
           <div style={{display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 4, padding: '20px 10px 0'}}>
             {grid.map((g, i) => (
               <div key={i} style={{transform: `scale(${sp(6 + i * 3)})`}}>
-                <Footage slot={g} w={96} h={150} radius={8} label={false} />
+                <Footage slot={g} w={96} h={150} radius={8} />
               </div>
             ))}
           </div>

@@ -7,15 +7,14 @@ import {Problem} from './scenes/Problem';
 import {Services} from './scenes/Services';
 import {Benefits} from './scenes/Benefits';
 import {Capabilities} from './scenes/Capabilities';
-import {Revisions} from './scenes/Revisions';
 import {Process} from './scenes/Process';
 import {Cta} from './scenes/Cta';
 
-export const SCENE_COMPONENTS: Record<SceneId, React.FC> = {hook: Hook, problem: Problem, services: Services, benefits: Benefits, capabilities: Capabilities, revisions: Revisions, process: Process, cta: Cta};
+export const SCENE_COMPONENTS: Record<SceneId, React.FC> = {hook: Hook, problem: Problem, services: Services, benefits: Benefits, capabilities: Capabilities, process: Process, cta: Cta};
 
 /** a different transition into each scene (index = incoming scene) */
 type Tr = 'match' | 'whip' | 'circle' | 'blinds' | 'zoom' | 'flip' | 'diagonal';
-const TRANSITIONS: Tr[] = ['match', 'whip', 'circle', 'blinds', 'zoom', 'flip', 'diagonal'];
+const TRANSITIONS: Tr[] = ['match', 'whip', 'circle', 'blinds', 'flip', 'diagonal'];
 const TR_SFX: Record<Tr, SfxName> = {match: 'swoosh', whip: 'whip', circle: 'whoosh', blinds: 'swoosh', zoom: 'riser', flip: 'whoosh', diagonal: 'whip'};
 
 export const starts = () => {

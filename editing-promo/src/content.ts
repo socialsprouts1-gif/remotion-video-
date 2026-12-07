@@ -12,11 +12,9 @@
  */
 
 export const agency = {
-  name: '[AGENCY NAME]',
-  handle: '[@HANDLE]',
+  name: 'Neuraxine Studio',
+  handle: '@neuraxine',
   phone: '+91 87675 12569',
-  /** the revision promise shown in scene 6 (use *word* for accent) */
-  revisionLine: "Revisions included until you're *happy*",
 };
 
 export const theme = {
@@ -26,29 +24,29 @@ export const theme = {
   muted: '#7A7A7A',
   /** the one accent colour – used sparingly */
   accent: '#FF7A1A',
-  /** colour of the "Approved" stamp only */
-  approve: '#3FA34D',
 };
 
 export const audioSettings = {musicVolume: 0.16, sfxVolume: 0.55};
 
 /**
- * Footage slots. Every block is a placeholder image in public/footage/.
- * To use a real clip: put it in public/footage/, change `src` (mp4/mov/webm/png/jpg) and set placeholder: false.
+ * Footage slots – real Neuraxine work, cut into 8-second clips in public/footage/.
+ * Swap any slot for another clip (mp4/mov/webm or an image) by changing `src`.
  */
 export const footage = {
-  raw: {src: 'footage/raw-clip.png', label: 'RAW CLIP', placeholder: true},
-  polished: {src: 'footage/polished-edit.png', label: 'POLISHED EDIT', placeholder: true},
-  feed1: {src: 'footage/feed-1.png', label: 'POST', placeholder: true},
-  feed2: {src: 'footage/feed-2.png', label: 'POST', placeholder: true},
-  feed3: {src: 'footage/feed-3.png', label: 'POST', placeholder: true},
-  talkingHead: {src: 'footage/talking-head.png', label: 'TALKING HEAD', placeholder: true},
-  broll: {src: 'footage/b-roll.png', label: 'B-ROLL', placeholder: true},
-  reel: {src: 'footage/reel-clip.png', label: 'REEL CLIP', placeholder: true},
-  reel2: {src: 'footage/reel-clip-2.png', label: 'REEL CLIP', placeholder: true},
-  adBefore: {src: 'footage/ad-before.png', label: 'BEFORE', placeholder: true},
-  adAfter: {src: 'footage/ad-after.png', label: 'AFTER', placeholder: true},
-  product: {src: 'footage/product.png', label: 'PRODUCT', placeholder: true},
+  raw: {src: 'footage/raw-talking.mp4', label: 'Raw clip'},
+  polished: {src: 'footage/polished-reel.mp4', label: 'Final edit'},
+  feed1: {src: 'footage/feed-cafe.mp4', label: 'Reel'},
+  feed2: {src: 'footage/feed-cars.mp4', label: 'Reel'},
+  feed3: {src: 'footage/feed-shops.mp4', label: 'Reel'},
+  mg1: {src: 'footage/mg-anatomy.mp4', label: 'Explainer'},
+  mg2: {src: 'footage/mg-hotel.mp4', label: 'Brand story'},
+  mg3: {src: 'footage/mg-followup.mp4', label: 'Product film'},
+  talking1: {src: 'footage/th-followup.mp4', label: 'Talking head'},
+  talking2: {src: 'footage/th-agents.mp4', label: 'Talking head'},
+  reel1: {src: 'footage/reel-cafe.mp4', label: 'Reel'},
+  reel2: {src: 'footage/reel-gym.mp4', label: 'Short'},
+  product: {src: 'footage/promo-product.mp4', label: 'Product promo'},
+  ad: {src: 'footage/ad-creative.mp4', label: 'Ad creative'},
 };
 export type FootageSlot = keyof typeof footage;
 
@@ -79,7 +77,7 @@ export const scenes = {
       {title: 'Motion *graphics*', tags: ['Explainers', 'Product & SaaS promos', 'Data & text animation']},
       {title: 'Talking-head *edits*', tags: ['Jump cuts', 'Zoom punches', 'B-roll', 'Captions', 'Sound design']},
       {title: 'Reels & *Shorts*', tags: ['Hooks', 'Pacing', 'Trending styles', 'Retention-first']},
-      {title: 'Promo & *ad videos*', tags: ['Brand promos', 'Launch videos', 'Meta ad creatives']},
+      {title: 'Promo & *ad videos*', tags: ['Product promos', 'Launch videos', 'Meta ad creatives']},
     ],
     vo: [
       {say: 'Motion graphics videos, explainers, product promos, jo brand ko premium dikhate hain.', tts: 'मोशन ग्राफ़िक्स वीडियोज़, एक्सप्लेनर्स, प्रोडक्ट प्रोमोज़, जो ब्रैंड को प्रीमियम दिखाते हैं।', min: 5},
@@ -126,15 +124,6 @@ export const scenes = {
       {say: 'sab ek jagah.', tts: 'सब एक जगह।', min: 1.2},
     ] as Seg[],
   },
-  revisions: {
-    comment: 'make the text bigger',
-    previewText: 'NEW DROP',
-    approved: 'Approved',
-    vo: [
-      {say: 'Aur haan, revisions ki tension mat lo.', tts: 'और हाँ, रिविज़न्स की टेंशन मत लो।'},
-      {say: 'Jab tak aap khush nahi, hum revise karte rahenge.', tts: 'जब तक आप खुश नहीं, हम रिवाइज़ करते रहेंगे।', min: 2.9},
-    ] as Seg[],
-  },
   process: {
     headline: 'Simple *process*',
     steps: [
@@ -157,4 +146,4 @@ export const scenes = {
 };
 
 export type SceneId = keyof typeof scenes;
-export const SCENE_ORDER: SceneId[] = ['hook', 'problem', 'services', 'benefits', 'capabilities', 'revisions', 'process', 'cta'];
+export const SCENE_ORDER: SceneId[] = ['hook', 'problem', 'services', 'benefits', 'capabilities', 'process', 'cta'];

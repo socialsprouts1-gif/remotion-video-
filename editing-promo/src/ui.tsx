@@ -182,26 +182,33 @@ export const Headline: React.FC<{text: string; at?: number; kicker?: string}> = 
   );
 };
 
-// ---------- footage slot ----------
-export const Footage: React.FC<{slot: FootageSlot; w: number; h: number; radius?: number; style?: React.CSSProperties; figure?: boolean; children?: React.ReactNode; grey?: number; label?: boolean}> = ({
-  slot, w, h, radius = 24, style, figure, children, grey = 0, label = true,
-}) => {
+// ---------- footage slot (real clips from public/footage) ----------
+export const Footage: React.FC<{
+  slot: FootageSlot; w: number; h: number; radius?: number; style?: React.CSSProperties; children?: React.ReactNode;
+  /** 0–1: desaturate + flatten (used for the "boring raw clip") */ grey?: number;
+  /** show the slot's label as a small tag */ label?: boolean;
+  /** frame (in the parent scene) where playback starts – clip plays from its first frame there */ startAt?: number;
+  /** extra zoom on the picture (for zoom punches) */ zoom?: number;
+}> = ({slot, w, h, radius = 24, style, children, grey = 0, label = false, startAt = 0, zoom = 1}) => {
   const fs = footage[slot];
   const isVideo = /\.(mp4|mov|webm)$/i.test(fs.src);
-  const media: React.CSSProperties = {position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', filter: grey ? `grayscale(${grey}) brightness(${1 - grey * 0.15})` : undefined};
+  const media: React.CSSProperties = {
+    position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${zoom})`,
+    filter: grey ? `grayscale(${grey}) contrast(${1 - grey * 0.35}) brightness(${1 - grey * 0.1})` : undefined,
+  };
   return (
     <div style={{position: 'relative', width: w, height: h, borderRadius: radius, overflow: 'hidden', background: C.panel, ...style}}>
-      {isVideo ? <OffthreadVideo src={staticFile(fs.src)} muted style={media} /> : <Img src={staticFile(fs.src)} style={media} />}
-      {fs.placeholder && figure && (
-        <svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMax meet" style={{position: 'absolute', left: 0, bottom: 0, width: '100%', height: '82%', opacity: 0.55}}>
-          <circle cx="50" cy="42" r="15" fill={C.bg} />
-          <path d="M18 100 q0 -36 32 -36 q32 0 32 36 z" fill={C.bg} />
-        </svg>
+      {isVideo ? (
+        <Sequence from={Math.round(startAt)} layout="none">
+          <OffthreadVideo src={staticFile(fs.src)} muted style={media} />
+        </Sequence>
+      ) : (
+        <Img src={staticFile(fs.src)} style={media} />
       )}
-      {fs.placeholder && label && (
-        <div style={{position: 'absolute', left: 16, top: 16, display: 'flex', alignItems: 'center', gap: 8, background: 'rgba(17,17,17,0.6)', borderRadius: 10, padding: '4px 12px'}}>
-          <div style={{width: 10, height: 10, borderRadius: 5, background: C.text, opacity: 0.8}} />
-          <span style={{fontFamily: FONT, fontWeight: 800, fontSize: Math.max(16, Math.min(24, w / 18)), color: C.text, letterSpacing: 2}}>{fs.label}</span>
+      {label && (
+        <div style={{position: 'absolute', left: 14, top: 14, display: 'flex', alignItems: 'center', gap: 8, background: 'rgba(17,17,17,0.72)', borderRadius: 10, padding: '4px 12px'}}>
+          <div style={{width: 9, height: 9, borderRadius: 5, background: C.accent}} />
+          <span style={{fontFamily: FONT, fontWeight: 800, fontSize: Math.max(16, Math.min(22, w / 14)), color: C.text, letterSpacing: 1}}>{fs.label}</span>
         </div>
       )}
       {children}

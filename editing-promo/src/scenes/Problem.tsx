@@ -26,7 +26,7 @@ export const Problem: React.FC = () => {
             if (y < -PH || y > PH) return null;
             return (
               <div key={i} style={{position: 'absolute', left: 0, top: y, width: '100%', height: PH}}>
-                <Footage slot={feed[i % 3]} w={W - W * 0.08} h={PH} radius={0} label={false} figure={i % 2 === 0} />
+                <Footage slot={feed[i % 3]} w={W - W * 0.08} h={PH} radius={0} />
                 <div style={{position: 'absolute', right: 14, bottom: 90, display: 'flex', flexDirection: 'column', gap: 18, alignItems: 'center'}}>
                   <Icon name="heart" size={34} color={C.text} sw={6} />
                   <Icon name="comment" size={34} sw={7} />
