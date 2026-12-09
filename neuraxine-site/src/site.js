@@ -9,7 +9,7 @@ export const site = {
   hero: {
     eyebrow: 'AI automation agency',
     title: ['Your business,', 'on autopilot.'],
-    sub: 'We build AI agents, WhatsApp automation and n8n workflows that answer, book and follow up with your customers while you run the business.',
+    sub: 'We build AI agents, WhatsApp automation and AI voice callers that answer, book and follow up with your customers while you run the business.',
     primary: 'Book a free automation audit',
     secondary: 'Watch it work',
   },
@@ -77,12 +77,12 @@ export const services = [
     demo: 'WhatsAppDemo',
   },
   {
-    id: 'workflows',
+    id: 'voice-calls',
     no: '02',
-    name: 'n8n Workflow Automation',
-    line: 'Your apps talking to each other. Forms, sheets, CRM, email and payments, connected without manual work.',
-    points: ['Self-hosted or cloud n8n', 'AI steps inside workflows', 'Error alerts and retries', 'Documented, so you own it'],
-    demo: 'WorkflowDemo',
+    name: 'AI Voice Calling Agents',
+    line: 'An AI that picks up every call, calls new leads back in seconds and books appointments, in Hindi, English or Hinglish.',
+    points: ['Inbound and outbound calls, 24/7', 'Human-like voice with Indian accents', 'Books, qualifies or transfers to your team', 'Call summary on WhatsApp'],
+    demo: 'VoiceCallDemo',
   },
   {
     id: 'leads',
@@ -131,12 +131,12 @@ export const builds = [
 // More services, shown as a bento grid. `demo` picks the micro-animation.
 export const moreServices = [
   {
-    id: 'voice',
-    icon: 'PhoneCall',
-    name: 'AI Voice Agents',
-    line: 'Answers calls, books appointments and calls back missed leads, in Hindi or English.',
-    points: ['Inbound and outbound calls', 'Natural Hindi, English, Hinglish', 'Call summary sent to WhatsApp'],
-    demo: 'voice',
+    id: 'workflow',
+    icon: 'Workflow',
+    name: 'n8n Workflow Automation',
+    line: 'Your apps talking to each other. Forms, sheets, CRM, email and payments, connected without manual work.',
+    points: ['Self-hosted or cloud n8n', 'AI steps inside workflows', 'Error alerts, documented so you own it'],
+    demo: 'workflow',
     size: 'wide',
   },
   {
@@ -165,7 +165,7 @@ export const moreServices = [
   },
   {
     id: 'crm',
-    icon: 'Workflow',
+    icon: 'KanbanSquare',
     name: 'CRM & Sales Automation',
     line: 'Every lead gets followed up on time, so deals stop slipping through the cracks.',
     points: ['Lead routing and reminders', 'Email + WhatsApp sequences', 'Pipeline updates without typing'],

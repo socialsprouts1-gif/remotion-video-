@@ -7,7 +7,7 @@ import { getHealth } from '../lib/api'
 
 const demos = {
   WhatsAppDemo: lazy(() => import('../demos/WhatsAppDemo')),
-  WorkflowDemo: lazy(() => import('../demos/WorkflowDemo')),
+  VoiceCallDemo: lazy(() => import('../demos/VoiceCallDemo')),
   LeadAgentDemo: lazy(() => import('../demos/LeadAgentDemo')),
   SaasDemo: lazy(() => import('../demos/SaasDemo')),
 }

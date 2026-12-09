@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { PhoneCall, PhoneOff, Volume2, Check, FileText, MousePointer2 } from 'lucide-react'
+import { Check, FileText, MousePointer2 } from 'lucide-react'
 import BrandIcon from '../components/BrandIcon'
 
 // Small looping demos for the services bento. Each one only animates while
@@ -35,92 +35,28 @@ function useLoop(ref, steps, ms, rest = 2200) {
   return i
 }
 
-// ── Voice agent: plays a real spoken sample call with the browser's voice ──
-const CALL = [
-  ['agent', 'Hello, thank you for calling SmileCare Dental. How can I help you today?'],
-  ['caller', 'Hi, I want to book a teeth cleaning this week.'],
-  ['agent', 'Sure. I have Thursday at eleven, or Saturday at four thirty. Which works for you?'],
-  ['caller', 'Saturday works.'],
-  ['agent', 'Done. You are booked for Saturday at four thirty. I have sent the details on WhatsApp.'],
+// ── n8n workflow: nodes light up in order, like an execution ──
+const FLOW = [
+  ['siN8n', 'Form webhook', 'Rahul · 3 BHK'],
+  ['siClaude', 'AI qualifies', 'score 86 · hot'],
+  ['siGooglesheets', 'Sheet + CRM', 'row added'],
+  ['siWhatsapp', 'WhatsApp sent', 'brochure + slot'],
 ]
-
-export function VoiceMicro() {
-  const [line, setLine] = useState(-1)
-  const [playing, setPlaying] = useState(false)
-  const timers = useRef([])
-  const tts = typeof window !== 'undefined' && 'speechSynthesis' in window
-
-  const stop = () => {
-    timers.current.forEach(clearTimeout)
-    timers.current = []
-    if (tts) window.speechSynthesis.cancel()
-    setPlaying(false)
-  }
-  useEffect(() => {
-    // Voices load asynchronously in most browsers; warm the list early.
-    if (tts) {
-      window.speechSynthesis.getVoices()
-      window.speechSynthesis.addEventListener?.('voiceschanged', () => window.speechSynthesis.getVoices())
-    }
-    return stop
-  }, []) // eslint-disable-line react-hooks/exhaustive-deps
-
-  const play = () => {
-    stop()
-    setPlaying(true)
-    setLine(-1)
-    const voices = tts ? window.speechSynthesis.getVoices() : []
-    const pick = (re) => voices.find((v) => re.test(v.lang)) || voices.find((v) => /^en/.test(v.lang))
-    const indian = pick(/en-IN/)
-    const say = (i) => {
-      if (i >= CALL.length) return (setLine(CALL.length), setPlaying(false))
-      setLine(i)
-      const [who, text] = CALL[i]
-      if (tts && voices.length) {
-        const u = new SpeechSynthesisUtterance(text)
-        u.voice = indian || null
-        u.rate = 1.02
-        u.pitch = who === 'agent' ? 1.1 : 0.85
-        u.onend = () => timers.current.push(setTimeout(() => say(i + 1), 250))
-        window.speechSynthesis.speak(u)
-      } else {
-        timers.current.push(setTimeout(() => say(i + 1), 900 + text.length * 38))
-      }
-    }
-    say(0)
-  }
-
-  const shown = line < 0 ? CALL.slice(0, 2) : line >= CALL.length ? CALL.slice(-2) : CALL.slice(Math.max(0, line - 1), line + 1)
+export function WorkflowMicro() {
+  const ref = useRef(null)
+  const i = useLoop(ref, FLOW.length + 1, 700, 2400)
   return (
-    <div className="micro micro-voice">
-      <div className="call-head">
-        <span className="call-avatar"><PhoneCall size={16} /></span>
-        <div>
-          <b>Incoming call · SmileCare Dental</b>
-          <small>{playing ? 'AI agent speaking' : line >= CALL.length ? 'Call ended · 0:24' : '+91 98••• ••210'}</small>
-        </div>
-        <button className={`call-btn ${playing ? 'is-on' : ''}`} onClick={playing ? stop : play} aria-label={playing ? 'Stop sample call' : 'Play sample call'}>
-          {playing ? <PhoneOff size={16} /> : <Volume2 size={16} />}
-          {playing ? 'Stop' : 'Play sample call'}
-        </button>
-      </div>
-      <div className={`wave ${playing ? 'is-live' : ''}`} aria-hidden="true">
-        {Array.from({ length: 36 }, (_, i) => (
-          <i key={i} style={{ '--i': i, '--h': `${20 + ((i * 37) % 70)}%` }} />
+    <div className="micro micro-flow" ref={ref}>
+      <div className="flow">
+        {FLOW.map(([icon, a, b], n) => (
+          <div key={a} className={`fnode ${n < i ? 'is-done' : n === i ? 'is-run' : ''}`}>
+            <span className="fnode__ic"><BrandIcon name={icon} size={15} /></span>
+            <div><b>{a}</b><small>{b}</small></div>
+            {n < i && <Check size={13} strokeWidth={3} className="fnode__ok" />}
+          </div>
         ))}
       </div>
-      <div className="transcript" aria-live="polite">
-        {shown.map(([who, text]) => (
-          <p key={text} className={who}>
-            <span>{who === 'agent' ? 'Agent' : 'Caller'}</span>
-            {text}
-          </p>
-        ))}
-      </div>
-      <div className={`call-out ${line >= CALL.length ? 'is-in' : ''}`}>
-        <span><Check size={13} strokeWidth={3} /> Appointment booked</span>
-        <span><BrandIcon name="siWhatsapp" size={13} color="currentColor" /> Summary sent</span>
-      </div>
+      <span className="micro-foot">{i >= FLOW.length ? 'Executed in 1.8 s · no manual work' : 'Running workflow…'}</span>
     </div>
   )
 }
@@ -246,4 +182,4 @@ export function WebMicro() {
   )
 }
 
-export const micro = { voice: VoiceMicro, chatbot: ChatbotMicro, docs: DocsMicro, content: ContentMicro, crm: CrmMicro, web: WebMicro }
+export const micro = { workflow: WorkflowMicro, chatbot: ChatbotMicro, docs: DocsMicro, content: ContentMicro, crm: CrmMicro, web: WebMicro }

@@ -6,7 +6,7 @@ import { SplitWords } from '../components/Reveal'
 import Magnetic from '../components/Magnetic'
 import { scrollTo } from '../lib/smooth'
 
-const NEEDS = ['WhatsApp agent', 'Lead generation', 'n8n workflows', 'Custom SaaS', 'Not sure yet']
+const NEEDS = ['WhatsApp agent', 'Lead generation', 'AI voice calls', 'n8n workflows', 'Custom SaaS', 'Not sure yet']
 
 export default function Contact() {
   const [needs, setNeeds] = useState(['WhatsApp agent'])
@@ -98,7 +98,7 @@ export default function Contact() {
       <footer className="footer">
         <div className="footer__top">
           <img src={`${import.meta.env.BASE_URL}brand/logo.svg`} alt="Neuraxine" className="footer__logo" />
-          <p className="muted">AI agents, WhatsApp automation and n8n workflows for growing businesses. Made in {site.country}.</p>
+          <p className="muted">AI agents, voice calling, WhatsApp automation and n8n workflows for growing businesses. Made in {site.country}.</p>
         </div>
         <div className="footer__row">
           <span>© 2026 Neuraxine</span>
