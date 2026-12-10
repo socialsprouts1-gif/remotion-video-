@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Synthesises the whole (royalty-free) soundtrack, synced to the animation timings in src/Main.tsx.
 Writes public/audio/track.wav (21 s, stereo)."""
-import os, wave
+import os, wave, json
 import numpy as np
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 SR = 44100
-T = 21.0
+VOJ = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src", "vo.json")))
+T = VOJ["total"]
 N = int(T * SR)
 rng = np.random.default_rng(11)
 L = np.zeros(N); R = np.zeros(N)
@@ -111,10 +112,21 @@ add(kick(60, 0.4), 18.82, 0.6); add(pop(300), 18.82, 0.3)
 add(pop(420) * 0.4, 19.05, 0.4)
 add(pop(800), 19.02, 0.35)
 add(tick() * 0.6, 19.32, 0.3)
-add(pad([45, 57, 60, 64, 71], 2.4, 0.05), 18.6, 0.55)
+add(pad([45, 57, 60, 64, 71], T - 18.6, 0.05), 18.6, 0.55)
 add(bass(33, 2.3), 18.82, 0.5)
 
-x = np.stack([L, R], 1)
+# ---------- voice-over: duck the bed, then lay the VO on top ----------
+duck = np.ones(N)
+VO = np.zeros(N)
+for i, l in enumerate(VOJ["lines"]):
+    with wave.open(f"{ROOT}/public/audio/vo/line{i}.wav") as w:
+        sr = w.getframerate(); v = np.frombuffer(w.readframes(w.getnframes()), "<i2").astype(np.float64) / 32768
+    if sr != SR: v = np.interp(np.arange(int(len(v) * SR / sr)) * sr / SR, np.arange(len(v)), v)
+    a = int(l["at"] * SR); b = min(N, a + len(v)); VO[a:b] += v[: b - a]
+    duck[max(0, a - 4000): b + 8000] = 0.38
+duck = np.convolve(duck, np.ones(6000) / 6000, "same")
+bed = np.stack([L, R], 1); bed = bed / np.abs(bed).max() * 0.6
+x = bed * duck[:, None] + np.stack([VO, VO], 1) * 0.95
 fade = np.minimum(1, (T - np.arange(N) / SR) / 0.6)[:, None]
 x = x * fade
 x = x / np.abs(x).max() * 0.89

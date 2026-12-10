@@ -1,9 +1,10 @@
 import React, {useEffect, useState} from 'react';
 import {AbsoluteFill, Audio, continueRender, delayRender, Easing, interpolate, random, staticFile, useCurrentFrame} from 'remotion';
 import {brand, end, Line, spotlight, steps, swings, theme as T, Tone} from './content';
+import voTiming from './vo.json';
 
 export const FPS = 30;
-export const DURATION = 21 * FPS;
+export const DURATION = Math.round(voTiming.total * FPS);
 const W = 1080;
 const H = 1920;
 
@@ -338,7 +339,7 @@ const Steps: React.FC<{t: number}> = ({t}) => {
             </Reveal>
             <Reveal k={ease(t, s0 - 0.12, s0 + 0.28, Easing.out(Easing.cubic))} style={{marginTop: -6}}>
               <div style={{lineHeight: 1.15, whiteSpace: 'nowrap'}}>
-                <Rich text={s.title} size={70} />
+                <Rich text={s.title} size={Math.min(70, (70 * 800) / textW(s.title.replace(/\*/g, ''), FONT(70), -0.03, 70))} />
               </div>
             </Reveal>
             <div style={{marginTop: 10}}>

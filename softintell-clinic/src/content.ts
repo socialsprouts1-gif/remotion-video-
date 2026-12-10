@@ -34,22 +34,22 @@ export type Line = {text: string; tone?: Tone};
 
 /** one pair of lines per pendulum swing (one swing = 1 second) */
 export const swings: [Line, Line][] = [
-  [{text: 'AGAR AAPKA'}, {text: 'CLINIC HAI,'}],
-  [{text: 'REPLY LATE?'}, {text: 'PATIENT GAYA.', tone: 'cyan'}],
-  [{text: 'NO BOOKING.'}, {text: 'NO FOLLOW-UP.'}],
-  [{text: 'SIRF EK'}, {text: 'AUTOMATION.', tone: 'green'}],
-  [{text: 'WHATSAPP PE'}, {text: '24/7.', tone: 'grad'}],
+  [{text: 'AGAR HUM'}, {text: 'AAPKA CLINIC'}],
+  [{text: 'AUTOMATION'}, {text: 'HANDLE KARTE,', tone: 'cyan'}],
+  [{text: 'TOH'}, {text: 'INSTAGRAM PE'}],
+  [{text: 'SIRF POST'}, {text: 'NAHI KARTE.', tone: 'grad'}],
+  [{text: 'HUM KARTE'}, {text: 'KUCH AUR...', tone: 'green'}],
 ];
 
 /** revealed by the spotlight; the last line is the gradient line */
-export const spotlight = {lines: ['AAPKE CLINIC', 'KA WHATSAPP'], emphasis: 'hum handle karte hain.'};
+export const spotlight = {lines: ['AAPKE CLINIC', 'KA WHATSAPP'], emphasis: 'bhi handle karte.'};
 
 export const steps = {
   title: '3 simple *steps*',
   items: [
-    {label: 'STEP 01', title: 'Connect *WhatsApp*', kind: 'chip' as const, text: 'clinic number', done: 'WhatsApp connected'},
-    {label: 'STEP 02', title: 'Patient *message kare*', kind: 'prompt' as const, text: '“Hi, kal 11 baje Dr. Sharma ka appointment mil sakta hai?”'},
-    {label: 'STEP 03', title: 'Auto *booking*', kind: 'progress' as const, text: 'booking slot…', done: 'Kal 11:00 AM confirmed'},
+    {label: 'STEP 01', title: 'Instagram se *lead aati*', kind: 'chip' as const, text: 'new DM', done: 'lead captured'},
+    {label: 'STEP 02', title: 'Turant *WhatsApp reply*', kind: 'prompt' as const, text: '“Hi, kal 11 baje Dr. Sharma ka appointment mil sakta hai?”'},
+    {label: 'STEP 03', title: 'Appointment *khud book*', kind: 'progress' as const, text: 'booking slot…', done: 'Kal 11:00 AM confirmed'},
   ],
 };
 
@@ -58,3 +58,15 @@ export const end = {
   pill: {before: 'Get a', word: 'Free', after: 'Consultation →'},
   footer: 'softintelltech.com',
 };
+
+/**
+ * Voice-over (Hinglish). `say` = how it reads, `tts` = Devanagari fed to the voice generator.
+ * `at` = start time in seconds, `max` = longest it may run (it is sped up to fit).
+ * After editing: python3 scripts/build_vo.py <piper model dir> && python3 scripts/make_audio.py
+ */
+export const vo = [
+  {at: 0.15, max: 5.4, say: 'Agar hum aapke clinic ka automation handle karte, toh Instagram pe sirf post nahi karte.', tts: 'अगर हम आपके क्लिनिक का ऑटोमेशन हैंडल करते, तो इंस्टाग्राम पे, सिर्फ पोस्ट नहीं करते।'},
+  {at: 6.6, max: 4.0, say: 'Hum aapke clinic ka WhatsApp bhi handle karte.', tts: 'हम आपके क्लिनिक का व्हाट्सऐप भी हैंडल करते।'},
+  {at: 11.4, max: 6.0, say: 'Instagram se lead aati, WhatsApp pe turant reply jaata, aur appointment khud book ho jaata.', tts: 'इंस्टाग्राम से लीड आती, व्हाट्सऐप पे तुरंत रिप्लाई जाता, और अपॉइंटमेंट खुद बुक हो जाता।'},
+  {at: 18.35, max: 4.0, say: 'SoftIntellTech. Free consultation ke liye, abhi message karo.', tts: 'सॉफ्ट इंटेल टेक। फ्री कंसल्टेशन के लिए, अभी मैसेज करो।'},
+];
