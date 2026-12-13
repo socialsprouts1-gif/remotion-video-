@@ -1,0 +1,5 @@
+node_modules
+out/*
+!out/ganesh-krishna-mobile-9x16.mp4
+!out/ganesh-krishna-mobile-16x9.mp4
+!out/stills/

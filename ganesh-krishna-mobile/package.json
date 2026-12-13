@@ -1,0 +1,17 @@
+{
+  "name": "ganesh-krishna-mobile",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Personalised NeuraChat sales video template (Krishna Mobile)",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "vo": "python3 scripts/build_vo.py",
+    "audio": "python3 scripts/make_audio.py",
+    "render:9x16": "remotion render src/index.ts Main-9x16 out/ganesh-krishna-mobile-9x16.mp4",
+    "render:16x9": "remotion render src/index.ts Main-16x9 out/ganesh-krishna-mobile-16x9.mp4",
+    "render:all": "npm run render:9x16 && npm run render:16x9",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {"@remotion/cli": "4.0.534", "react": "19.1.0", "react-dom": "19.1.0", "remotion": "4.0.534"},
+  "devDependencies": {"@types/react": "19.1.0", "typescript": "5.6.3"}
+}
