@@ -1,0 +1,20 @@
+[
+ {"id":"smooth","min":3.4,"say":"Ever wondered why some animations feel so *smooth and professional?*"},
+ {"id":"linear","min":3.0,"say":"While others just look like *objects moving on a screen.*"},
+ {"id":"diff","min":2.6,"say":"The difference is *animation principles.*"},
+ {"id":"thirteen","min":3.6,"say":"And here are *thirteen principles* every motion designer should understand."},
+ {"id":"p1","min":4.0,"title":"Timing & Spacing","say":"First, *timing and spacing.* Control how long a movement takes, and how its speed changes."},
+ {"id":"p2","min":3.6,"title":"Anticipation","say":"*Anticipation.* Prepare the viewer before the main movement."},
+ {"id":"p3","min":3.8,"title":"Ease In & Ease Out","say":"*Ease in and ease out.* Make movements accelerate and decelerate naturally."},
+ {"id":"p4","min":3.8,"title":"Squash & Stretch","say":"*Squash and stretch.* Add flexibility and impact by changing an object's shape."},
+ {"id":"p5","min":3.8,"title":"Follow Through","say":"*Follow through.* Let secondary parts continue moving, even after the main object stops."},
+ {"id":"p6","min":3.6,"title":"Arcs","say":"*Arcs.* Use curved paths to make movements feel more natural."},
+ {"id":"p7","min":3.6,"title":"Staging","say":"*Staging.* Direct the viewer's attention towards what's important."},
+ {"id":"p8","min":4.2,"title":"Straight Ahead & Pose to Pose","say":"*Straight ahead and pose to pose.* Either build movement continuously, or plan key positions first."},
+ {"id":"p9","min":3.8,"title":"Secondary Action","say":"*Secondary action.* Add small supporting movements to make animations more complete."},
+ {"id":"p10","min":3.8,"title":"Slow In & Slow Out","say":"*Slow in and slow out.* Transformations are gradual at the beginning and the end."},
+ {"id":"p11","min":3.4,"title":"Exaggeration","say":"*Exaggeration.* Make important movements more noticeable."},
+ {"id":"p12","min":3.8,"title":"Solid Form","say":"*Solid form.* Maintain consistent geometry, perspective, and spatial relationships."},
+ {"id":"p13","min":3.8,"title":"Appeal","say":"And finally, *appeal.* Make every animation visually engaging and satisfying."},
+ {"id":"outro","min":4.6,"say":"Now it's your turn to put these principles *into motion.*"}
+]

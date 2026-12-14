@@ -1,0 +1,12 @@
+{
+  "name": "motion-principles-pro",
+  "version": "1.0.0",
+  "private": true,
+  "description": "13 animation principles explainer, premium cinematic edit (9:16)",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "vo": "python3 scripts/build_vo.py",
+    "audio": "python3 scripts/make_audio.py",
+    "render": "remotion render src/index.ts Principles out/motion-principles-pro-9x16.mp4"
+  }
+}

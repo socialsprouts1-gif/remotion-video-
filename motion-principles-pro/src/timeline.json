@@ -1,0 +1,1174 @@
+{
+ "total": 79.181,
+ "scenes": [
+  {
+   "id": "smooth",
+   "title": "",
+   "start": 0.0,
+   "dur": 3.894,
+   "line": {
+    "at": 0.22,
+    "dur": 3.274,
+    "say": "Ever wondered why some animations feel so *smooth and professional?*",
+    "words": [
+     {
+      "w": "Ever",
+      "hl": false,
+      "t0": 0.22
+     },
+     {
+      "w": "wondered",
+      "hl": false,
+      "t0": 0.463
+     },
+     {
+      "w": "why",
+      "hl": false,
+      "t0": 0.867
+     },
+     {
+      "w": "some",
+      "hl": false,
+      "t0": 1.069
+     },
+     {
+      "w": "animations",
+      "hl": false,
+      "t0": 1.311
+     },
+     {
+      "w": "feel",
+      "hl": false,
+      "t0": 1.796
+     },
+     {
+      "w": "so",
+      "hl": false,
+      "t0": 2.039
+     },
+     {
+      "w": "smooth",
+      "hl": true,
+      "t0": 2.201
+     },
+     {
+      "w": "and",
+      "hl": true,
+      "t0": 2.524
+     },
+     {
+      "w": "professional?",
+      "hl": true,
+      "t0": 2.726
+     }
+    ]
+   }
+  },
+  {
+   "id": "linear",
+   "title": "",
+   "start": 3.894,
+   "dur": 3.46,
+   "line": {
+    "at": 4.114,
+    "dur": 2.84,
+    "say": "While others just look like *objects moving on a screen.*",
+    "words": [
+     {
+      "w": "While",
+      "hl": false,
+      "t0": 4.114
+     },
+     {
+      "w": "others",
+      "hl": false,
+      "t0": 4.398
+     },
+     {
+      "w": "just",
+      "hl": false,
+      "t0": 4.723
+     },
+     {
+      "w": "look",
+      "hl": false,
+      "t0": 4.966
+     },
+     {
+      "w": "like",
+      "hl": false,
+      "t0": 5.209
+     },
+     {
+      "w": "objects",
+      "hl": true,
+      "t0": 5.453
+     },
+     {
+      "w": "moving",
+      "hl": true,
+      "t0": 5.818
+     },
+     {
+      "w": "on",
+      "hl": true,
+      "t0": 6.142
+     },
+     {
+      "w": "a",
+      "hl": true,
+      "t0": 6.305
+     },
+     {
+      "w": "screen.",
+      "hl": true,
+      "t0": 6.426
+     }
+    ]
+   }
+  },
+  {
+   "id": "diff",
+   "title": "",
+   "start": 7.354,
+   "dur": 2.6,
+   "line": {
+    "at": 7.574,
+    "dur": 1.858,
+    "say": "The difference is *animation principles.*",
+    "words": [
+     {
+      "w": "The",
+      "hl": false,
+      "t0": 7.574
+     },
+     {
+      "w": "difference",
+      "hl": false,
+      "t0": 7.763
+     },
+     {
+      "w": "is",
+      "hl": false,
+      "t0": 8.218
+     },
+     {
+      "w": "animation",
+      "hl": true,
+      "t0": 8.37
+     },
+     {
+      "w": "principles.",
+      "hl": true,
+      "t0": 8.787
+     }
+    ]
+   }
+  },
+  {
+   "id": "thirteen",
+   "title": "",
+   "start": 9.954,
+   "dur": 4.173,
+   "line": {
+    "at": 10.174,
+    "dur": 3.553,
+    "say": "And here are *thirteen principles* every motion designer should understand.",
+    "words": [
+     {
+      "w": "And",
+      "hl": false,
+      "t0": 10.174
+     },
+     {
+      "w": "here",
+      "hl": false,
+      "t0": 10.376
+     },
+     {
+      "w": "are",
+      "hl": false,
+      "t0": 10.618
+     },
+     {
+      "w": "thirteen",
+      "hl": true,
+      "t0": 10.82
+     },
+     {
+      "w": "principles",
+      "hl": true,
+      "t0": 11.223
+     },
+     {
+      "w": "every",
+      "hl": false,
+      "t0": 11.708
+     },
+     {
+      "w": "motion",
+      "hl": false,
+      "t0": 11.99
+     },
+     {
+      "w": "designer",
+      "hl": false,
+      "t0": 12.313
+     },
+     {
+      "w": "should",
+      "hl": false,
+      "t0": 12.717
+     },
+     {
+      "w": "understand.",
+      "hl": false,
+      "t0": 13.04
+     }
+    ]
+   }
+  },
+  {
+   "id": "p1",
+   "title": "Timing & Spacing",
+   "start": 14.126,
+   "dur": 5.338,
+   "line": {
+    "at": 14.346,
+    "dur": 4.718,
+    "say": "First, *timing and spacing.* Control how long a movement takes, and how its speed changes.",
+    "words": [
+     {
+      "w": "First,",
+      "hl": false,
+      "t0": 14.346
+     },
+     {
+      "w": "timing",
+      "hl": true,
+      "t0": 14.818
+     },
+     {
+      "w": "and",
+      "hl": true,
+      "t0": 15.133
+     },
+     {
+      "w": "spacing.",
+      "hl": true,
+      "t0": 15.329
+     },
+     {
+      "w": "Control",
+      "hl": false,
+      "t0": 15.879
+     },
+     {
+      "w": "how",
+      "hl": false,
+      "t0": 16.233
+     },
+     {
+      "w": "long",
+      "hl": false,
+      "t0": 16.43
+     },
+     {
+      "w": "a",
+      "hl": false,
+      "t0": 16.666
+     },
+     {
+      "w": "movement",
+      "hl": false,
+      "t0": 16.784
+     },
+     {
+      "w": "takes,",
+      "hl": false,
+      "t0": 17.177
+     },
+     {
+      "w": "and",
+      "hl": false,
+      "t0": 17.649
+     },
+     {
+      "w": "how",
+      "hl": false,
+      "t0": 17.845
+     },
+     {
+      "w": "its",
+      "hl": false,
+      "t0": 18.042
+     },
+     {
+      "w": "speed",
+      "hl": false,
+      "t0": 18.238
+     },
+     {
+      "w": "changes.",
+      "hl": false,
+      "t0": 18.513
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "title": "Anticipation",
+   "start": 19.464,
+   "dur": 3.6,
+   "line": {
+    "at": 19.684,
+    "dur": 2.833,
+    "say": "*Anticipation.* Prepare the viewer before the main movement.",
+    "words": [
+     {
+      "w": "Anticipation.",
+      "hl": true,
+      "t0": 19.684
+     },
+     {
+      "w": "Prepare",
+      "hl": false,
+      "t0": 20.401
+     },
+     {
+      "w": "the",
+      "hl": false,
+      "t0": 20.741
+     },
+     {
+      "w": "viewer",
+      "hl": false,
+      "t0": 20.93
+     },
+     {
+      "w": "before",
+      "hl": false,
+      "t0": 21.232
+     },
+     {
+      "w": "the",
+      "hl": false,
+      "t0": 21.535
+     },
+     {
+      "w": "main",
+      "hl": false,
+      "t0": 21.723
+     },
+     {
+      "w": "movement.",
+      "hl": false,
+      "t0": 21.95
+     }
+    ]
+   }
+  },
+  {
+   "id": "p3",
+   "title": "Ease In & Ease Out",
+   "start": 23.064,
+   "dur": 4.207,
+   "line": {
+    "at": 23.284,
+    "dur": 3.587,
+    "say": "*Ease in and ease out.* Make movements accelerate and decelerate naturally.",
+    "words": [
+     {
+      "w": "Ease",
+      "hl": true,
+      "t0": 23.284
+     },
+     {
+      "w": "in",
+      "hl": true,
+      "t0": 23.515
+     },
+     {
+      "w": "and",
+      "hl": true,
+      "t0": 23.67
+     },
+     {
+      "w": "ease",
+      "hl": true,
+      "t0": 23.862
+     },
+     {
+      "w": "out.",
+      "hl": true,
+      "t0": 24.094
+     },
+     {
+      "w": "Make",
+      "hl": false,
+      "t0": 24.48
+     },
+     {
+      "w": "movements",
+      "hl": false,
+      "t0": 24.711
+     },
+     {
+      "w": "accelerate",
+      "hl": false,
+      "t0": 25.135
+     },
+     {
+      "w": "and",
+      "hl": false,
+      "t0": 25.598
+     },
+     {
+      "w": "decelerate",
+      "hl": false,
+      "t0": 25.791
+     },
+     {
+      "w": "naturally.",
+      "hl": false,
+      "t0": 26.254
+     }
+    ]
+   }
+  },
+  {
+   "id": "p4",
+   "title": "Squash & Stretch",
+   "start": 27.271,
+   "dur": 5.216,
+   "line": {
+    "at": 27.491,
+    "dur": 4.596,
+    "say": "*Squash and stretch.* Add flexibility and impact by changing an object's shape.",
+    "words": [
+     {
+      "w": "Squash",
+      "hl": true,
+      "t0": 27.491
+     },
+     {
+      "w": "and",
+      "hl": true,
+      "t0": 27.866
+     },
+     {
+      "w": "stretch.",
+      "hl": true,
+      "t0": 28.101
+     },
+     {
+      "w": "Add",
+      "hl": false,
+      "t0": 28.758
+     },
+     {
+      "w": "flexibility",
+      "hl": false,
+      "t0": 28.992
+     },
+     {
+      "w": "and",
+      "hl": false,
+      "t0": 29.602
+     },
+     {
+      "w": "impact",
+      "hl": false,
+      "t0": 29.836
+     },
+     {
+      "w": "by",
+      "hl": false,
+      "t0": 30.211
+     },
+     {
+      "w": "changing",
+      "hl": false,
+      "t0": 30.399
+     },
+     {
+      "w": "an",
+      "hl": false,
+      "t0": 30.868
+     },
+     {
+      "w": "object's",
+      "hl": false,
+      "t0": 31.056
+     },
+     {
+      "w": "shape.",
+      "hl": false,
+      "t0": 31.525
+     }
+    ]
+   }
+  },
+  {
+   "id": "p5",
+   "title": "Follow Through",
+   "start": 32.487,
+   "dur": 5.027,
+   "line": {
+    "at": 32.707,
+    "dur": 4.407,
+    "say": "*Follow through.* Let secondary parts continue moving, even after the main object stops.",
+    "words": [
+     {
+      "w": "Follow",
+      "hl": true,
+      "t0": 32.707
+     },
+     {
+      "w": "through.",
+      "hl": true,
+      "t0": 33.022
+     },
+     {
+      "w": "Let",
+      "hl": false,
+      "t0": 33.573
+     },
+     {
+      "w": "secondary",
+      "hl": false,
+      "t0": 33.77
+     },
+     {
+      "w": "parts",
+      "hl": false,
+      "t0": 34.203
+     },
+     {
+      "w": "continue",
+      "hl": false,
+      "t0": 34.478
+     },
+     {
+      "w": "moving,",
+      "hl": false,
+      "t0": 34.872
+     },
+     {
+      "w": "even",
+      "hl": false,
+      "t0": 35.383
+     },
+     {
+      "w": "after",
+      "hl": false,
+      "t0": 35.619
+     },
+     {
+      "w": "the",
+      "hl": false,
+      "t0": 35.895
+     },
+     {
+      "w": "main",
+      "hl": false,
+      "t0": 36.092
+     },
+     {
+      "w": "object",
+      "hl": false,
+      "t0": 36.328
+     },
+     {
+      "w": "stops.",
+      "hl": false,
+      "t0": 36.642
+     }
+    ]
+   }
+  },
+  {
+   "id": "p6",
+   "title": "Arcs",
+   "start": 37.515,
+   "dur": 3.6,
+   "line": {
+    "at": 37.735,
+    "dur": 2.961,
+    "say": "*Arcs.* Use curved paths to make movements feel more natural.",
+    "words": [
+     {
+      "w": "Arcs.",
+      "hl": true,
+      "t0": 37.735
+     },
+     {
+      "w": "Use",
+      "hl": false,
+      "t0": 38.152
+     },
+     {
+      "w": "curved",
+      "hl": false,
+      "t0": 38.342
+     },
+     {
+      "w": "paths",
+      "hl": false,
+      "t0": 38.646
+     },
+     {
+      "w": "to",
+      "hl": false,
+      "t0": 38.911
+     },
+     {
+      "w": "make",
+      "hl": false,
+      "t0": 39.063
+     },
+     {
+      "w": "movements",
+      "hl": false,
+      "t0": 39.291
+     },
+     {
+      "w": "feel",
+      "hl": false,
+      "t0": 39.708
+     },
+     {
+      "w": "more",
+      "hl": false,
+      "t0": 39.936
+     },
+     {
+      "w": "natural.",
+      "hl": false,
+      "t0": 40.164
+     }
+    ]
+   }
+  },
+  {
+   "id": "p7",
+   "title": "Staging",
+   "start": 41.115,
+   "dur": 3.784,
+   "line": {
+    "at": 41.335,
+    "dur": 3.164,
+    "say": "*Staging.* Direct the viewer's attention towards what's important.",
+    "words": [
+     {
+      "w": "Staging.",
+      "hl": true,
+      "t0": 41.335
+     },
+     {
+      "w": "Direct",
+      "hl": false,
+      "t0": 41.881
+     },
+     {
+      "w": "the",
+      "hl": false,
+      "t0": 42.194
+     },
+     {
+      "w": "viewer's",
+      "hl": false,
+      "t0": 42.389
+     },
+     {
+      "w": "attention",
+      "hl": false,
+      "t0": 42.78
+     },
+     {
+      "w": "towards",
+      "hl": false,
+      "t0": 43.21
+     },
+     {
+      "w": "what's",
+      "hl": false,
+      "t0": 43.561
+     },
+     {
+      "w": "important.",
+      "hl": false,
+      "t0": 43.874
+     }
+    ]
+   }
+  },
+  {
+   "id": "p8",
+   "title": "Straight Ahead & Pose to Pose",
+   "start": 44.899,
+   "dur": 6.064,
+   "line": {
+    "at": 45.119,
+    "dur": 5.444,
+    "say": "*Straight ahead and pose to pose.* Either build movement continuously, or plan key positions first.",
+    "words": [
+     {
+      "w": "Straight",
+      "hl": true,
+      "t0": 45.119
+     },
+     {
+      "w": "ahead",
+      "hl": true,
+      "t0": 45.554
+     },
+     {
+      "w": "and",
+      "hl": true,
+      "t0": 45.859
+     },
+     {
+      "w": "pose",
+      "hl": true,
+      "t0": 46.077
+     },
+     {
+      "w": "to",
+      "hl": true,
+      "t0": 46.338
+     },
+     {
+      "w": "pose.",
+      "hl": true,
+      "t0": 46.512
+     },
+     {
+      "w": "Either",
+      "hl": false,
+      "t0": 46.991
+     },
+     {
+      "w": "build",
+      "hl": false,
+      "t0": 47.34
+     },
+     {
+      "w": "movement",
+      "hl": false,
+      "t0": 47.644
+     },
+     {
+      "w": "continuously,",
+      "hl": false,
+      "t0": 48.08
+     },
+     {
+      "w": "or",
+      "hl": false,
+      "t0": 48.907
+     },
+     {
+      "w": "plan",
+      "hl": false,
+      "t0": 49.082
+     },
+     {
+      "w": "key",
+      "hl": false,
+      "t0": 49.343
+     },
+     {
+      "w": "positions",
+      "hl": false,
+      "t0": 49.561
+     },
+     {
+      "w": "first.",
+      "hl": false,
+      "t0": 50.04
+     }
+    ]
+   }
+  },
+  {
+   "id": "p9",
+   "title": "Secondary Action",
+   "start": 50.962,
+   "dur": 4.706,
+   "line": {
+    "at": 51.182,
+    "dur": 4.086,
+    "say": "*Secondary action.* Add small supporting movements to make animations more complete.",
+    "words": [
+     {
+      "w": "Secondary",
+      "hl": true,
+      "t0": 51.182
+     },
+     {
+      "w": "action.",
+      "hl": true,
+      "t0": 51.623
+     },
+     {
+      "w": "Add",
+      "hl": false,
+      "t0": 52.144
+     },
+     {
+      "w": "small",
+      "hl": false,
+      "t0": 52.344
+     },
+     {
+      "w": "supporting",
+      "hl": false,
+      "t0": 52.624
+     },
+     {
+      "w": "movements",
+      "hl": false,
+      "t0": 53.105
+     },
+     {
+      "w": "to",
+      "hl": false,
+      "t0": 53.546
+     },
+     {
+      "w": "make",
+      "hl": false,
+      "t0": 53.706
+     },
+     {
+      "w": "animations",
+      "hl": false,
+      "t0": 53.946
+     },
+     {
+      "w": "more",
+      "hl": false,
+      "t0": 54.427
+     },
+     {
+      "w": "complete.",
+      "hl": false,
+      "t0": 54.668
+     }
+    ]
+   }
+  },
+  {
+   "id": "p10",
+   "title": "Slow In & Slow Out",
+   "start": 55.668,
+   "dur": 4.937,
+   "line": {
+    "at": 55.888,
+    "dur": 4.317,
+    "say": "*Slow in and slow out.* Transformations are gradual at the beginning and the end.",
+    "words": [
+     {
+      "w": "Slow",
+      "hl": true,
+      "t0": 55.888
+     },
+     {
+      "w": "in",
+      "hl": true,
+      "t0": 56.142
+     },
+     {
+      "w": "and",
+      "hl": true,
+      "t0": 56.312
+     },
+     {
+      "w": "slow",
+      "hl": true,
+      "t0": 56.523
+     },
+     {
+      "w": "out.",
+      "hl": true,
+      "t0": 56.777
+     },
+     {
+      "w": "Transformations",
+      "hl": false,
+      "t0": 57.2
+     },
+     {
+      "w": "are",
+      "hl": false,
+      "t0": 57.92
+     },
+     {
+      "w": "gradual",
+      "hl": false,
+      "t0": 58.131
+     },
+     {
+      "w": "at",
+      "hl": false,
+      "t0": 58.512
+     },
+     {
+      "w": "the",
+      "hl": false,
+      "t0": 58.682
+     },
+     {
+      "w": "beginning",
+      "hl": false,
+      "t0": 58.893
+     },
+     {
+      "w": "and",
+      "hl": false,
+      "t0": 59.359
+     },
+     {
+      "w": "the",
+      "hl": false,
+      "t0": 59.57
+     },
+     {
+      "w": "end.",
+      "hl": false,
+      "t0": 59.782
+     }
+    ]
+   }
+  },
+  {
+   "id": "p11",
+   "title": "Exaggeration",
+   "start": 60.605,
+   "dur": 3.476,
+   "line": {
+    "at": 60.825,
+    "dur": 2.856,
+    "say": "*Exaggeration.* Make important movements more noticeable.",
+    "words": [
+     {
+      "w": "Exaggeration.",
+      "hl": true,
+      "t0": 60.825
+     },
+     {
+      "w": "Make",
+      "hl": false,
+      "t0": 61.6
+     },
+     {
+      "w": "important",
+      "hl": false,
+      "t0": 61.845
+     },
+     {
+      "w": "movements",
+      "hl": false,
+      "t0": 62.294
+     },
+     {
+      "w": "more",
+      "hl": false,
+      "t0": 62.743
+     },
+     {
+      "w": "noticeable.",
+      "hl": false,
+      "t0": 62.987
+     }
+    ]
+   }
+  },
+  {
+   "id": "p12",
+   "title": "Solid Form",
+   "start": 64.081,
+   "dur": 5.472,
+   "line": {
+    "at": 64.301,
+    "dur": 4.852,
+    "say": "*Solid form.* Maintain consistent geometry, perspective, and spatial relationships.",
+    "words": [
+     {
+      "w": "Solid",
+      "hl": true,
+      "t0": 64.301
+     },
+     {
+      "w": "form.",
+      "hl": true,
+      "t0": 64.618
+     },
+     {
+      "w": "Maintain",
+      "hl": false,
+      "t0": 65.117
+     },
+     {
+      "w": "consistent",
+      "hl": false,
+      "t0": 65.571
+     },
+     {
+      "w": "geometry,",
+      "hl": false,
+      "t0": 66.115
+     },
+     {
+      "w": "perspective,",
+      "hl": false,
+      "t0": 66.795
+     },
+     {
+      "w": "and",
+      "hl": false,
+      "t0": 67.611
+     },
+     {
+      "w": "spatial",
+      "hl": false,
+      "t0": 67.838
+     },
+     {
+      "w": "relationships.",
+      "hl": false,
+      "t0": 68.246
+     }
+    ]
+   }
+  },
+  {
+   "id": "p13",
+   "title": "Appeal",
+   "start": 69.553,
+   "dur": 4.428,
+   "line": {
+    "at": 69.773,
+    "dur": 3.808,
+    "say": "And finally, *appeal.* Make every animation visually engaging and satisfying.",
+    "words": [
+     {
+      "w": "And",
+      "hl": false,
+      "t0": 69.773
+     },
+     {
+      "w": "finally,",
+      "hl": false,
+      "t0": 69.967
+     },
+     {
+      "w": "appeal.",
+      "hl": true,
+      "t0": 70.511
+     },
+     {
+      "w": "Make",
+      "hl": false,
+      "t0": 71.016
+     },
+     {
+      "w": "every",
+      "hl": false,
+      "t0": 71.249
+     },
+     {
+      "w": "animation",
+      "hl": false,
+      "t0": 71.521
+     },
+     {
+      "w": "visually",
+      "hl": false,
+      "t0": 71.949
+     },
+     {
+      "w": "engaging",
+      "hl": false,
+      "t0": 72.337
+     },
+     {
+      "w": "and",
+      "hl": false,
+      "t0": 72.726
+     },
+     {
+      "w": "satisfying.",
+      "hl": false,
+      "t0": 72.92
+     }
+    ]
+   }
+  },
+  {
+   "id": "outro",
+   "title": "",
+   "start": 73.981,
+   "dur": 4.6,
+   "line": {
+    "at": 74.201,
+    "dur": 2.218,
+    "say": "Now it's your turn to put these principles *into motion.*",
+    "words": [
+     {
+      "w": "Now",
+      "hl": false,
+      "t0": 74.201
+     },
+     {
+      "w": "it's",
+      "hl": false,
+      "t0": 74.359
+     },
+     {
+      "w": "your",
+      "hl": false,
+      "t0": 74.549
+     },
+     {
+      "w": "turn",
+      "hl": false,
+      "t0": 74.739
+     },
+     {
+      "w": "to",
+      "hl": false,
+      "t0": 74.929
+     },
+     {
+      "w": "put",
+      "hl": false,
+      "t0": 75.056
+     },
+     {
+      "w": "these",
+      "hl": false,
+      "t0": 75.215
+     },
+     {
+      "w": "principles",
+      "hl": false,
+      "t0": 75.436
+     },
+     {
+      "w": "into",
+      "hl": true,
+      "t0": 75.816
+     },
+     {
+      "w": "motion.",
+      "hl": true,
+      "t0": 76.007
+     }
+    ]
+   }
+  }
+ ]
+}
