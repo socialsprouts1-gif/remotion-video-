@@ -1,0 +1,11 @@
+{
+  "name": "neurachat-claude-motion",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Neura Chat x Claude connector reel, motion-principles edit (9:16)",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "audio": "python3 scripts/make_audio.py",
+    "render": "remotion render src/index.ts NeuraClaudeMotion out/neurachat-claude-motion-9x16.mp4"
+  }
+}

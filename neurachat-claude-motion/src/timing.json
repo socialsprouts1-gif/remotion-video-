@@ -1,0 +1,56 @@
+{
+ "S": {
+  "intro": 0,
+  "cards": 5.9,
+  "step1": 8.85,
+  "step2": 12.85,
+  "step3": 17.25,
+  "step4": 21.85,
+  "end": 28.15
+ },
+ "total": 33.4,
+ "vo": [
+  {
+   "at": 0.25,
+   "dur": 5.301,
+   "file": "audio/vo/line0.wav",
+   "say": "*Neura Chat* ab *Claude* ke andar hai. Contacts, templates, chatbots, sab kuch *ek prompt* se."
+  },
+  {
+   "at": 6.15,
+   "dur": 2.403,
+   "file": "audio/vo/line1.wav",
+   "say": "Bas *chaar simple steps* mein connect karo."
+  },
+  {
+   "at": 9.0,
+   "dur": 3.158,
+   "file": "audio/vo/line2.wav",
+   "say": "Pehla, Neura Chat se apna *connector link copy* karo."
+  },
+  {
+   "at": 13.0,
+   "dur": 4.015,
+   "file": "audio/vo/line3.wav",
+   "say": "Doosra, Claude mein *custom connector* add karo, aur link *paste* karo."
+  },
+  {
+   "at": 17.4,
+   "dur": 3.769,
+   "file": "audio/vo/line4.wav",
+   "say": "Teesra, choose karo Claude *kya kya kar sakta* hai, aur *allow* karo."
+  },
+  {
+   "at": 22.0,
+   "dur": 5.488,
+   "file": "audio/vo/line5.wav",
+   "say": "Chautha, connector *on* karo. *Bas!* Ab Claude se seedha *WhatsApp message* bhejo."
+  },
+  {
+   "at": 28.35,
+   "dur": 3.873,
+   "file": "audio/vo/line6.wav",
+   "say": "*Neura Chat.* Ab koi bhi use kar sakta hai. Comment karo, *CLAUDE.*"
+  }
+ ]
+}
