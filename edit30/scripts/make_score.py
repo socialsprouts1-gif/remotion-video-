@@ -217,6 +217,18 @@ for i in (0, 2, 4, 5, 6, 7, 8):
     pop(Wt[i])
 place(tick(), Wt[1], gain=0.06)
 place(tick(False), Wt[3], gain=0.08)
+# extra motion sound design
+place(whoosh(0.5, 300, 6000, 0.3), 0.0, gain=0.14)                 # intro zoom-in
+for i, pan in ((0, -0.5), (5, -0.4), (6, 0.4), (7, 0.5)):         # fly-ins
+    place(whoosh(0.28, 600, 7000, 0.7), Wt[i] - 0.2, gain=0.09, pan=pan)
+place(whoosh(0.4, 400, 8000, 0.75), Wt[3] - 0.3, gain=0.12)        # zoom-through
+place(whoosh(0.35, 300, 5000, 0.7), Wt[7] - 0.3, gain=0.16, pan=-0.6)  # whip pan
+for t0 in (Wt[1] + 0.05, Wt[1] + 0.2, Wt[3] + 0.12, Wt[6] + 0.05, Wt[9] + 0.12, Wt[9] + 0.22):  # 3D icon pops
+    place(blip(900, 0.04), t0, gain=0.07, verb=0.25)
+    place(blip(1800, 0.02), t0 + 0.03, gain=0.04, verb=0.25)
+for k in range(8):                                                 # letter ticks
+    place(tick(k % 2 == 0), Wt[1] + k * 0.03, gain=0.025)
+    place(tick(k % 2 == 1), Wt[9] + k * 0.03, gain=0.025)
 
 # ------------------------------------------------------------------ room + master
 def ir(d=3.2):
