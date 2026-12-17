@@ -1,0 +1,197 @@
+{
+ "phoneIn": [
+  "hook",
+  1.716,
+  "whoosh"
+ ],
+ "m_hi": [
+  "hook",
+  2.613,
+  "popOut"
+ ],
+ "m_prod": [
+  "chat1",
+  0.624,
+  "popIn"
+ ],
+ "m_ask": [
+  "chat1",
+  2.652,
+  "popIn"
+ ],
+ "tapYes": [
+  "chat1",
+  3.783,
+  "click"
+ ],
+ "m_yes": [
+  "chat1",
+  3.978,
+  "popOut"
+ ],
+ "m_name_q": [
+  "chat2",
+  0.234,
+  "popIn"
+ ],
+ "m_name": [
+  "chat2",
+  1.014,
+  "popOut"
+ ],
+ "m_loc_q": [
+  "chat2",
+  1.521,
+  "popIn"
+ ],
+ "m_loc": [
+  "chat2",
+  2.223,
+  "popOut"
+ ],
+ "m_pay": [
+  "chat2",
+  3.042,
+  "popIn"
+ ],
+ "tapPay": [
+  "chat3",
+  0.039,
+  "click"
+ ],
+ "sheet": [
+  "chat3",
+  0.156,
+  "swoosh"
+ ],
+ "paid": [
+  "chat3",
+  0.819,
+  "ding"
+ ],
+ "m_conf": [
+  "chat3",
+  1.521,
+  "popIn"
+ ],
+ "arch1": [
+  "auto",
+  0.273,
+  "pop"
+ ],
+ "arch2": [
+  "auto",
+  0.624,
+  "pop"
+ ],
+ "arch3": [
+  "auto",
+  1.053,
+  "impact"
+ ],
+ "browser": [
+  "how",
+  0.273,
+  "whoosh"
+ ],
+ "typeUrl": [
+  "how",
+  0.702,
+  "type"
+ ],
+ "login": [
+  "how",
+  1.95,
+  "click"
+ ],
+ "navBot": [
+  "b1",
+  0.312,
+  "click"
+ ],
+ "newBot": [
+  "b1",
+  0.975,
+  "click"
+ ],
+ "n_trig": [
+  "b1",
+  2.34,
+  "drop"
+ ],
+ "n_prod": [
+  "b2",
+  0.858,
+  "drop"
+ ],
+ "n_ask": [
+  "b3",
+  0.78,
+  "drop"
+ ],
+ "n_loc": [
+  "b3",
+  1.716,
+  "drop"
+ ],
+ "n_pay": [
+  "b3",
+  2.652,
+  "drop"
+ ],
+ "n_conf": [
+  "b4",
+  1.365,
+  "drop"
+ ],
+ "goLive": [
+  "b4",
+  2.418,
+  "click"
+ ],
+ "live": [
+  "b4",
+  2.535,
+  "live"
+ ],
+ "save": [
+  "b4",
+  3.042,
+  "click"
+ ],
+ "leadsIn": [
+  "leads",
+  0.117,
+  "swoosh"
+ ],
+ "rowClick": [
+  "track",
+  1.014,
+  "click"
+ ],
+ "nc1": [
+  "nocode",
+  0.234,
+  "slam"
+ ],
+ "nc2": [
+  "nocode",
+  0.936,
+  "slam"
+ ],
+ "nc3": [
+  "nocode",
+  2.028,
+  "slam"
+ ],
+ "drop3": [
+  "nocode",
+  3.12,
+  "drop"
+ ],
+ "endHit": [
+  "end",
+  0.195,
+  "impact"
+ ]
+}

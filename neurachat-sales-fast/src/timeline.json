@@ -1,0 +1,962 @@
+{
+ "total": 56.573,
+ "scenes": [
+  {
+   "id": "hook",
+   "title": "",
+   "start": 0.0,
+   "dur": 4.065,
+   "line": {
+    "at": 0.172,
+    "dur": 3.582,
+    "say": "Socho, ek customer aapke business ko *WhatsApp* pe message karta hai.",
+    "words": [
+     {
+      "w": "Socho,",
+      "hl": false,
+      "t0": 0.172
+     },
+     {
+      "w": "ek",
+      "hl": false,
+      "t0": 0.665
+     },
+     {
+      "w": "customer",
+      "hl": false,
+      "t0": 0.83
+     },
+     {
+      "w": "aapke",
+      "hl": false,
+      "t0": 1.242
+     },
+     {
+      "w": "business",
+      "hl": false,
+      "t0": 1.53
+     },
+     {
+      "w": "ko",
+      "hl": false,
+      "t0": 1.941
+     },
+     {
+      "w": "WhatsApp",
+      "hl": true,
+      "t0": 2.107
+     },
+     {
+      "w": "pe",
+      "hl": false,
+      "t0": 2.518
+     },
+     {
+      "w": "message",
+      "hl": false,
+      "t0": 2.682
+     },
+     {
+      "w": "karta",
+      "hl": false,
+      "t0": 3.053
+     },
+     {
+      "w": "hai.",
+      "hl": false,
+      "t0": 3.342
+     }
+    ]
+   }
+  },
+  {
+   "id": "chat1",
+   "title": "",
+   "start": 4.065,
+   "dur": 5.303,
+   "line": {
+    "at": 4.237,
+    "dur": 4.82,
+    "say": "Turant use product ki photo, details aur ek *special offer* milta hai. Woh *Haan* pe tap karta hai.",
+    "words": [
+     {
+      "w": "Turant",
+      "hl": false,
+      "t0": 4.237
+     },
+     {
+      "w": "use",
+      "hl": false,
+      "t0": 4.543
+     },
+     {
+      "w": "product",
+      "hl": false,
+      "t0": 4.734
+     },
+     {
+      "w": "ki",
+      "hl": false,
+      "t0": 5.078
+     },
+     {
+      "w": "photo,",
+      "hl": false,
+      "t0": 5.231
+     },
+     {
+      "w": "details",
+      "hl": false,
+      "t0": 5.69
+     },
+     {
+      "w": "aur",
+      "hl": false,
+      "t0": 6.034
+     },
+     {
+      "w": "ek",
+      "hl": false,
+      "t0": 6.226
+     },
+     {
+      "w": "special",
+      "hl": true,
+      "t0": 6.379
+     },
+     {
+      "w": "offer",
+      "hl": true,
+      "t0": 6.723
+     },
+     {
+      "w": "milta",
+      "hl": false,
+      "t0": 6.99
+     },
+     {
+      "w": "hai.",
+      "hl": false,
+      "t0": 7.259
+     },
+     {
+      "w": "Woh",
+      "hl": false,
+      "t0": 7.641
+     },
+     {
+      "w": "Haan",
+      "hl": true,
+      "t0": 7.832
+     },
+     {
+      "w": "pe",
+      "hl": false,
+      "t0": 8.062
+     },
+     {
+      "w": "tap",
+      "hl": false,
+      "t0": 8.215
+     },
+     {
+      "w": "karta",
+      "hl": false,
+      "t0": 8.406
+     },
+     {
+      "w": "hai.",
+      "hl": false,
+      "t0": 8.674
+     }
+    ]
+   }
+  },
+  {
+   "id": "chat2",
+   "title": "",
+   "start": 9.369,
+   "dur": 4.7,
+   "line": {
+    "at": 9.54,
+    "dur": 4.217,
+    "say": "Bot uska naam poochta hai, delivery location leta hai, aur *payment link* bhej deta hai.",
+    "words": [
+     {
+      "w": "Bot",
+      "hl": false,
+      "t0": 9.54
+     },
+     {
+      "w": "uska",
+      "hl": false,
+      "t0": 9.725
+     },
+     {
+      "w": "naam",
+      "hl": false,
+      "t0": 9.947
+     },
+     {
+      "w": "poochta",
+      "hl": false,
+      "t0": 10.169
+     },
+     {
+      "w": "hai,",
+      "hl": false,
+      "t0": 10.502
+     },
+     {
+      "w": "delivery",
+      "hl": false,
+      "t0": 10.872
+     },
+     {
+      "w": "location",
+      "hl": false,
+      "t0": 11.241
+     },
+     {
+      "w": "leta",
+      "hl": false,
+      "t0": 11.611
+     },
+     {
+      "w": "hai,",
+      "hl": false,
+      "t0": 11.833
+     },
+     {
+      "w": "aur",
+      "hl": false,
+      "t0": 12.203
+     },
+     {
+      "w": "payment",
+      "hl": true,
+      "t0": 12.388
+     },
+     {
+      "w": "link",
+      "hl": true,
+      "t0": 12.721
+     },
+     {
+      "w": "bhej",
+      "hl": false,
+      "t0": 12.943
+     },
+     {
+      "w": "deta",
+      "hl": false,
+      "t0": 13.165
+     },
+     {
+      "w": "hai.",
+      "hl": false,
+      "t0": 13.387
+     }
+    ]
+   }
+  },
+  {
+   "id": "chat3",
+   "title": "",
+   "start": 14.069,
+   "dur": 3.206,
+   "line": {
+    "at": 14.24,
+    "dur": 2.722,
+    "say": "Payment hote hi, customer ko *confirmation* mil jaata hai.",
+    "words": [
+     {
+      "w": "Payment",
+      "hl": false,
+      "t0": 14.24
+     },
+     {
+      "w": "hote",
+      "hl": false,
+      "t0": 14.572
+     },
+     {
+      "w": "hi,",
+      "hl": false,
+      "t0": 14.792
+     },
+     {
+      "w": "customer",
+      "hl": false,
+      "t0": 15.123
+     },
+     {
+      "w": "ko",
+      "hl": false,
+      "t0": 15.491
+     },
+     {
+      "w": "confirmation",
+      "hl": true,
+      "t0": 15.638
+     },
+     {
+      "w": "mil",
+      "hl": false,
+      "t0": 16.153
+     },
+     {
+      "w": "jaata",
+      "hl": false,
+      "t0": 16.337
+     },
+     {
+      "w": "hai.",
+      "hl": false,
+      "t0": 16.595
+     }
+    ]
+   }
+  },
+  {
+   "id": "auto",
+   "title": "",
+   "start": 17.275,
+   "dur": 3.588,
+   "line": {
+    "at": 17.446,
+    "dur": 2.516,
+    "say": "Aur yeh sab hota hai *automatically,* chaubees ghante.",
+    "words": [
+     {
+      "w": "Aur",
+      "hl": false,
+      "t0": 17.446
+     },
+     {
+      "w": "yeh",
+      "hl": false,
+      "t0": 17.628
+     },
+     {
+      "w": "sab",
+      "hl": false,
+      "t0": 17.811
+     },
+     {
+      "w": "hota",
+      "hl": false,
+      "t0": 17.993
+     },
+     {
+      "w": "hai",
+      "hl": false,
+      "t0": 18.211
+     },
+     {
+      "w": "automatically,",
+      "hl": true,
+      "t0": 18.394
+     },
+     {
+      "w": "chaubees",
+      "hl": false,
+      "t0": 19.123
+     },
+     {
+      "w": "ghante.",
+      "hl": false,
+      "t0": 19.488
+     }
+    ]
+   }
+  },
+  {
+   "id": "how",
+   "title": "",
+   "start": 20.863,
+   "dur": 2.964,
+   "line": {
+    "at": 21.034,
+    "dur": 2.453,
+    "say": "Ab dekho, *NeuraChat* pe ise kaise banate hain.",
+    "words": [
+     {
+      "w": "Ab",
+      "hl": false,
+      "t0": 21.034
+     },
+     {
+      "w": "dekho,",
+      "hl": false,
+      "t0": 21.193
+     },
+     {
+      "w": "NeuraChat",
+      "hl": true,
+      "t0": 21.667
+     },
+     {
+      "w": "pe",
+      "hl": false,
+      "t0": 22.102
+     },
+     {
+      "w": "ise",
+      "hl": false,
+      "t0": 22.26
+     },
+     {
+      "w": "kaise",
+      "hl": false,
+      "t0": 22.459
+     },
+     {
+      "w": "banate",
+      "hl": false,
+      "t0": 22.735
+     },
+     {
+      "w": "hain.",
+      "hl": false,
+      "t0": 23.052
+     }
+    ]
+   }
+  },
+  {
+   "id": "b1",
+   "title": "",
+   "start": 23.827,
+   "dur": 4.067,
+   "line": {
+    "at": 23.998,
+    "dur": 3.583,
+    "say": "Chatbot kholo, aur apne keywords ke saath *On Message* trigger lagao.",
+    "words": [
+     {
+      "w": "Chatbot",
+      "hl": false,
+      "t0": 23.998
+     },
+     {
+      "w": "kholo,",
+      "hl": false,
+      "t0": 24.369
+     },
+     {
+      "w": "aur",
+      "hl": false,
+      "t0": 24.863
+     },
+     {
+      "w": "apne",
+      "hl": false,
+      "t0": 25.069
+     },
+     {
+      "w": "keywords",
+      "hl": false,
+      "t0": 25.316
+     },
+     {
+      "w": "ke",
+      "hl": false,
+      "t0": 25.728
+     },
+     {
+      "w": "saath",
+      "hl": false,
+      "t0": 25.893
+     },
+     {
+      "w": "On",
+      "hl": true,
+      "t0": 26.181
+     },
+     {
+      "w": "Message",
+      "hl": true,
+      "t0": 26.345
+     },
+     {
+      "w": "trigger",
+      "hl": false,
+      "t0": 26.717
+     },
+     {
+      "w": "lagao.",
+      "hl": false,
+      "t0": 27.087
+     }
+    ]
+   }
+  },
+  {
+   "id": "b2",
+   "title": "",
+   "start": 27.894,
+   "dur": 3.659,
+   "line": {
+    "at": 28.065,
+    "dur": 3.175,
+    "say": "Phir *Send Button Message* se product aur *Buy now* button bhejo.",
+    "words": [
+     {
+      "w": "Phir",
+      "hl": false,
+      "t0": 28.065
+     },
+     {
+      "w": "Send",
+      "hl": true,
+      "t0": 28.313
+     },
+     {
+      "w": "Button",
+      "hl": true,
+      "t0": 28.56
+     },
+     {
+      "w": "Message",
+      "hl": true,
+      "t0": 28.89
+     },
+     {
+      "w": "se",
+      "hl": false,
+      "t0": 29.261
+     },
+     {
+      "w": "product",
+      "hl": false,
+      "t0": 29.426
+     },
+     {
+      "w": "aur",
+      "hl": false,
+      "t0": 29.798
+     },
+     {
+      "w": "Buy",
+      "hl": true,
+      "t0": 30.003
+     },
+     {
+      "w": "now",
+      "hl": true,
+      "t0": 30.209
+     },
+     {
+      "w": "button",
+      "hl": false,
+      "t0": 30.416
+     },
+     {
+      "w": "bhejo.",
+      "hl": false,
+      "t0": 30.746
+     }
+    ]
+   }
+  },
+  {
+   "id": "b3",
+   "title": "",
+   "start": 31.553,
+   "dur": 4.368,
+   "line": {
+    "at": 31.724,
+    "dur": 3.231,
+    "say": "*Ask Question* se naam aur address poocho, aur *payment link* bhejo.",
+    "words": [
+     {
+      "w": "Ask",
+      "hl": true,
+      "t0": 31.724
+     },
+     {
+      "w": "Question",
+      "hl": true,
+      "t0": 31.917
+     },
+     {
+      "w": "se",
+      "hl": false,
+      "t0": 32.301
+     },
+     {
+      "w": "naam",
+      "hl": false,
+      "t0": 32.455
+     },
+     {
+      "w": "aur",
+      "hl": false,
+      "t0": 32.686
+     },
+     {
+      "w": "address",
+      "hl": false,
+      "t0": 32.878
+     },
+     {
+      "w": "poocho,",
+      "hl": false,
+      "t0": 33.224
+     },
+     {
+      "w": "aur",
+      "hl": false,
+      "t0": 33.724
+     },
+     {
+      "w": "payment",
+      "hl": true,
+      "t0": 33.916
+     },
+     {
+      "w": "link",
+      "hl": true,
+      "t0": 34.262
+     },
+     {
+      "w": "bhejo.",
+      "hl": false,
+      "t0": 34.493
+     }
+    ]
+   }
+  },
+  {
+   "id": "b4",
+   "title": "",
+   "start": 35.921,
+   "dur": 3.5,
+   "line": {
+    "at": 36.092,
+    "dur": 3.016,
+    "say": "Sab steps connect karo, confirmation daalo, aur *Live* kar do.",
+    "words": [
+     {
+      "w": "Sab",
+      "hl": false,
+      "t0": 36.092
+     },
+     {
+      "w": "steps",
+      "hl": false,
+      "t0": 36.274
+     },
+     {
+      "w": "connect",
+      "hl": false,
+      "t0": 36.528
+     },
+     {
+      "w": "karo,",
+      "hl": false,
+      "t0": 36.855
+     },
+     {
+      "w": "confirmation",
+      "hl": false,
+      "t0": 37.255
+     },
+     {
+      "w": "daalo,",
+      "hl": false,
+      "t0": 37.764
+     },
+     {
+      "w": "aur",
+      "hl": false,
+      "t0": 38.2
+     },
+     {
+      "w": "Live",
+      "hl": true,
+      "t0": 38.381
+     },
+     {
+      "w": "kar",
+      "hl": false,
+      "t0": 38.6
+     },
+     {
+      "w": "do.",
+      "hl": false,
+      "t0": 38.782
+     }
+    ]
+   }
+  },
+  {
+   "id": "leads",
+   "title": "",
+   "start": 39.42,
+   "dur": 4.212,
+   "line": {
+    "at": 39.592,
+    "dur": 3.371,
+    "say": "Har customer ka naam, address aur order, apne aap *contacts* mein save.",
+    "words": [
+     {
+      "w": "Har",
+      "hl": false,
+      "t0": 39.592
+     },
+     {
+      "w": "customer",
+      "hl": false,
+      "t0": 39.771
+     },
+     {
+      "w": "ka",
+      "hl": false,
+      "t0": 40.13
+     },
+     {
+      "w": "naam,",
+      "hl": false,
+      "t0": 40.274
+     },
+     {
+      "w": "address",
+      "hl": false,
+      "t0": 40.668
+     },
+     {
+      "w": "aur",
+      "hl": false,
+      "t0": 40.991
+     },
+     {
+      "w": "order,",
+      "hl": false,
+      "t0": 41.17
+     },
+     {
+      "w": "apne",
+      "hl": false,
+      "t0": 41.601
+     },
+     {
+      "w": "aap",
+      "hl": false,
+      "t0": 41.815
+     },
+     {
+      "w": "contacts",
+      "hl": true,
+      "t0": 41.994
+     },
+     {
+      "w": "mein",
+      "hl": false,
+      "t0": 42.353
+     },
+     {
+      "w": "save.",
+      "hl": false,
+      "t0": 42.569
+     }
+    ]
+   }
+  },
+  {
+   "id": "track",
+   "title": "",
+   "start": 43.632,
+   "dur": 3.588,
+   "line": {
+    "at": 43.804,
+    "dur": 2.544,
+    "say": "Kisi bhi customer ko kholo, poori *details* ek jagah.",
+    "words": [
+     {
+      "w": "Kisi",
+      "hl": false,
+      "t0": 43.804
+     },
+     {
+      "w": "bhi",
+      "hl": false,
+      "t0": 44.026
+     },
+     {
+      "w": "customer",
+      "hl": false,
+      "t0": 44.21
+     },
+     {
+      "w": "ko",
+      "hl": false,
+      "t0": 44.578
+     },
+     {
+      "w": "kholo,",
+      "hl": false,
+      "t0": 44.725
+     },
+     {
+      "w": "poori",
+      "hl": false,
+      "t0": 45.168
+     },
+     {
+      "w": "details",
+      "hl": true,
+      "t0": 45.426
+     },
+     {
+      "w": "ek",
+      "hl": false,
+      "t0": 45.758
+     },
+     {
+      "w": "jagah.",
+      "hl": false,
+      "t0": 45.905
+     }
+    ]
+   }
+  },
+  {
+   "id": "nocode",
+   "title": "",
+   "start": 47.22,
+   "dur": 4.352,
+   "line": {
+    "at": 47.392,
+    "dur": 3.869,
+    "say": "Na coding, na manual follow up. Bas *drag, drop, aur automate.*",
+    "words": [
+     {
+      "w": "Na",
+      "hl": false,
+      "t0": 47.392
+     },
+     {
+      "w": "coding,",
+      "hl": false,
+      "t0": 47.558
+     },
+     {
+      "w": "na",
+      "hl": false,
+      "t0": 48.099
+     },
+     {
+      "w": "manual",
+      "hl": false,
+      "t0": 48.266
+     },
+     {
+      "w": "follow",
+      "hl": false,
+      "t0": 48.599
+     },
+     {
+      "w": "up.",
+      "hl": false,
+      "t0": 48.931
+     },
+     {
+      "w": "Bas",
+      "hl": false,
+      "t0": 49.305
+     },
+     {
+      "w": "drag,",
+      "hl": true,
+      "t0": 49.514
+     },
+     {
+      "w": "drop,",
+      "hl": true,
+      "t0": 49.971
+     },
+     {
+      "w": "aur",
+      "hl": true,
+      "t0": 50.429
+     },
+     {
+      "w": "automate.",
+      "hl": true,
+      "t0": 50.637
+     }
+    ]
+   }
+  },
+  {
+   "id": "end",
+   "title": "",
+   "start": 51.573,
+   "dur": 4.6,
+   "line": {
+    "at": 51.744,
+    "dur": 3.748,
+    "say": "Aaj hi shuru karo apni WhatsApp sales automation, *NeuraChat* ke saath.",
+    "words": [
+     {
+      "w": "Aaj",
+      "hl": false,
+      "t0": 51.744
+     },
+     {
+      "w": "hi",
+      "hl": false,
+      "t0": 51.955
+     },
+     {
+      "w": "shuru",
+      "hl": false,
+      "t0": 52.124
+     },
+     {
+      "w": "karo",
+      "hl": false,
+      "t0": 52.418
+     },
+     {
+      "w": "apni",
+      "hl": false,
+      "t0": 52.67
+     },
+     {
+      "w": "WhatsApp",
+      "hl": false,
+      "t0": 52.923
+     },
+     {
+      "w": "sales",
+      "hl": false,
+      "t0": 53.344
+     },
+     {
+      "w": "automation,",
+      "hl": false,
+      "t0": 53.639
+     },
+     {
+      "w": "NeuraChat",
+      "hl": true,
+      "t0": 54.355
+     },
+     {
+      "w": "ke",
+      "hl": false,
+      "t0": 54.818
+     },
+     {
+      "w": "saath.",
+      "hl": false,
+      "t0": 54.987
+     }
+    ]
+   }
+  }
+ ]
+}
