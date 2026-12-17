@@ -1,0 +1,16 @@
+[
+ {"id":"hook","min":3.4,"say":"Imagine this. A customer messages your business on *WhatsApp.*"},
+ {"id":"chat1","min":5.0,"say":"Instantly, they get your product photo, details, and a *special offer.* They tap *Yes* to buy."},
+ {"id":"chat2","min":5.0,"say":"The bot asks their name, collects the delivery location, and sends a *payment request.*"},
+ {"id":"chat3","min":3.6,"say":"The moment the payment succeeds, they get a *confirmation.*"},
+ {"id":"auto","min":4.6,"say":"And all of this happens *automatically,* twenty four seven."},
+ {"id":"how","min":3.8,"say":"Here's how to build it with *NeuraChat.*"},
+ {"id":"b1","min":4.4,"say":"Open Chat Flows, create a new flow, and set the trigger to *every message.*"},
+ {"id":"b2","min":4.6,"say":"Add your product card with a *Buy now* choice."},
+ {"id":"b3","min":5.6,"say":"Then an *Ask and Wait* block for the name, a *Location* block, and a *Payment* block."},
+ {"id":"b4","min":4.0,"say":"Connect everything, add a confirmation, and hit *Deploy.*"},
+ {"id":"leads","min":5.4,"say":"Every name, location, order, and payment status lands in your *Leads dashboard.*"},
+ {"id":"track","min":4.6,"say":"Track payments, open any order, and *export* your customer data."},
+ {"id":"nocode","min":4.2,"say":"No coding. No manual follow ups. Just *drag, drop, and automate.*"},
+ {"id":"end","min":5.2,"say":"Start automating your WhatsApp sales today, with *NeuraChat.*"}
+]

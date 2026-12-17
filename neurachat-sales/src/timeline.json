@@ -1,0 +1,947 @@
+{
+ "total": 66.614,
+ "scenes": [
+  {
+   "id": "hook",
+   "title": "",
+   "start": 0.0,
+   "dur": 3.834,
+   "line": {
+    "at": 0.22,
+    "dur": 3.214,
+    "say": "Imagine this. A customer messages your business on *WhatsApp.*",
+    "words": [
+     {
+      "w": "Imagine",
+      "hl": false,
+      "t0": 0.22
+     },
+     {
+      "w": "this.",
+      "hl": false,
+      "t0": 0.591
+     },
+     {
+      "w": "A",
+      "hl": false,
+      "t0": 1.044
+     },
+     {
+      "w": "customer",
+      "hl": false,
+      "t0": 1.168
+     },
+     {
+      "w": "messages",
+      "hl": false,
+      "t0": 1.58
+     },
+     {
+      "w": "your",
+      "hl": false,
+      "t0": 1.992
+     },
+     {
+      "w": "business",
+      "hl": false,
+      "t0": 2.239
+     },
+     {
+      "w": "on",
+      "hl": false,
+      "t0": 2.651
+     },
+     {
+      "w": "WhatsApp.",
+      "hl": true,
+      "t0": 2.816
+     }
+    ]
+   }
+  },
+  {
+   "id": "chat1",
+   "title": "",
+   "start": 3.834,
+   "dur": 5.768,
+   "line": {
+    "at": 4.054,
+    "dur": 5.148,
+    "say": "Instantly, they get your product photo, details, and a *special offer.* They tap *Yes* to buy.",
+    "words": [
+     {
+      "w": "Instantly,",
+      "hl": false,
+      "t0": 4.054
+     },
+     {
+      "w": "they",
+      "hl": false,
+      "t0": 4.703
+     },
+     {
+      "w": "get",
+      "hl": false,
+      "t0": 4.946
+     },
+     {
+      "w": "your",
+      "hl": false,
+      "t0": 5.149
+     },
+     {
+      "w": "product",
+      "hl": false,
+      "t0": 5.392
+     },
+     {
+      "w": "photo,",
+      "hl": false,
+      "t0": 5.757
+     },
+     {
+      "w": "details,",
+      "hl": false,
+      "t0": 6.243
+     },
+     {
+      "w": "and",
+      "hl": false,
+      "t0": 6.81
+     },
+     {
+      "w": "a",
+      "hl": false,
+      "t0": 7.013
+     },
+     {
+      "w": "special",
+      "hl": true,
+      "t0": 7.135
+     },
+     {
+      "w": "offer.",
+      "hl": true,
+      "t0": 7.5
+     },
+     {
+      "w": "They",
+      "hl": false,
+      "t0": 7.986
+     },
+     {
+      "w": "tap",
+      "hl": false,
+      "t0": 8.229
+     },
+     {
+      "w": "Yes",
+      "hl": true,
+      "t0": 8.432
+     },
+     {
+      "w": "to",
+      "hl": false,
+      "t0": 8.635
+     },
+     {
+      "w": "buy.",
+      "hl": false,
+      "t0": 8.797
+     }
+    ]
+   }
+  },
+  {
+   "id": "chat2",
+   "title": "",
+   "start": 9.602,
+   "dur": 5.458,
+   "line": {
+    "at": 9.822,
+    "dur": 4.838,
+    "say": "The bot asks their name, collects the delivery location, and sends a *payment request.*",
+    "words": [
+     {
+      "w": "The",
+      "hl": false,
+      "t0": 9.822
+     },
+     {
+      "w": "bot",
+      "hl": false,
+      "t0": 10.038
+     },
+     {
+      "w": "asks",
+      "hl": false,
+      "t0": 10.254
+     },
+     {
+      "w": "their",
+      "hl": false,
+      "t0": 10.513
+     },
+     {
+      "w": "name,",
+      "hl": false,
+      "t0": 10.816
+     },
+     {
+      "w": "collects",
+      "hl": false,
+      "t0": 11.291
+     },
+     {
+      "w": "the",
+      "hl": false,
+      "t0": 11.723
+     },
+     {
+      "w": "delivery",
+      "hl": false,
+      "t0": 11.939
+     },
+     {
+      "w": "location,",
+      "hl": false,
+      "t0": 12.371
+     },
+     {
+      "w": "and",
+      "hl": false,
+      "t0": 13.019
+     },
+     {
+      "w": "sends",
+      "hl": false,
+      "t0": 13.235
+     },
+     {
+      "w": "a",
+      "hl": false,
+      "t0": 13.537
+     },
+     {
+      "w": "payment",
+      "hl": true,
+      "t0": 13.667
+     },
+     {
+      "w": "request.",
+      "hl": true,
+      "t0": 14.056
+     }
+    ]
+   }
+  },
+  {
+   "id": "chat3",
+   "title": "",
+   "start": 15.06,
+   "dur": 3.6,
+   "line": {
+    "at": 15.28,
+    "dur": 2.751,
+    "say": "The moment the payment succeeds, they get a *confirmation.*",
+    "words": [
+     {
+      "w": "The",
+      "hl": false,
+      "t0": 15.28
+     },
+     {
+      "w": "moment",
+      "hl": false,
+      "t0": 15.464
+     },
+     {
+      "w": "the",
+      "hl": false,
+      "t0": 15.757
+     },
+     {
+      "w": "payment",
+      "hl": false,
+      "t0": 15.941
+     },
+     {
+      "w": "succeeds,",
+      "hl": false,
+      "t0": 16.271
+     },
+     {
+      "w": "they",
+      "hl": false,
+      "t0": 16.821
+     },
+     {
+      "w": "get",
+      "hl": false,
+      "t0": 17.041
+     },
+     {
+      "w": "a",
+      "hl": false,
+      "t0": 17.225
+     },
+     {
+      "w": "confirmation.",
+      "hl": true,
+      "t0": 17.335
+     }
+    ]
+   }
+  },
+  {
+   "id": "auto",
+   "title": "",
+   "start": 18.66,
+   "dur": 4.6,
+   "line": {
+    "at": 18.88,
+    "dur": 2.668,
+    "say": "And all of this happens *automatically,* twenty four seven.",
+    "words": [
+     {
+      "w": "And",
+      "hl": false,
+      "t0": 18.88
+     },
+     {
+      "w": "all",
+      "hl": false,
+      "t0": 19.058
+     },
+     {
+      "w": "of",
+      "hl": false,
+      "t0": 19.236
+     },
+     {
+      "w": "this",
+      "hl": false,
+      "t0": 19.378
+     },
+     {
+      "w": "happens",
+      "hl": false,
+      "t0": 19.592
+     },
+     {
+      "w": "automatically,",
+      "hl": true,
+      "t0": 19.912
+     },
+     {
+      "w": "twenty",
+      "hl": false,
+      "t0": 20.624
+     },
+     {
+      "w": "four",
+      "hl": false,
+      "t0": 20.908
+     },
+     {
+      "w": "seven.",
+      "hl": false,
+      "t0": 21.122
+     }
+    ]
+   }
+  },
+  {
+   "id": "how",
+   "title": "",
+   "start": 23.26,
+   "dur": 3.8,
+   "line": {
+    "at": 23.48,
+    "dur": 1.754,
+    "say": "Here's how to build it with *NeuraChat.*",
+    "words": [
+     {
+      "w": "Here's",
+      "hl": false,
+      "t0": 23.48
+     },
+     {
+      "w": "how",
+      "hl": false,
+      "t0": 23.761
+     },
+     {
+      "w": "to",
+      "hl": false,
+      "t0": 23.936
+     },
+     {
+      "w": "build",
+      "hl": false,
+      "t0": 24.077
+     },
+     {
+      "w": "it",
+      "hl": false,
+      "t0": 24.322
+     },
+     {
+      "w": "with",
+      "hl": false,
+      "t0": 24.463
+     },
+     {
+      "w": "NeuraChat.",
+      "hl": true,
+      "t0": 24.673
+     }
+    ]
+   }
+  },
+  {
+   "id": "b1",
+   "title": "",
+   "start": 27.06,
+   "dur": 4.566,
+   "line": {
+    "at": 27.28,
+    "dur": 3.946,
+    "say": "Open Chat Flows, create a new flow, and set the trigger to *every message.*",
+    "words": [
+     {
+      "w": "Open",
+      "hl": false,
+      "t0": 27.28
+     },
+     {
+      "w": "Chat",
+      "hl": false,
+      "t0": 27.517
+     },
+     {
+      "w": "Flows,",
+      "hl": false,
+      "t0": 27.754
+     },
+     {
+      "w": "create",
+      "hl": false,
+      "t0": 28.227
+     },
+     {
+      "w": "a",
+      "hl": false,
+      "t0": 28.543
+     },
+     {
+      "w": "new",
+      "hl": false,
+      "t0": 28.661
+     },
+     {
+      "w": "flow,",
+      "hl": false,
+      "t0": 28.859
+     },
+     {
+      "w": "and",
+      "hl": false,
+      "t0": 29.293
+     },
+     {
+      "w": "set",
+      "hl": false,
+      "t0": 29.49
+     },
+     {
+      "w": "the",
+      "hl": false,
+      "t0": 29.687
+     },
+     {
+      "w": "trigger",
+      "hl": false,
+      "t0": 29.885
+     },
+     {
+      "w": "to",
+      "hl": false,
+      "t0": 30.24
+     },
+     {
+      "w": "every",
+      "hl": true,
+      "t0": 30.398
+     },
+     {
+      "w": "message.",
+      "hl": true,
+      "t0": 30.674
+     }
+    ]
+   }
+  },
+  {
+   "id": "b2",
+   "title": "",
+   "start": 31.626,
+   "dur": 4.6,
+   "line": {
+    "at": 31.846,
+    "dur": 2.291,
+    "say": "Add your product card with a *Buy now* choice.",
+    "words": [
+     {
+      "w": "Add",
+      "hl": false,
+      "t0": 31.846
+     },
+     {
+      "w": "your",
+      "hl": false,
+      "t0": 32.044
+     },
+     {
+      "w": "product",
+      "hl": false,
+      "t0": 32.281
+     },
+     {
+      "w": "card",
+      "hl": false,
+      "t0": 32.636
+     },
+     {
+      "w": "with",
+      "hl": false,
+      "t0": 32.873
+     },
+     {
+      "w": "a",
+      "hl": false,
+      "t0": 33.11
+     },
+     {
+      "w": "Buy",
+      "hl": true,
+      "t0": 33.228
+     },
+     {
+      "w": "now",
+      "hl": true,
+      "t0": 33.426
+     },
+     {
+      "w": "choice.",
+      "hl": false,
+      "t0": 33.623
+     }
+    ]
+   }
+  },
+  {
+   "id": "b3",
+   "title": "",
+   "start": 36.226,
+   "dur": 5.6,
+   "line": {
+    "at": 36.446,
+    "dur": 4.039,
+    "say": "Then an *Ask and Wait* block for the name, a *Location* block, and a *Payment* block.",
+    "words": [
+     {
+      "w": "Then",
+      "hl": false,
+      "t0": 36.446
+     },
+     {
+      "w": "an",
+      "hl": false,
+      "t0": 36.671
+     },
+     {
+      "w": "Ask",
+      "hl": true,
+      "t0": 36.82
+     },
+     {
+      "w": "and",
+      "hl": true,
+      "t0": 37.007
+     },
+     {
+      "w": "Wait",
+      "hl": true,
+      "t0": 37.194
+     },
+     {
+      "w": "block",
+      "hl": false,
+      "t0": 37.419
+     },
+     {
+      "w": "for",
+      "hl": false,
+      "t0": 37.68
+     },
+     {
+      "w": "the",
+      "hl": false,
+      "t0": 37.867
+     },
+     {
+      "w": "name,",
+      "hl": false,
+      "t0": 38.054
+     },
+     {
+      "w": "a",
+      "hl": false,
+      "t0": 38.466
+     },
+     {
+      "w": "Location",
+      "hl": true,
+      "t0": 38.578
+     },
+     {
+      "w": "block,",
+      "hl": false,
+      "t0": 38.952
+     },
+     {
+      "w": "and",
+      "hl": false,
+      "t0": 39.401
+     },
+     {
+      "w": "a",
+      "hl": false,
+      "t0": 39.588
+     },
+     {
+      "w": "Payment",
+      "hl": true,
+      "t0": 39.7
+     },
+     {
+      "w": "block.",
+      "hl": false,
+      "t0": 40.037
+     }
+    ]
+   }
+  },
+  {
+   "id": "b4",
+   "title": "",
+   "start": 41.826,
+   "dur": 4.0,
+   "line": {
+    "at": 42.046,
+    "dur": 2.989,
+    "say": "Connect everything, add a confirmation, and hit *Deploy.*",
+    "words": [
+     {
+      "w": "Connect",
+      "hl": false,
+      "t0": 42.046
+     },
+     {
+      "w": "everything,",
+      "hl": false,
+      "t0": 42.4
+     },
+     {
+      "w": "add",
+      "hl": false,
+      "t0": 43.069
+     },
+     {
+      "w": "a",
+      "hl": false,
+      "t0": 43.265
+     },
+     {
+      "w": "confirmation,",
+      "hl": false,
+      "t0": 43.383
+     },
+     {
+      "w": "and",
+      "hl": false,
+      "t0": 44.131
+     },
+     {
+      "w": "hit",
+      "hl": false,
+      "t0": 44.327
+     },
+     {
+      "w": "Deploy.",
+      "hl": true,
+      "t0": 44.524
+     }
+    ]
+   }
+  },
+  {
+   "id": "leads",
+   "title": "",
+   "start": 45.826,
+   "dur": 5.4,
+   "line": {
+    "at": 46.046,
+    "dur": 4.733,
+    "say": "Every name, location, order, and payment status lands in your *Leads dashboard.*",
+    "words": [
+     {
+      "w": "Every",
+      "hl": false,
+      "t0": 46.046
+     },
+     {
+      "w": "name,",
+      "hl": false,
+      "t0": 46.356
+     },
+     {
+      "w": "location,",
+      "hl": false,
+      "t0": 46.842
+     },
+     {
+      "w": "order,",
+      "hl": false,
+      "t0": 47.506
+     },
+     {
+      "w": "and",
+      "hl": false,
+      "t0": 48.037
+     },
+     {
+      "w": "payment",
+      "hl": false,
+      "t0": 48.258
+     },
+     {
+      "w": "status",
+      "hl": false,
+      "t0": 48.656
+     },
+     {
+      "w": "lands",
+      "hl": false,
+      "t0": 49.01
+     },
+     {
+      "w": "in",
+      "hl": false,
+      "t0": 49.32
+     },
+     {
+      "w": "your",
+      "hl": false,
+      "t0": 49.497
+     },
+     {
+      "w": "Leads",
+      "hl": true,
+      "t0": 49.762
+     },
+     {
+      "w": "dashboard.",
+      "hl": true,
+      "t0": 50.072
+     }
+    ]
+   }
+  },
+  {
+   "id": "track",
+   "title": "",
+   "start": 51.226,
+   "dur": 4.6,
+   "line": {
+    "at": 51.446,
+    "dur": 3.485,
+    "say": "Track payments, open any order, and *export* your customer data.",
+    "words": [
+     {
+      "w": "Track",
+      "hl": false,
+      "t0": 51.446
+     },
+     {
+      "w": "payments,",
+      "hl": false,
+      "t0": 51.733
+     },
+     {
+      "w": "open",
+      "hl": false,
+      "t0": 52.348
+     },
+     {
+      "w": "any",
+      "hl": false,
+      "t0": 52.594
+     },
+     {
+      "w": "order,",
+      "hl": false,
+      "t0": 52.799
+     },
+     {
+      "w": "and",
+      "hl": false,
+      "t0": 53.291
+     },
+     {
+      "w": "export",
+      "hl": true,
+      "t0": 53.496
+     },
+     {
+      "w": "your",
+      "hl": false,
+      "t0": 53.824
+     },
+     {
+      "w": "customer",
+      "hl": false,
+      "t0": 54.07
+     },
+     {
+      "w": "data.",
+      "hl": false,
+      "t0": 54.48
+     }
+    ]
+   }
+  },
+  {
+   "id": "nocode",
+   "title": "",
+   "start": 55.826,
+   "dur": 4.988,
+   "line": {
+    "at": 56.046,
+    "dur": 4.368,
+    "say": "No coding. No manual follow ups. Just *drag, drop, and automate.*",
+    "words": [
+     {
+      "w": "No",
+      "hl": false,
+      "t0": 56.046
+     },
+     {
+      "w": "coding.",
+      "hl": false,
+      "t0": 56.23
+     },
+     {
+      "w": "No",
+      "hl": false,
+      "t0": 56.828
+     },
+     {
+      "w": "manual",
+      "hl": false,
+      "t0": 57.012
+     },
+     {
+      "w": "follow",
+      "hl": false,
+      "t0": 57.38
+     },
+     {
+      "w": "ups.",
+      "hl": false,
+      "t0": 57.747
+     },
+     {
+      "w": "Just",
+      "hl": false,
+      "t0": 58.207
+     },
+     {
+      "w": "drag,",
+      "hl": true,
+      "t0": 58.483
+     },
+     {
+      "w": "drop,",
+      "hl": true,
+      "t0": 58.989
+     },
+     {
+      "w": "and",
+      "hl": true,
+      "t0": 59.495
+     },
+     {
+      "w": "automate.",
+      "hl": true,
+      "t0": 59.725
+     }
+    ]
+   }
+  },
+  {
+   "id": "end",
+   "title": "",
+   "start": 60.814,
+   "dur": 5.2,
+   "line": {
+    "at": 61.034,
+    "dur": 3.043,
+    "say": "Start automating your WhatsApp sales today, with *NeuraChat.*",
+    "words": [
+     {
+      "w": "Start",
+      "hl": false,
+      "t0": 61.034
+     },
+     {
+      "w": "automating",
+      "hl": false,
+      "t0": 61.314
+     },
+     {
+      "w": "your",
+      "hl": false,
+      "t0": 61.795
+     },
+     {
+      "w": "WhatsApp",
+      "hl": false,
+      "t0": 62.035
+     },
+     {
+      "w": "sales",
+      "hl": false,
+      "t0": 62.436
+     },
+     {
+      "w": "today,",
+      "hl": false,
+      "t0": 62.716
+     },
+     {
+      "w": "with",
+      "hl": false,
+      "t0": 63.197
+     },
+     {
+      "w": "NeuraChat.",
+      "hl": true,
+      "t0": 63.437
+     }
+    ]
+   }
+  }
+ ]
+}
