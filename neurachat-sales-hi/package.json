@@ -1,0 +1,12 @@
+{
+  "name": "neurachat-sales-hi",
+  "version": "1.0.0",
+  "private": true,
+  "description": "NeuraChat WhatsApp sales automation explainer, Hindi premium edit (9:16)",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "vo": "python3 scripts/build_vo.py",
+    "audio": "python3 scripts/make_audio.py",
+    "render": "remotion render src/index.ts Sales out/neurachat-sales-hi-9x16.mp4"
+  }
+}

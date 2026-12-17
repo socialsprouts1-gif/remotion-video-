@@ -1,0 +1,16 @@
+[
+ {"id":"hook","min":3.6,"say":"Socho, ek customer aapke business ko *WhatsApp* pe message karta hai.","tts":"सोचो, एक कस्टमर आपके बिज़नेस को व्हाट्सऐप पे मैसेज करता है।"},
+ {"id":"chat1","min":5.0,"say":"Turant use product ki photo, details aur ek *special offer* milta hai. Woh *Haan* pe tap karta hai.","tts":"तुरंत उसे प्रोडक्ट की फ़ोटो, डिटेल्स और एक स्पेशल ऑफ़र मिलता है। वो हाँ पे टैप करता है।"},
+ {"id":"chat2","min":5.0,"say":"Bot uska naam poochta hai, delivery location leta hai, aur *payment link* bhej deta hai.","tts":"बॉट उसका नाम पूछता है, डिलीवरी लोकेशन लेता है, और पेमेंट लिंक भेज देता है।"},
+ {"id":"chat3","min":3.6,"say":"Payment hote hi, customer ko *confirmation* mil jaata hai.","tts":"पेमेंट होते ही, कस्टमर को कन्फ़र्मेशन मिल जाता है।"},
+ {"id":"auto","min":4.6,"say":"Aur yeh sab hota hai *automatically,* chaubees ghante.","tts":"और ये सब होता है, ऑटोमैटिकली, चौबीस घंटे।"},
+ {"id":"how","min":3.8,"say":"Ab dekho, *NeuraChat* pe ise kaise banate hain.","tts":"अब देखो, न्यूरा चैट पे इसे कैसे बनाते हैं।"},
+ {"id":"b1","min":4.4,"say":"Chatbot kholo, aur apne keywords ke saath *On Message* trigger lagao.","tts":"चैटबॉट खोलो, और अपने कीवर्ड्स के साथ ऑन मैसेज ट्रिगर लगाओ।"},
+ {"id":"b2","min":4.6,"say":"Phir *Send Button Message* se product aur *Buy now* button bhejo.","tts":"फिर सेंड बटन मैसेज से प्रोडक्ट और बाय नाउ बटन भेजो।"},
+ {"id":"b3","min":5.6,"say":"*Ask Question* se naam aur address poocho, aur *payment link* bhejo.","tts":"आस्क क्वेश्चन से नाम और एड्रेस पूछो, और पेमेंट लिंक भेजो।"},
+ {"id":"b4","min":4.0,"say":"Sab steps connect karo, confirmation daalo, aur *Live* kar do.","tts":"सब स्टेप्स कनेक्ट करो, कन्फ़र्मेशन डालो, और लाइव कर दो।"},
+ {"id":"leads","min":5.4,"say":"Har customer ka naam, address aur order, apne aap *contacts* mein save.","tts":"हर कस्टमर का नाम, एड्रेस और ऑर्डर, अपने आप कॉन्टैक्ट्स में सेव।"},
+ {"id":"track","min":4.6,"say":"Kisi bhi customer ko kholo, poori *details* ek jagah.","tts":"किसी भी कस्टमर को खोलो, पूरी डिटेल्स एक जगह।"},
+ {"id":"nocode","min":4.2,"say":"Na coding, na manual follow up. Bas *drag, drop, aur automate.*","tts":"ना कोडिंग, ना मैनुअल फ़ॉलो अप। बस ड्रैग, ड्रॉप, और ऑटोमेट।"},
+ {"id":"end","min":5.2,"say":"Aaj hi shuru karo apni WhatsApp sales automation, *NeuraChat* ke saath.","tts":"आज ही शुरू करो अपनी व्हाट्सऐप सेल्स ऑटोमेशन, न्यूरा चैट के साथ।"}
+]
