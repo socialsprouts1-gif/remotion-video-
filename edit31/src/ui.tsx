@@ -1,6 +1,6 @@
 import React from 'react';
 import {Img, staticFile} from 'remotion';
-import {C, FONT, prog, easeInOut, easeBack, clamp, Reveal} from './lib';
+import {C, FONT, prog, easeInOut, easeBack, clamp, Reveal, useV} from './lib';
 
 // ---------------------------------------------------------------- brand
 
@@ -21,7 +21,10 @@ export const WaIcon: React.FC<{size?: number}> = ({size = 40}) => (
 );
 
 /** Section title, top left: caps line with a green underline that draws in. */
-export const Title: React.FC<{t: number; items: {at: number; text: string}[]; out: number}> = ({t, items, out}) => (
+export const Title: React.FC<{t: number; items: {at: number; text: string}[]; out: number}> = ({t, items, out}) => {
+  const v = useV();
+  if (v) return <TitleV t={t} items={items} out={out} />;
+  return (
   <div style={{position: 'absolute', left: 96, top: 78}}>
     {items.map((it, i) => {
       const next = items[i + 1]?.at ?? out;
@@ -50,7 +53,47 @@ export const Title: React.FC<{t: number; items: {at: number; text: string}[]; ou
       );
     })}
   </div>
+  );
+};
+
+/** Vertical title: wraps inside the 1080 frame; the underline draws under every line. */
+const TitleV: React.FC<{t: number; items: {at: number; text: string}[]; out: number}> = ({t, items, out}) => (
+  <div style={{position: 'absolute', left: 72, top: 210, width: 936}}>
+    {items.map((it, i) => {
+      const next = items[i + 1]?.at ?? out;
+      const u = prog(t, it.at + 0.25, 0.8, easeInOut);
+      return (
+        <Reveal key={i} t={t} at={it.at} out={next - 0.15} style={{position: 'absolute', left: 0, top: 0, width: '100%'}}>
+          <div style={{fontFamily: FONT, fontWeight: 850, fontSize: 58, letterSpacing: -0.8, lineHeight: 1.45, color: C.ink, textTransform: 'uppercase'}}>
+            <span
+              style={{
+                backgroundImage: `linear-gradient(${C.green}, ${C.green})`,
+                backgroundRepeat: 'no-repeat',
+                backgroundPosition: 'left bottom',
+                backgroundSize: `${u * 100}% 5px`,
+                paddingBottom: 10,
+                WebkitBoxDecorationBreak: 'clone',
+                boxDecorationBreak: 'clone',
+              }}
+            >
+              {it.text}
+            </span>
+          </div>
+        </Reveal>
+      );
+    })}
+  </div>
 );
+
+/** Shrink a fixed-size block to fit a width (used to fit wide UI into the vertical frame). */
+export const Fit: React.FC<{w: number; h: number; to: number; children: React.ReactNode}> = ({w, h, to, children}) => {
+  const s = Math.min(1, to / w);
+  return (
+    <div style={{width: w * s, height: h * s}}>
+      <div style={{width: w, height: h, transform: `scale(${s})`, transformOrigin: 'top left'}}>{children}</div>
+    </div>
+  );
+};
 
 // ---------------------------------------------------------------- surfaces
 
@@ -201,20 +244,39 @@ export const Avatar: React.FC<{name: string; size?: number; i?: number}> = ({nam
 };
 
 /** A card that rises in with blur and leaves the same way. */
-export const Enter: React.FC<{t: number; at: number; out?: number; x: number; y: number; w?: number; children: React.ReactNode; dy?: number}> = ({
-  t,
-  at,
-  out,
-  x,
-  y,
-  w,
-  children,
-  dy = 40,
-}) => (
-  <Reveal t={t} at={at} out={out} dy={dy} blur={18} dur={0.85} style={{position: 'absolute', left: x, top: y, width: w}}>
-    {children}
-  </Reveal>
-);
+export const Enter: React.FC<{
+  t: number;
+  at: number;
+  out?: number;
+  x: number;
+  y: number;
+  w?: number;
+  /** position and width in the vertical cut */
+  vx?: number;
+  vy?: number;
+  vw?: number;
+  children: React.ReactNode;
+  dy?: number;
+}> = ({t, at, out, x, y, w, vx, vy, vw, children, dy = 40}) => {
+  const v = useV();
+  return (
+    <Reveal
+      t={t}
+      at={at}
+      out={out}
+      dy={dy}
+      blur={18}
+      dur={0.85}
+      style={{position: 'absolute', left: v ? (vx ?? x) : x, top: v ? (vy ?? y) : y, width: v ? (vw ?? w) : w}}
+    >
+      {children}
+    </Reveal>
+  );
+};
+
+/** Vertical-cut slots: the UI card on top, the phone below it. */
+export const VCARD = {vx: 72, vy: 430, vw: 936};
+export const VPHONE = {vx: 365, vy: 1090};
 
 // ---------------------------------------------------------------- phone
 
@@ -224,8 +286,11 @@ export const Phone: React.FC<{t: number; msgs: Msg[]; name?: string; scale?: num
   t,
   msgs,
   name = 'Aura Salon & Spa',
-  scale = 1,
-}) => (
+  scale: scaleIn,
+}) => {
+  const v = useV();
+  const scale = scaleIn ?? (v ? 1.03 : 1);
+  return (
   <div style={{width: 340 * scale, height: 700 * scale}}>
     <div
       style={{
@@ -294,7 +359,8 @@ export const Phone: React.FC<{t: number; msgs: Msg[]; name?: string; scale?: num
       </div>
     </div>
   </div>
-);
+  );
+};
 
 export const Bubble: React.FC<{me?: boolean; children: React.ReactNode; time?: string; pad?: number}> = ({me, children, time = '10:00', pad = 10}) => (
   <div

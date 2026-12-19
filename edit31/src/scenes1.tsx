@@ -1,6 +1,6 @@
 import React from 'react';
-import {C, FONT, Reveal, Typed, prog, lerp, easeInOut, count, fmt, clamp} from './lib';
-import {Avatar, Badge, Bubble, Button, Card, CardHead, Enter, Field, Label, Logo, Phone, PromoArt, Title, Toggle, WaButtons, Msg} from './ui';
+import {C, FONT, Reveal, Typed, prog, lerp, easeInOut, count, fmt, clamp, useV} from './lib';
+import {Avatar, Badge, Bubble, Button, Card, CardHead, Enter, Field, Fit, Label, Logo, Phone, PromoArt, Title, Toggle, WaButtons, Msg, VCARD, VPHONE} from './ui';
 
 type P = {t: number};
 
@@ -15,9 +15,10 @@ const PINGS = [
 
 export const Hook: React.FC<P> = ({t}) => {
   const OUT = 7.8;
+  const v = useV();
   return (
     <>
-      <div style={{position: 'absolute', left: 150, top: 300, fontFamily: FONT}}>
+      <div style={{position: 'absolute', left: v ? 72 : 150, top: v ? 420 : 300, width: v ? 936 : undefined, fontFamily: FONT}}>
         <Reveal t={t} at={0.2} out={OUT}>
           <div style={{fontSize: 34, fontWeight: 800, color: C.green, letterSpacing: 1}}>SAY GOODBYE TO</div>
         </Reveal>
@@ -31,7 +32,7 @@ export const Hook: React.FC<P> = ({t}) => {
           <div style={{fontSize: 34, fontWeight: 500, color: C.ink2, marginTop: 44}}>Your WhatsApp can answer on its own now.</div>
         </Reveal>
       </div>
-      <Enter t={t} at={1.8} out={OUT} x={1180} y={250} w={560}>
+      <Enter t={t} at={1.8} out={OUT} x={1180} y={250} w={560} vx={72} vy={1110} vw={936}>
         <Card pad={26}>
           <CardHead
             title="Unread chats"
@@ -63,8 +64,9 @@ export const Hook: React.FC<P> = ({t}) => {
 // ================================================================ 2 · meet (7.5 s)
 
 export const Meet: React.FC<P> = ({t}) => {
+  const v = useV();
   const up = prog(t, 3.3, 0.9, easeInOut);
-  const logoY = lerp(380, 150, up);
+  const logoY = v ? lerp(720, 330, up) : lerp(380, 150, up);
   const logoS = lerp(1, 0.72, up);
   const branch = prog(t, 3.9, 0.8, easeInOut);
   const cx = 960;
@@ -80,7 +82,7 @@ export const Meet: React.FC<P> = ({t}) => {
           <Logo size={120} />
         </div>
       </Reveal>
-      <div style={{position: 'absolute', left: 0, right: 0, top: 560, textAlign: 'center', fontFamily: FONT}}>
+      <div style={{position: 'absolute', left: 0, right: 0, top: v ? 900 : 560, textAlign: 'center', fontFamily: FONT}}>
         <Reveal t={t} at={0.9} out={3.0}>
           <div style={{fontSize: 60, fontWeight: 850, letterSpacing: -1, color: C.ink}}>MEET NEURA CHAT.</div>
         </Reveal>
@@ -99,7 +101,12 @@ export const Meet: React.FC<P> = ({t}) => {
       </div>
 
       {/* branches from the logo to the three pillars */}
-      <svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
+      {v && (
+        <svg width={1080} height={1920} style={{position: 'absolute', inset: 0}}>
+          <path d="M 540 470 L 540 1100" fill="none" stroke="#C9CEC6" strokeWidth={2} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - branch} opacity={1 - prog(t, 7.0, 0.5)} />
+        </svg>
+      )}
+      <svg width={1920} height={1080} style={{position: 'absolute', inset: 0, display: v ? 'none' : undefined}}>
         {cards.map((c, i) => {
           const d = `M ${cx} 300 L ${cx} 360 Q ${cx} 400 ${cx + (c.x - cx) * 0.2} 400 L ${c.x - Math.sign(c.x - cx) * 40} 400 Q ${c.x} 400 ${c.x} 440 L ${c.x} 470`;
           const dd = c.x === cx ? `M ${cx} 300 L ${cx} 470` : d;
@@ -110,7 +117,7 @@ export const Meet: React.FC<P> = ({t}) => {
         })}
       </svg>
 
-      <Enter t={t} at={4.3} out={7.0} x={380 - 250} y={480} w={500}>
+      <Enter t={t} at={4.3} out={7.0} x={380 - 250} y={480} w={500} vx={190} vy={540} vw={700}>
         <Card pad={22}>
           <Badge>🤖 AI Chatbot</Badge>
           <div style={{marginTop: 18, display: 'flex', flexDirection: 'column', gap: 10, fontSize: 17}}>
@@ -121,7 +128,7 @@ export const Meet: React.FC<P> = ({t}) => {
           </div>
         </Card>
       </Enter>
-      <Enter t={t} at={4.45} out={7.0} x={960 - 250} y={480} w={500}>
+      <Enter t={t} at={4.45} out={7.0} x={960 - 250} y={480} w={500} vx={190} vy={800} vw={700}>
         <Card pad={22}>
           <Badge>📣 Campaign</Badge>
           <div style={{marginTop: 18, fontSize: 18, fontWeight: 650}}>Diwali Offer</div>
@@ -134,7 +141,7 @@ export const Meet: React.FC<P> = ({t}) => {
           </div>
         </Card>
       </Enter>
-      <Enter t={t} at={4.6} out={7.0} x={1540 - 250} y={480} w={500}>
+      <Enter t={t} at={4.6} out={7.0} x={1540 - 250} y={480} w={500} vx={190} vy={1060} vw={700}>
         <Card pad={22}>
           <Badge>👥 Leads</Badge>
           <div style={{marginTop: 14}}>
@@ -151,7 +158,7 @@ export const Meet: React.FC<P> = ({t}) => {
           </div>
         </Card>
       </Enter>
-      <Reveal t={t} at={5.2} out={7.0} style={{position: 'absolute', left: 0, right: 0, top: 790, textAlign: 'center'}}>
+      <Reveal t={t} at={5.2} out={7.0} style={{position: 'absolute', left: 0, right: 0, top: v ? 1340 : 790, textAlign: 'center'}}>
         <div style={{fontFamily: FONT, fontSize: 26, color: C.grey}}>One platform for your entire WhatsApp business.</div>
       </Reveal>
     </>
@@ -199,7 +206,7 @@ export const Campaigns: React.FC<P> = ({t}) => {
           {at: 9.5, text: 'Build approved templates.'},
         ]}
       />
-      <Enter t={t} at={0.4} out={9.3} x={230} y={290} w={660}>
+      <Enter t={t} at={0.4} out={9.3} x={230} y={290} w={660} {...VCARD}>
         <Card>
           <CardHead title="New campaign" badge={<Badge>WhatsApp</Badge>} />
           <Label>Campaign name</Label>
@@ -250,12 +257,12 @@ export const Campaigns: React.FC<P> = ({t}) => {
       </Enter>
 
       {/* the customer's phone */}
-      <Enter t={t} at={0.6} out={6.8} x={1340} y={250}>
+      <Enter t={t} at={0.6} out={6.8} x={1340} y={250} {...VPHONE}>
         <Phone t={t} msgs={[{at: 0.8, from: 'day', node: 'Today'}, promoMsg(t, 3.6, 4.8), {at: 3.75, from: 'biz', node: <WaButtons items={['Book now', 'Visit website', 'Call us']} />}]} />
       </Enter>
 
       {/* segments */}
-      <Enter t={t} at={7.1} out={9.3} x={1000} y={290} w={640}>
+      <Enter t={t} at={7.1} out={9.3} x={1000} y={290} w={640} vx={72} vy={1130} vw={936}>
         <Card>
           <CardHead title="Lead segments" badge={<Badge tone="grey">1,240 contacts</Badge>} />
           {SEGMENTS.map((s, i) => {
@@ -293,7 +300,7 @@ export const Campaigns: React.FC<P> = ({t}) => {
       </Enter>
 
       {/* template builder + preview */}
-      <Enter t={t} at={9.7} out={11.4} x={230} y={290} w={660}>
+      <Enter t={t} at={9.7} out={11.4} x={230} y={290} w={660} {...VCARD}>
         <Card>
           <CardHead title="New template" badge={<Badge>Pending → Approved</Badge>} />
           <div style={{display: 'flex', gap: 8, marginBottom: 18}}>
@@ -317,7 +324,7 @@ export const Campaigns: React.FC<P> = ({t}) => {
           ))}
         </Card>
       </Enter>
-      <Enter t={t} at={9.9} out={11.4} x={1340} y={250}>
+      <Enter t={t} at={9.9} out={11.4} x={1340} y={250} {...VPHONE}>
         <Phone
           t={t}
           msgs={[
@@ -341,7 +348,7 @@ export const Schedule: React.FC<P> = ({t}) => {
   return (
     <>
       <Title t={t} out={3.5} items={[{at: 0.2, text: 'Schedule it for the right moment.'}]} />
-      <Enter t={t} at={0.3} out={3.5} x={230} y={270} w={660}>
+      <Enter t={t} at={0.3} out={3.5} x={230} y={270} w={660} {...VCARD}>
         <Card>
           <CardHead title="Schedule campaign" badge={<Badge>Diwali Offer</Badge>} />
           <div style={{fontSize: 14, fontWeight: 700, letterSpacing: 1.4, color: C.grey, marginBottom: 10}}>NOVEMBER 2026</div>
@@ -407,7 +414,7 @@ export const Schedule: React.FC<P> = ({t}) => {
           </div>
         </Card>
       </Enter>
-      <Enter t={t} at={0.45} out={3.5} x={1340} y={250}>
+      <Enter t={t} at={0.45} out={3.5} x={1340} y={250} {...VPHONE}>
         <Phone
           t={t}
           msgs={[
@@ -450,6 +457,7 @@ const Pill: React.FC<{children: React.ReactNode; on?: boolean}> = ({children, on
 );
 
 export const Chatbots: React.FC<P> = ({t}) => {
+  const v = useV();
   const dim = prog(t, 4.6, 0.4) * (1 - prog(t, 6.6, 0.3));
   const edge = (at: number) => 1 - prog(t, at, 0.6, easeInOut);
   const pdf = (
@@ -472,7 +480,8 @@ export const Chatbots: React.FC<P> = ({t}) => {
           {at: 7.0, text: 'Book appointments on WhatsApp.'},
         ]}
       />
-      <Enter t={t} at={0.3} out={6.8} x={150} y={250} w={1110}>
+      <Enter t={t} at={0.3} out={6.8} x={150} y={250} w={1110} {...VCARD}>
+        <Fit w={1110} h={640} to={v ? 936 : 1110}>
         <div
           style={{
             position: 'relative',
@@ -525,10 +534,11 @@ export const Chatbots: React.FC<P> = ({t}) => {
           </Node>
           <div style={{position: 'absolute', inset: 0, background: `rgba(243,243,238,${dim * 0.7})`, filter: undefined}} />
         </div>
+        </Fit>
       </Enter>
 
       {/* Build with AI */}
-      <Enter t={t} at={4.75} out={6.8} x={380} y={420} w={660}>
+      <Enter t={t} at={4.75} out={6.8} x={380} y={420} w={660} vx={122} vy={560} vw={836}>
         <Card style={{boxShadow: '0 40px 100px rgba(30,40,30,0.18)'}}>
           <div style={{display: 'flex', alignItems: 'center', gap: 10, fontSize: 22, fontWeight: 750, marginBottom: 16}}>
             <span style={{color: C.green}}>✦</span> Build with AI
@@ -545,7 +555,7 @@ export const Chatbots: React.FC<P> = ({t}) => {
       </Enter>
 
       {/* appointment */}
-      <Enter t={t} at={7.1} out={9.4} x={230} y={290} w={640}>
+      <Enter t={t} at={7.1} out={9.4} x={230} y={290} w={640} {...VCARD}>
         <Card>
           <CardHead title="Book an appointment" badge={<Badge>Appointments</Badge>} />
           <Label>Service</Label>
@@ -570,7 +580,7 @@ export const Chatbots: React.FC<P> = ({t}) => {
         </Card>
       </Enter>
 
-      <Enter t={t} at={1.0} out={9.4} x={1380} y={250}>
+      <Enter t={t} at={1.0} out={9.4} x={1380} y={250} {...VPHONE}>
         <Phone
           t={t}
           msgs={[

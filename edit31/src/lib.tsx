@@ -24,7 +24,13 @@ export const C = {
   amber: '#F5A524',
 };
 
-export const FONT = '"InterV", Inter, system-ui, sans-serif';
+/** true while rendering the 1080×1920 vertical cut; scenes pick their layout from it. */
+export const VertCtx = React.createContext(false);
+export const useV = () => React.useContext(VertCtx);
+/** Pick the horizontal or the vertical value. */
+export const hv = <T,>(v: boolean, h: T, vert: T) => (v ? vert : h);
+
+export const FONT ='"InterV", Inter, system-ui, sans-serif';
 
 export const clamp = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 export const easeOut = (x: number) => 1 - Math.pow(1 - x, 3);

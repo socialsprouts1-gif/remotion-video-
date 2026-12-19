@@ -1,6 +1,6 @@
 import React from 'react';
-import {C, FONT, Reveal, Typed, prog, lerp, easeInOut, easeBack, count, fmt, clamp} from './lib';
-import {AppTile, Avatar, Badge, Bubble, Button, Card, CardHead, Enter, Field, Label, Logo, Phone, Title, Toggle, WaButtons, WaIcon} from './ui';
+import {C, FONT, Reveal, Typed, prog, lerp, easeInOut, easeBack, count, fmt, clamp, useV} from './lib';
+import {AppTile, Avatar, Badge, Bubble, Button, Card, CardHead, Enter, Field, Fit, Label, Logo, Phone, Title, Toggle, WaButtons, WaIcon, VCARD, VPHONE} from './ui';
 
 type P = {t: number};
 
@@ -19,6 +19,7 @@ const CONTACTS = [
 const REPLY = "Sorry Priya! You're confirmed for Sat, 10:30 AM. Sending it again now.";
 
 export const Inbox: React.FC<P> = ({t}) => {
+  const v = useV();
   const shift = prog(t, 6.2, 0.8, easeInOut);
   const assigned = t >= 3.5;
   const sent = t >= 5.4;
@@ -34,7 +35,8 @@ export const Inbox: React.FC<P> = ({t}) => {
           {at: 9.0, text: 'Keep every conversation in context.'},
         ]}
       />
-      <Enter t={t} at={0.35} out={11.4} x={lerp(230, 110, shift)} y={250} w={1100}>
+      <Enter t={t} at={0.35} out={11.4} x={lerp(230, 110, shift)} y={250} w={1100} {...VCARD}>
+        <Fit w={1100} h={700} to={v ? 936 : 1100}>
         <Card pad={0} style={{display: 'flex', height: 700, overflow: 'hidden'}}>
           {/* list */}
           <div style={{width: 400, borderRight: `1px solid ${C.line}`, padding: '22px 0'}}>
@@ -108,11 +110,12 @@ export const Inbox: React.FC<P> = ({t}) => {
             </div>
           </div>
         </Card>
+        </Fit>
       </Enter>
 
       {/* lead profile */}
-      <Enter t={t} at={6.5} out={11.4} x={1250} y={250} w={540}>
-        <Card style={{height: 700, boxSizing: 'border-box'}}>
+      <Enter t={t} at={6.5} out={11.4} x={1250} y={250} w={540} vx={72} vy={1080} vw={936}>
+        <Card style={{height: v ? undefined : 700, boxSizing: 'border-box'}}>
           <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8, marginBottom: 20}}>
             <Avatar name="Priya Shah" size={74} />
             <div style={{fontSize: 24, fontWeight: 760}}>Priya Shah</div>
@@ -171,7 +174,7 @@ export const FollowUps: React.FC<P> = ({t}) => {
           {at: 3.1, text: 'Send reminders on time.'},
         ]}
       />
-      <Enter t={t} at={0.3} out={2.9} x={230} y={290} w={700}>
+      <Enter t={t} at={0.3} out={2.9} x={230} y={290} w={700} {...VCARD}>
         <Card>
           <CardHead
             title="Drip campaign"
@@ -210,7 +213,7 @@ export const FollowUps: React.FC<P> = ({t}) => {
           </div>
         </Card>
       </Enter>
-      <Enter t={t} at={3.2} out={5.4} x={230} y={290} w={700}>
+      <Enter t={t} at={3.2} out={5.4} x={230} y={290} w={700} {...VCARD}>
         <Card>
           <CardHead title="Reminders" badge={<Badge>3 active</Badge>} />
           {[
@@ -233,7 +236,7 @@ export const FollowUps: React.FC<P> = ({t}) => {
           ))}
         </Card>
       </Enter>
-      <Enter t={t} at={0.5} out={5.4} x={1340} y={250}>
+      <Enter t={t} at={0.5} out={5.4} x={1340} y={250} {...VPHONE}>
         <Phone
           t={t}
           msgs={[
@@ -288,7 +291,7 @@ export const FaqShop: React.FC<P> = ({t}) => (
         {at: 3.1, text: 'Sell right inside WhatsApp.'},
       ]}
     />
-    <Enter t={t} at={0.3} out={2.9} x={230} y={290} w={700}>
+    <Enter t={t} at={0.3} out={2.9} x={230} y={290} w={700} {...VCARD}>
       <Card>
         <CardHead title="FAQ Bot" badge={<Badge>On</Badge>} />
         {[
@@ -312,7 +315,7 @@ export const FaqShop: React.FC<P> = ({t}) => (
         ))}
       </Card>
     </Enter>
-    <Enter t={t} at={3.2} out={5.4} x={230} y={290} w={700}>
+    <Enter t={t} at={3.2} out={5.4} x={230} y={290} w={700} {...VCARD}>
       <Card>
         <CardHead title="Catalog" badge={<Badge>Commerce</Badge>} />
         <div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14}}>
@@ -330,7 +333,7 @@ export const FaqShop: React.FC<P> = ({t}) => (
         </div>
       </Card>
     </Enter>
-    <Enter t={t} at={0.45} out={5.4} x={1340} y={250}>
+    <Enter t={t} at={0.45} out={5.4} x={1340} y={250} {...VPHONE}>
       <Phone
         t={t}
         msgs={[
@@ -380,7 +383,7 @@ export const Analytics: React.FC<P> = ({t}) => {
   return (
     <>
       <Title t={t} out={5.4} items={[{at: 0.2, text: 'Track campaign performance.'}]} />
-      <Enter t={t} at={0.3} out={5.4} x={200} y={250} w={860}>
+      <Enter t={t} at={0.3} out={5.4} x={200} y={250} w={860} {...VCARD}>
         <Card>
           <CardHead title="Diwali Offer" badge={<Badge tone="grey">Campaign report</Badge>} />
           {BARS.map(([n, v, col], i) => {
@@ -415,7 +418,7 @@ export const Analytics: React.FC<P> = ({t}) => {
           </div>
         </Card>
       </Enter>
-      <Enter t={t} at={2.2} out={5.4} x={1110} y={250} w={600}>
+      <Enter t={t} at={2.2} out={5.4} x={1110} y={250} w={600} vx={72} vy={1150} vw={936}>
         <Card>
           <CardHead title="This month" badge={<Badge tone="grey">November</Badge>} />
           {[
@@ -449,26 +452,37 @@ const TOOLS = [
   {n: 'REST API', bg: '#2563EB', g: '</>', x: 1300, y: 900},
 ];
 
+const TOOLS_V: [number, number][] = [
+  [420, 560], [420, 760], [420, 1300], [420, 1500],
+  [660, 560], [660, 760], [660, 1300], [660, 1500],
+];
+
 export const Integrations: React.FC<P> = ({t}) => {
-  const hx = 960;
-  const hy = 580;
+  const v = useV();
+  const hx = v ? 540 : 960;
+  const hy = v ? 1030 : 580;
+  const tools = TOOLS.map((n, i) => (v ? {...n, x: TOOLS_V[i][0], y: TOOLS_V[i][1]} : n));
   return (
     <>
       <Title t={t} out={5.4} items={[{at: 0.2, text: 'Connect your business tools.'}]} />
-      <svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
-        {TOOLS.map((n, i) => {
+      <svg width={v ? 1080 : 1920} height={v ? 1920 : 1080} style={{position: 'absolute', inset: 0}}>
+        {tools.map((n, i) => {
           const draw = prog(t, 0.8 + i * 0.07, 0.9, easeInOut);
           const o = 1 - prog(t, 5.4, 0.5);
           const mx = (hx + n.x) / 2;
-          const d = `M ${hx} ${hy} C ${mx} ${hy}, ${mx} ${n.y}, ${n.x} ${n.y}`;
+          const my = (hy + n.y) / 2;
+          // control points: sideways in the wide frame, up/down in the tall one
+          const c1 = v ? {x: hx, y: my} : {x: mx, y: hy};
+          const c2 = v ? {x: n.x, y: my} : {x: mx, y: n.y};
+          const d = `M ${hx} ${hy} C ${c1.x} ${c1.y}, ${c2.x} ${c2.y}, ${n.x} ${n.y}`;
           // a pulse that travels out along the curve after it is drawn
           const k = ((t - 2.0 - i * 0.23) / 1.3) % 1;
           const show = t > 2.0 + i * 0.23 && k >= 0;
           const bx = (s: number) => {
             const u = 1 - s;
             return {
-              x: u * u * u * hx + 3 * u * u * s * mx + 3 * u * s * s * mx + s * s * s * n.x,
-              y: u * u * u * hy + 3 * u * u * s * hy + 3 * u * s * s * n.y + s * s * s * n.y,
+              x: u * u * u * hx + 3 * u * u * s * c1.x + 3 * u * s * s * c2.x + s * s * s * n.x,
+              y: u * u * u * hy + 3 * u * u * s * c1.y + 3 * u * s * s * c2.y + s * s * s * n.y,
             };
           };
           const b = bx(k);
@@ -485,7 +499,7 @@ export const Integrations: React.FC<P> = ({t}) => {
           <Logo size={52} />
         </div>
       </Reveal>
-      {TOOLS.map((n, i) => {
+      {tools.map((n, i) => {
         const p = easeBack(clamp((t - 1.2 - i * 0.07) / 0.45));
         const o = 1 - prog(t, 5.4, 0.5);
         if (t < 1.2 + i * 0.07) return null;
@@ -518,6 +532,7 @@ export const Integrations: React.FC<P> = ({t}) => {
 const WORDS = ['AI CHATBOTS.', 'BULK CAMPAIGNS.', 'CRM BUILT-IN.', 'AUTO FOLLOW-UPS.', 'NO CODE NEEDED.'];
 
 export const Words: React.FC<P> = ({t}) => {
+  const v = useV();
   // focus steps from word to word with a short ease each time
   let f = 0;
   for (let i = 1; i < WORDS.length; i++) f += prog(t, 0.5 + i * 1.05, 0.45, easeInOut);
@@ -537,7 +552,7 @@ export const Words: React.FC<P> = ({t}) => {
               position: 'absolute',
               left: 0,
               right: 0,
-              top: 540 + d * 96 - 46,
+              top: (v ? 960 : 540) + d * 96 - 46,
               textAlign: 'center',
               fontFamily: FONT,
               fontSize: 78,

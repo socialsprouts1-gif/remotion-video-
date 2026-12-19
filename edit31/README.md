@@ -10,6 +10,8 @@ npm run score     # synthesise public/audio/score.wav (music bed + UI sounds)
 npx remotion render Film out/neurachat-demo.mp4 --browser-executable=<chrome-headless-shell>
 ```
 
+Vertical cut (1080 × 1920): `npx remotion render FilmVertical out/neurachat-demo-vertical.mp4 --browser-executable=<chrome-headless-shell>`. Layout picks vertical positions from `VertCtx` (`vx/vy/vw` on `Enter`, `VCARD`/`VPHONE` slots in `src/ui.tsx`).
+
 For review frames: `COMP=Film REMOTION_BROWSER=<chrome> node scripts/stills.mjs 60 600 1500`.
 
 ## Timeline (`src/timeline.json`)

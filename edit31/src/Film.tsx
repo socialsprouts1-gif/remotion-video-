@@ -1,6 +1,6 @@
 import React from 'react';
 import {AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame} from 'remotion';
-import {C, FONT, FPS, prog, easeInOut} from './lib';
+import {C, FONT, FPS, prog, easeInOut, VertCtx} from './lib';
 import {Logo} from './ui';
 import {Hook, Meet, Campaigns, Schedule, Chatbots} from './scenes1';
 import {Inbox, FollowUps, FaqShop, Analytics, Integrations, Words, EndCard} from './scenes2';
@@ -29,16 +29,18 @@ const Scene: React.FC<{id: string}> = ({id}) => {
 
 const fontCss = `@font-face{font-family:"InterV";src:url("${staticFile('fonts/inter-var.woff2')}") format("woff2");font-weight:100 900;font-display:block;}`;
 
-export const Film: React.FC = () => {
+export const Film: React.FC<{vertical?: boolean}> = ({vertical = false}) => {
+  const v = vertical;
   const frame = useCurrentFrame();
   const t = frame / FPS;
   // soft green light drifting behind everything
-  const gx = 1250 + Math.sin(t * 0.21) * 260;
-  const gy = 470 + Math.cos(t * 0.17) * 140;
+  const gx = (v ? 700 : 1250) + Math.sin(t * 0.21) * (v ? 200 : 260);
+  const gy = (v ? 900 : 470) + Math.cos(t * 0.17) * (v ? 260 : 140);
   const grid = prog(t, 15.6, 1.0, easeInOut) * (1 - prog(t, 77.6, 0.8, easeInOut));
   // the small wordmark in the corner, as in every feature shot
   const corner = (1 - prog(t, 7.9, 0.5)) + prog(t, 16.0, 0.6) * (1 - prog(t, 77.5, 0.5));
   return (
+    <VertCtx.Provider value={v}>
     <AbsoluteFill style={{background: C.bg, fontFamily: FONT, color: C.ink, overflow: 'hidden'}}>
       <style>{fontCss}</style>
       <div
@@ -60,7 +62,7 @@ export const Film: React.FC = () => {
         }}
       />
       {corner > 0.001 && (
-        <div style={{position: 'absolute', right: 96, top: 72, opacity: corner}}>
+        <div style={{position: 'absolute', right: v ? 72 : 96, top: v ? 96 : 72, opacity: corner}}>
           <Logo size={44} />
         </div>
       )}
@@ -71,5 +73,6 @@ export const Film: React.FC = () => {
       ))}
       <Audio src={staticFile('audio/score.wav')} />
     </AbsoluteFill>
+    </VertCtx.Provider>
   );
 };
