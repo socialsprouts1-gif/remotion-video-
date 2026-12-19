@@ -1,0 +1,22 @@
+{
+  "name": "neuraxine-5-tasks",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Neuraxine: 5 tasks to automate this week (9:16 motion graphics reel)",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts FiveTasks out/neuraxine-5-tasks-9x16.mp4 --codec=h264",
+    "cover": "remotion still src/index.ts Cover out/cover.png --frame=72",
+    "sfx": "python3 scripts/make_sfx.py"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.534",
+    "remotion": "4.0.534",
+    "react": "19.1.0",
+    "react-dom": "19.1.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "typescript": "^5.6.0"
+  }
+}
