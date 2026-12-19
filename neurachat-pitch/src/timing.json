@@ -1,0 +1,1563 @@
+{
+ "fps": 30,
+ "frames": 2249,
+ "engine": "edge",
+ "scenes": [
+  {
+   "id": "hook",
+   "from": 0,
+   "frames": 191,
+   "voStart": 0.3,
+   "voDur": 5.73
+  },
+  {
+   "id": "fearLoss",
+   "from": 191,
+   "frames": 329,
+   "voStart": 6.717,
+   "voDur": 10.11
+  },
+  {
+   "id": "fearProblems",
+   "from": 520,
+   "frames": 268,
+   "voStart": 17.583,
+   "voDur": 7.77
+  },
+  {
+   "id": "benefits",
+   "from": 788,
+   "frames": 455,
+   "voStart": 27.117,
+   "voDur": 13.83
+  },
+  {
+   "id": "result",
+   "from": 1243,
+   "frames": 144,
+   "voStart": 41.733,
+   "voDur": 4.15
+  },
+  {
+   "id": "price",
+   "from": 1387,
+   "frames": 333,
+   "voStart": 46.583,
+   "voDur": 9.65
+  },
+  {
+   "id": "why",
+   "from": 1720,
+   "frames": 135,
+   "voStart": 57.583,
+   "voDur": 3.95
+  },
+  {
+   "id": "cta",
+   "from": 1855,
+   "frames": 394,
+   "voStart": 62.183,
+   "voDur": 10.87
+  }
+ ],
+ "words": [
+  {
+   "w": "Ganesh",
+   "s": 0.3,
+   "e": 0.553,
+   "scene": "hook",
+   "hl": true
+  },
+  {
+   "w": "ji,",
+   "s": 0.553,
+   "e": 0.762,
+   "scene": "hook",
+   "hl": false
+  },
+  {
+   "w": "Krishna",
+   "s": 0.903,
+   "e": 1.153,
+   "scene": "hook",
+   "hl": true
+  },
+  {
+   "w": "Mobile",
+   "s": 1.153,
+   "e": 1.453,
+   "scene": "hook",
+   "hl": true
+  },
+  {
+   "w": "pe",
+   "s": 1.47,
+   "e": 1.595,
+   "scene": "hook",
+   "hl": false
+  },
+  {
+   "w": "roz",
+   "s": 1.595,
+   "e": 1.837,
+   "scene": "hook",
+   "hl": false
+  },
+  {
+   "w": "kitne",
+   "s": 1.845,
+   "e": 2.095,
+   "scene": "hook",
+   "hl": false
+  },
+  {
+   "w": "WhatsApp",
+   "s": 2.095,
+   "e": 2.495,
+   "scene": "hook",
+   "hl": true
+  },
+  {
+   "w": "message",
+   "s": 2.495,
+   "e": 2.803,
+   "scene": "hook",
+   "hl": false
+  },
+  {
+   "w": "aate",
+   "s": 2.845,
+   "e": 3.07,
+   "scene": "hook",
+   "hl": false
+  },
+  {
+   "w": "hain?",
+   "s": 3.078,
+   "e": 3.587,
+   "scene": "hook",
+   "hl": false
+  },
+  {
+   "w": "Aur",
+   "s": 4.228,
+   "e": 4.37,
+   "scene": "hook",
+   "hl": false
+  },
+  {
+   "w": "kitne",
+   "s": 4.378,
+   "e": 4.67,
+   "scene": "hook",
+   "hl": false
+  },
+  {
+   "w": "ka",
+   "s": 4.67,
+   "e": 4.787,
+   "scene": "hook",
+   "hl": false
+  },
+  {
+   "w": "reply",
+   "s": 4.787,
+   "e": 5.087,
+   "scene": "hook",
+   "hl": true
+  },
+  {
+   "w": "time",
+   "s": 5.087,
+   "e": 5.312,
+   "scene": "hook",
+   "hl": false
+  },
+  {
+   "w": "pe",
+   "s": 5.312,
+   "e": 5.428,
+   "scene": "hook",
+   "hl": false
+  },
+  {
+   "w": "ho",
+   "s": 5.428,
+   "e": 5.528,
+   "scene": "hook",
+   "hl": false
+  },
+  {
+   "w": "paata",
+   "s": 5.528,
+   "e": 5.787,
+   "scene": "hook",
+   "hl": false
+  },
+  {
+   "w": "hai?",
+   "s": 5.787,
+   "e": 5.995,
+   "scene": "hook",
+   "hl": false
+  },
+  {
+   "w": "Shop",
+   "s": 6.717,
+   "e": 6.892,
+   "scene": "fearLoss",
+   "hl": false
+  },
+  {
+   "w": "pe",
+   "s": 6.892,
+   "e": 7.025,
+   "scene": "fearLoss",
+   "hl": false
+  },
+  {
+   "w": "rush",
+   "s": 7.025,
+   "e": 7.192,
+   "scene": "fearLoss",
+   "hl": true
+  },
+  {
+   "w": "hai,",
+   "s": 7.192,
+   "e": 7.383,
+   "scene": "fearLoss",
+   "hl": false
+  },
+  {
+   "w": "aap",
+   "s": 7.508,
+   "e": 7.683,
+   "scene": "fearLoss",
+   "hl": false
+  },
+  {
+   "w": "customer",
+   "s": 7.683,
+   "e": 7.975,
+   "scene": "fearLoss",
+   "hl": false
+  },
+  {
+   "w": "sambhal",
+   "s": 7.975,
+   "e": 8.333,
+   "scene": "fearLoss",
+   "hl": false
+  },
+  {
+   "w": "rahe",
+   "s": 8.333,
+   "e": 8.542,
+   "scene": "fearLoss",
+   "hl": false
+  },
+  {
+   "w": "ho,",
+   "s": 8.542,
+   "e": 8.725,
+   "scene": "fearLoss",
+   "hl": false
+  },
+  {
+   "w": "aur",
+   "s": 8.9,
+   "e": 9.008,
+   "scene": "fearLoss",
+   "hl": false
+  },
+  {
+   "w": "udhar",
+   "s": 9.083,
+   "e": 9.3,
+   "scene": "fearLoss",
+   "hl": false
+  },
+  {
+   "w": "retailer",
+   "s": 9.3,
+   "e": 9.608,
+   "scene": "fearLoss",
+   "hl": false
+  },
+  {
+   "w": "ka",
+   "s": 9.608,
+   "e": 9.725,
+   "scene": "fearLoss",
+   "hl": false
+  },
+  {
+   "w": "message",
+   "s": 9.725,
+   "e": 10.025,
+   "scene": "fearLoss",
+   "hl": false
+  },
+  {
+   "w": "pada",
+   "s": 10.025,
+   "e": 10.258,
+   "scene": "fearLoss",
+   "hl": false
+  },
+  {
+   "w": "hai.",
+   "s": 10.517,
+   "e": 10.725,
+   "scene": "fearLoss",
+   "hl": false
+  },
+  {
+   "w": "Mobile",
+   "s": 11.3,
+   "e": 11.625,
+   "scene": "fearLoss",
+   "hl": true
+  },
+  {
+   "w": "market",
+   "s": 11.625,
+   "e": 11.958,
+   "scene": "fearLoss",
+   "hl": false
+  },
+  {
+   "w": "mein",
+   "s": 11.958,
+   "e": 12.083,
+   "scene": "fearLoss",
+   "hl": false
+  },
+  {
+   "w": "rate",
+   "s": 12.083,
+   "e": 12.292,
+   "scene": "fearLoss",
+   "hl": true
+  },
+  {
+   "w": "roz",
+   "s": 12.292,
+   "e": 12.508,
+   "scene": "fearLoss",
+   "hl": false
+  },
+  {
+   "w": "badalta",
+   "s": 12.508,
+   "e": 12.867,
+   "scene": "fearLoss",
+   "hl": false
+  },
+  {
+   "w": "hai.",
+   "s": 12.867,
+   "e": 13.075,
+   "scene": "fearLoss",
+   "hl": false
+  },
+  {
+   "w": "Jo",
+   "s": 13.967,
+   "e": 14.158,
+   "scene": "fearLoss",
+   "hl": false
+  },
+  {
+   "w": "wholesaler",
+   "s": 14.158,
+   "e": 14.55,
+   "scene": "fearLoss",
+   "hl": true
+  },
+  {
+   "w": "pehle",
+   "s": 14.55,
+   "e": 14.817,
+   "scene": "fearLoss",
+   "hl": false
+  },
+  {
+   "w": "rate",
+   "s": 14.817,
+   "e": 15.025,
+   "scene": "fearLoss",
+   "hl": true
+  },
+  {
+   "w": "bhejta",
+   "s": 15.025,
+   "e": 15.408,
+   "scene": "fearLoss",
+   "hl": false
+  },
+  {
+   "w": "hai,",
+   "s": 15.408,
+   "e": 15.583,
+   "scene": "fearLoss",
+   "hl": false
+  },
+  {
+   "w": "order",
+   "s": 15.75,
+   "e": 15.967,
+   "scene": "fearLoss",
+   "hl": true
+  },
+  {
+   "w": "usi",
+   "s": 16.025,
+   "e": 16.208,
+   "scene": "fearLoss",
+   "hl": false
+  },
+  {
+   "w": "ko",
+   "s": 16.217,
+   "e": 16.325,
+   "scene": "fearLoss",
+   "hl": false
+  },
+  {
+   "w": "milta",
+   "s": 16.325,
+   "e": 16.608,
+   "scene": "fearLoss",
+   "hl": false
+  },
+  {
+   "w": "hai.",
+   "s": 16.608,
+   "e": 16.817,
+   "scene": "fearLoss",
+   "hl": false
+  },
+  {
+   "w": "Ek-ek",
+   "s": 17.583,
+   "e": 17.865,
+   "scene": "fearProblems",
+   "hl": false
+  },
+  {
+   "w": "ko",
+   "s": 17.865,
+   "e": 17.998,
+   "scene": "fearProblems",
+   "hl": false
+  },
+  {
+   "w": "price",
+   "s": 17.998,
+   "e": 18.282,
+   "scene": "fearProblems",
+   "hl": false
+  },
+  {
+   "w": "list",
+   "s": 18.282,
+   "e": 18.49,
+   "scene": "fearProblems",
+   "hl": false
+  },
+  {
+   "w": "bhejna,",
+   "s": 18.507,
+   "e": 18.89,
+   "scene": "fearProblems",
+   "hl": false
+  },
+  {
+   "w": "ghante",
+   "s": 18.998,
+   "e": 19.265,
+   "scene": "fearProblems",
+   "hl": false
+  },
+  {
+   "w": "barbaad.",
+   "s": 19.265,
+   "e": 19.623,
+   "scene": "fearProblems",
+   "hl": true
+  },
+  {
+   "w": "Normal",
+   "s": 20.273,
+   "e": 20.615,
+   "scene": "fearProblems",
+   "hl": false
+  },
+  {
+   "w": "WhatsApp",
+   "s": 20.615,
+   "e": 21.04,
+   "scene": "fearProblems",
+   "hl": true
+  },
+  {
+   "w": "ka",
+   "s": 21.065,
+   "e": 21.148,
+   "scene": "fearProblems",
+   "hl": false
+  },
+  {
+   "w": "broadcast",
+   "s": 21.148,
+   "e": 21.598,
+   "scene": "fearProblems",
+   "hl": false
+  },
+  {
+   "w": "sabko",
+   "s": 21.607,
+   "e": 21.907,
+   "scene": "fearProblems",
+   "hl": false
+  },
+  {
+   "w": "pahunchta",
+   "s": 21.907,
+   "e": 22.29,
+   "scene": "fearProblems",
+   "hl": false
+  },
+  {
+   "w": "bhi",
+   "s": 22.29,
+   "e": 22.407,
+   "scene": "fearProblems",
+   "hl": false
+  },
+  {
+   "w": "nahi.",
+   "s": 22.415,
+   "e": 22.732,
+   "scene": "fearProblems",
+   "hl": false
+  },
+  {
+   "w": "Aur",
+   "s": 23.39,
+   "e": 23.532,
+   "scene": "fearProblems",
+   "hl": false
+  },
+  {
+   "w": "zyada",
+   "s": 23.548,
+   "e": 23.857,
+   "scene": "fearProblems",
+   "hl": false
+  },
+  {
+   "w": "bulk",
+   "s": 23.857,
+   "e": 24.065,
+   "scene": "fearProblems",
+   "hl": false
+  },
+  {
+   "w": "bheja",
+   "s": 24.065,
+   "e": 24.373,
+   "scene": "fearProblems",
+   "hl": false
+  },
+  {
+   "w": "toh",
+   "s": 24.373,
+   "e": 24.49,
+   "scene": "fearProblems",
+   "hl": false
+  },
+  {
+   "w": "number",
+   "s": 24.49,
+   "e": 24.757,
+   "scene": "fearProblems",
+   "hl": false
+  },
+  {
+   "w": "ban",
+   "s": 24.757,
+   "e": 24.948,
+   "scene": "fearProblems",
+   "hl": true
+  },
+  {
+   "w": "ka",
+   "s": 24.982,
+   "e": 25.098,
+   "scene": "fearProblems",
+   "hl": false
+  },
+  {
+   "w": "risk.",
+   "s": 25.098,
+   "e": 25.29,
+   "scene": "fearProblems",
+   "hl": true
+  },
+  {
+   "w": "NeuraChat",
+   "s": 27.117,
+   "e": 27.54,
+   "scene": "benefits",
+   "hl": true
+  },
+  {
+   "w": "ke",
+   "s": 27.548,
+   "e": 27.64,
+   "scene": "benefits",
+   "hl": false
+  },
+  {
+   "w": "saath",
+   "s": 27.64,
+   "e": 27.882,
+   "scene": "benefits",
+   "hl": false
+  },
+  {
+   "w": "ek",
+   "s": 27.99,
+   "e": 28.157,
+   "scene": "benefits",
+   "hl": false
+  },
+  {
+   "w": "click",
+   "s": 28.157,
+   "e": 28.348,
+   "scene": "benefits",
+   "hl": true
+  },
+  {
+   "w": "mein",
+   "s": 28.348,
+   "e": 28.49,
+   "scene": "benefits",
+   "hl": false
+  },
+  {
+   "w": "aaj",
+   "s": 28.557,
+   "e": 28.74,
+   "scene": "benefits",
+   "hl": false
+  },
+  {
+   "w": "ka",
+   "s": 28.748,
+   "e": 28.848,
+   "scene": "benefits",
+   "hl": false
+  },
+  {
+   "w": "price",
+   "s": 28.865,
+   "e": 29.123,
+   "scene": "benefits",
+   "hl": false
+  },
+  {
+   "w": "list",
+   "s": 29.123,
+   "e": 29.332,
+   "scene": "benefits",
+   "hl": false
+  },
+  {
+   "w": "aur",
+   "s": 29.398,
+   "e": 29.515,
+   "scene": "benefits",
+   "hl": false
+  },
+  {
+   "w": "offers",
+   "s": 29.598,
+   "e": 29.865,
+   "scene": "benefits",
+   "hl": false
+  },
+  {
+   "w": "sabhi",
+   "s": 29.865,
+   "e": 30.107,
+   "scene": "benefits",
+   "hl": false
+  },
+  {
+   "w": "retailers",
+   "s": 30.115,
+   "e": 30.473,
+   "scene": "benefits",
+   "hl": true
+  },
+  {
+   "w": "tak.",
+   "s": 30.473,
+   "e": 30.698,
+   "scene": "benefits",
+   "hl": false
+  },
+  {
+   "w": "Chatbot",
+   "s": 31.307,
+   "e": 31.698,
+   "scene": "benefits",
+   "hl": true
+  },
+  {
+   "w": "24",
+   "s": 31.698,
+   "e": 32.057,
+   "scene": "benefits",
+   "hl": true
+  },
+  {
+   "w": "ghante",
+   "s": 32.057,
+   "e": 32.323,
+   "scene": "benefits",
+   "hl": false
+  },
+  {
+   "w": "stock",
+   "s": 32.323,
+   "e": 32.607,
+   "scene": "benefits",
+   "hl": false
+  },
+  {
+   "w": "aur",
+   "s": 32.623,
+   "e": 32.765,
+   "scene": "benefits",
+   "hl": false
+  },
+  {
+   "w": "rate",
+   "s": 32.765,
+   "e": 32.982,
+   "scene": "benefits",
+   "hl": true
+  },
+  {
+   "w": "ka",
+   "s": 32.982,
+   "e": 33.107,
+   "scene": "benefits",
+   "hl": false
+  },
+  {
+   "w": "jawab",
+   "s": 33.107,
+   "e": 33.39,
+   "scene": "benefits",
+   "hl": false
+  },
+  {
+   "w": "dega.",
+   "s": 33.39,
+   "e": 33.673,
+   "scene": "benefits",
+   "hl": false
+  },
+  {
+   "w": "Menu",
+   "s": 34.365,
+   "e": 34.623,
+   "scene": "benefits",
+   "hl": false
+  },
+  {
+   "w": "se",
+   "s": 34.623,
+   "e": 34.765,
+   "scene": "benefits",
+   "hl": false
+  },
+  {
+   "w": "order,",
+   "s": 34.815,
+   "e": 35.082,
+   "scene": "benefits",
+   "hl": true
+  },
+  {
+   "w": "visit",
+   "s": 35.148,
+   "e": 35.398,
+   "scene": "benefits",
+   "hl": false
+  },
+  {
+   "w": "booking,",
+   "s": 35.398,
+   "e": 35.682,
+   "scene": "benefits",
+   "hl": false
+  },
+  {
+   "w": "sab",
+   "s": 35.79,
+   "e": 35.982,
+   "scene": "benefits",
+   "hl": false
+  },
+  {
+   "w": "WhatsApp",
+   "s": 35.982,
+   "e": 36.398,
+   "scene": "benefits",
+   "hl": true
+  },
+  {
+   "w": "pe.",
+   "s": 36.398,
+   "e": 36.598,
+   "scene": "benefits",
+   "hl": false
+  },
+  {
+   "w": "Follow-up",
+   "s": 37.257,
+   "e": 37.598,
+   "scene": "benefits",
+   "hl": false
+  },
+  {
+   "w": "automatic.",
+   "s": 37.632,
+   "e": 38.132,
+   "scene": "benefits",
+   "hl": true
+  },
+  {
+   "w": "Aap",
+   "s": 38.765,
+   "e": 38.923,
+   "scene": "benefits",
+   "hl": false
+  },
+  {
+   "w": "shop",
+   "s": 38.948,
+   "e": 39.19,
+   "scene": "benefits",
+   "hl": false
+  },
+  {
+   "w": "chalao,",
+   "s": 39.19,
+   "e": 39.548,
+   "scene": "benefits",
+   "hl": false
+  },
+  {
+   "w": "WhatsApp",
+   "s": 39.64,
+   "e": 40.048,
+   "scene": "benefits",
+   "hl": true
+  },
+  {
+   "w": "NeuraChat",
+   "s": 40.048,
+   "e": 40.473,
+   "scene": "benefits",
+   "hl": true
+  },
+  {
+   "w": "chalayega.",
+   "s": 40.473,
+   "e": 40.873,
+   "scene": "benefits",
+   "hl": false
+  },
+  {
+   "w": "Har",
+   "s": 41.733,
+   "e": 41.808,
+   "scene": "result",
+   "hl": false
+  },
+  {
+   "w": "message",
+   "s": 41.817,
+   "e": 42.133,
+   "scene": "result",
+   "hl": false
+  },
+  {
+   "w": "ka",
+   "s": 42.158,
+   "e": 42.242,
+   "scene": "result",
+   "hl": false
+  },
+  {
+   "w": "reply,",
+   "s": 42.242,
+   "e": 42.608,
+   "scene": "result",
+   "hl": true
+  },
+  {
+   "w": "har",
+   "s": 42.708,
+   "e": 42.85,
+   "scene": "result",
+   "hl": false
+  },
+  {
+   "w": "offer",
+   "s": 42.925,
+   "e": 43.158,
+   "scene": "result",
+   "hl": false
+  },
+  {
+   "w": "har",
+   "s": 43.158,
+   "e": 43.325,
+   "scene": "result",
+   "hl": false
+  },
+  {
+   "w": "retailer",
+   "s": 43.325,
+   "e": 43.65,
+   "scene": "result",
+   "hl": false
+  },
+  {
+   "w": "tak,",
+   "s": 43.65,
+   "e": 43.833,
+   "scene": "result",
+   "hl": false
+  },
+  {
+   "w": "aur",
+   "s": 43.958,
+   "e": 44.083,
+   "scene": "result",
+   "hl": false
+  },
+  {
+   "w": "zyada",
+   "s": 44.083,
+   "e": 44.392,
+   "scene": "result",
+   "hl": false
+  },
+  {
+   "w": "orders,",
+   "s": 44.433,
+   "e": 44.75,
+   "scene": "result",
+   "hl": true
+  },
+  {
+   "w": "bina",
+   "s": 44.8,
+   "e": 45.017,
+   "scene": "result",
+   "hl": false
+  },
+  {
+   "w": "extra",
+   "s": 45.075,
+   "e": 45.392,
+   "scene": "result",
+   "hl": false
+  },
+  {
+   "w": "staff",
+   "s": 45.392,
+   "e": 45.65,
+   "scene": "result",
+   "hl": true
+  },
+  {
+   "w": "ke.",
+   "s": 45.65,
+   "e": 45.825,
+   "scene": "result",
+   "hl": false
+  },
+  {
+   "w": "Dusre",
+   "s": 46.583,
+   "e": 46.853,
+   "scene": "price",
+   "hl": false
+  },
+  {
+   "w": "platforms",
+   "s": 46.87,
+   "e": 47.403,
+   "scene": "price",
+   "hl": false
+  },
+  {
+   "w": "saal",
+   "s": 47.403,
+   "e": 47.62,
+   "scene": "price",
+   "hl": false
+  },
+  {
+   "w": "ka",
+   "s": 47.645,
+   "e": 47.745,
+   "scene": "price",
+   "hl": false
+  },
+  {
+   "w": "16",
+   "s": 47.745,
+   "e": 48.02,
+   "scene": "price",
+   "hl": true
+  },
+  {
+   "w": "se",
+   "s": 48.02,
+   "e": 48.162,
+   "scene": "price",
+   "hl": false
+  },
+  {
+   "w": "26",
+   "s": 48.17,
+   "e": 48.562,
+   "scene": "price",
+   "hl": true
+  },
+  {
+   "w": "hazaar",
+   "s": 48.562,
+   "e": 48.795,
+   "scene": "price",
+   "hl": false
+  },
+  {
+   "w": "lete",
+   "s": 48.795,
+   "e": 49.028,
+   "scene": "price",
+   "hl": false
+  },
+  {
+   "w": "hain.",
+   "s": 49.045,
+   "e": 49.537,
+   "scene": "price",
+   "hl": false
+  },
+  {
+   "w": "NeuraChat",
+   "s": 50.12,
+   "e": 50.578,
+   "scene": "price",
+   "hl": true
+  },
+  {
+   "w": "ka",
+   "s": 50.578,
+   "e": 50.687,
+   "scene": "price",
+   "hl": false
+  },
+  {
+   "w": "plan",
+   "s": 50.687,
+   "e": 50.928,
+   "scene": "price",
+   "hl": false
+  },
+  {
+   "w": "15",
+   "s": 50.937,
+   "e": 51.203,
+   "scene": "price",
+   "hl": false
+  },
+  {
+   "w": "hazaar",
+   "s": 51.203,
+   "e": 51.478,
+   "scene": "price",
+   "hl": false
+  },
+  {
+   "w": "ka",
+   "s": 51.478,
+   "e": 51.62,
+   "scene": "price",
+   "hl": false
+  },
+  {
+   "w": "hai,",
+   "s": 51.62,
+   "e": 51.787,
+   "scene": "price",
+   "hl": false
+  },
+  {
+   "w": "par",
+   "s": 51.928,
+   "e": 52.062,
+   "scene": "price",
+   "hl": false
+  },
+  {
+   "w": "aapke",
+   "s": 52.145,
+   "e": 52.437,
+   "scene": "price",
+   "hl": false
+  },
+  {
+   "w": "liye",
+   "s": 52.437,
+   "e": 52.595,
+   "scene": "price",
+   "hl": false
+  },
+  {
+   "w": "sirf",
+   "s": 52.595,
+   "e": 52.853,
+   "scene": "price",
+   "hl": true
+  },
+  {
+   "w": "8",
+   "s": 52.895,
+   "e": 53.062,
+   "scene": "price",
+   "hl": true
+  },
+  {
+   "w": "hazaar",
+   "s": 53.07,
+   "e": 53.303,
+   "scene": "price",
+   "hl": false
+  },
+  {
+   "w": "saal",
+   "s": 53.303,
+   "e": 53.503,
+   "scene": "price",
+   "hl": false
+  },
+  {
+   "w": "ka.",
+   "s": 53.52,
+   "e": 53.678,
+   "scene": "price",
+   "hl": false
+  },
+  {
+   "w": "Aur",
+   "s": 54.37,
+   "e": 54.512,
+   "scene": "price",
+   "hl": false
+  },
+  {
+   "w": "do",
+   "s": 54.52,
+   "e": 54.678,
+   "scene": "price",
+   "hl": false
+  },
+  {
+   "w": "number",
+   "s": 54.678,
+   "e": 54.92,
+   "scene": "price",
+   "hl": false
+  },
+  {
+   "w": "chahiye",
+   "s": 54.937,
+   "e": 55.27,
+   "scene": "price",
+   "hl": false
+  },
+  {
+   "w": "toh",
+   "s": 55.27,
+   "e": 55.403,
+   "scene": "price",
+   "hl": false
+  },
+  {
+   "w": "sirf",
+   "s": 55.403,
+   "e": 55.662,
+   "scene": "price",
+   "hl": true
+  },
+  {
+   "w": "10",
+   "s": 55.662,
+   "e": 55.87,
+   "scene": "price",
+   "hl": true
+  },
+  {
+   "w": "hazaar.",
+   "s": 55.87,
+   "e": 56.128,
+   "scene": "price",
+   "hl": false
+  },
+  {
+   "w": "Official",
+   "s": 57.583,
+   "e": 57.965,
+   "scene": "why",
+   "hl": true
+  },
+  {
+   "w": "Meta",
+   "s": 57.965,
+   "e": 58.215,
+   "scene": "why",
+   "hl": true
+  },
+  {
+   "w": "API,",
+   "s": 58.265,
+   "e": 58.665,
+   "scene": "why",
+   "hl": false
+  },
+  {
+   "w": "saal",
+   "s": 58.773,
+   "e": 58.998,
+   "scene": "why",
+   "hl": false
+  },
+  {
+   "w": "ka",
+   "s": 59.023,
+   "e": 59.132,
+   "scene": "why",
+   "hl": false
+  },
+  {
+   "w": "price,",
+   "s": 59.148,
+   "e": 59.457,
+   "scene": "why",
+   "hl": false
+  },
+  {
+   "w": "setup",
+   "s": 59.548,
+   "e": 59.848,
+   "scene": "why",
+   "hl": true
+  },
+  {
+   "w": "hum",
+   "s": 59.848,
+   "e": 59.982,
+   "scene": "why",
+   "hl": false
+  },
+  {
+   "w": "karenge,",
+   "s": 60.007,
+   "e": 60.365,
+   "scene": "why",
+   "hl": false
+  },
+  {
+   "w": "aur",
+   "s": 60.557,
+   "e": 60.673,
+   "scene": "why",
+   "hl": false
+  },
+  {
+   "w": "support",
+   "s": 60.673,
+   "e": 61.007,
+   "scene": "why",
+   "hl": false
+  },
+  {
+   "w": "India",
+   "s": 61.057,
+   "e": 61.298,
+   "scene": "why",
+   "hl": true
+  },
+  {
+   "w": "mein.",
+   "s": 61.298,
+   "e": 61.532,
+   "scene": "why",
+   "hl": false
+  },
+  {
+   "w": "Ganesh",
+   "s": 62.183,
+   "e": 62.465,
+   "scene": "cta",
+   "hl": true
+  },
+  {
+   "w": "ji,",
+   "s": 62.465,
+   "e": 62.673,
+   "scene": "cta",
+   "hl": false
+  },
+  {
+   "w": "ye",
+   "s": 62.723,
+   "e": 62.857,
+   "scene": "cta",
+   "hl": false
+  },
+  {
+   "w": "discount",
+   "s": 62.865,
+   "e": 63.257,
+   "scene": "cta",
+   "hl": true
+  },
+  {
+   "w": "price",
+   "s": 63.257,
+   "e": 63.548,
+   "scene": "cta",
+   "hl": false
+  },
+  {
+   "w": "limited",
+   "s": 63.548,
+   "e": 63.857,
+   "scene": "cta",
+   "hl": true
+  },
+  {
+   "w": "time",
+   "s": 63.89,
+   "e": 64.115,
+   "scene": "cta",
+   "hl": false
+  },
+  {
+   "w": "ke",
+   "s": 64.115,
+   "e": 64.232,
+   "scene": "cta",
+   "hl": false
+  },
+  {
+   "w": "liye",
+   "s": 64.248,
+   "e": 64.415,
+   "scene": "cta",
+   "hl": false
+  },
+  {
+   "w": "hai.",
+   "s": 64.415,
+   "e": 64.64,
+   "scene": "cta",
+   "hl": false
+  },
+  {
+   "w": "Har",
+   "s": 65.498,
+   "e": 65.657,
+   "scene": "cta",
+   "hl": false
+  },
+  {
+   "w": "din",
+   "s": 65.665,
+   "e": 65.823,
+   "scene": "cta",
+   "hl": false
+  },
+  {
+   "w": "jo",
+   "s": 65.857,
+   "e": 65.982,
+   "scene": "cta",
+   "hl": false
+  },
+  {
+   "w": "aap",
+   "s": 66.032,
+   "e": 66.223,
+   "scene": "cta",
+   "hl": false
+  },
+  {
+   "w": "wait",
+   "s": 66.223,
+   "e": 66.44,
+   "scene": "cta",
+   "hl": false
+  },
+  {
+   "w": "karte",
+   "s": 66.457,
+   "e": 66.715,
+   "scene": "cta",
+   "hl": false
+  },
+  {
+   "w": "ho,",
+   "s": 66.715,
+   "e": 66.89,
+   "scene": "cta",
+   "hl": false
+  },
+  {
+   "w": "ek",
+   "s": 67.023,
+   "e": 67.182,
+   "scene": "cta",
+   "hl": false
+  },
+  {
+   "w": "aur",
+   "s": 67.182,
+   "e": 67.315,
+   "scene": "cta",
+   "hl": false
+  },
+  {
+   "w": "order",
+   "s": 67.382,
+   "e": 67.665,
+   "scene": "cta",
+   "hl": true
+  },
+  {
+   "w": "dusre",
+   "s": 67.665,
+   "e": 67.965,
+   "scene": "cta",
+   "hl": false
+  },
+  {
+   "w": "wholesaler",
+   "s": 67.965,
+   "e": 68.348,
+   "scene": "cta",
+   "hl": true
+  },
+  {
+   "w": "ke",
+   "s": 68.348,
+   "e": 68.465,
+   "scene": "cta",
+   "hl": false
+  },
+  {
+   "w": "paas",
+   "s": 68.465,
+   "e": 68.665,
+   "scene": "cta",
+   "hl": false
+  },
+  {
+   "w": "jaata",
+   "s": 68.665,
+   "e": 68.915,
+   "scene": "cta",
+   "hl": false
+  },
+  {
+   "w": "hai.",
+   "s": 68.915,
+   "e": 69.14,
+   "scene": "cta",
+   "hl": false
+  },
+  {
+   "w": "Aaj",
+   "s": 70.015,
+   "e": 70.198,
+   "scene": "cta",
+   "hl": false
+  },
+  {
+   "w": "hi",
+   "s": 70.215,
+   "e": 70.323,
+   "scene": "cta",
+   "hl": false
+  },
+  {
+   "w": "shuru",
+   "s": 70.323,
+   "e": 70.523,
+   "scene": "cta",
+   "hl": false
+  },
+  {
+   "w": "karte",
+   "s": 70.523,
+   "e": 70.798,
+   "scene": "cta",
+   "hl": false
+  },
+  {
+   "w": "hain.",
+   "s": 70.807,
+   "e": 71.307,
+   "scene": "cta",
+   "hl": false
+  },
+  {
+   "w": "Abhi",
+   "s": 71.973,
+   "e": 72.173,
+   "scene": "cta",
+   "hl": true
+  },
+  {
+   "w": "WhatsApp",
+   "s": 72.19,
+   "e": 72.615,
+   "scene": "cta",
+   "hl": true
+  },
+  {
+   "w": "kijiye.",
+   "s": 72.623,
+   "e": 72.957,
+   "scene": "cta",
+   "hl": false
+  }
+ ]
+}
