@@ -1,0 +1,18 @@
+{
+  "fps": 30,
+  "scenes": [
+    {"id": "hook", "from": 0, "to": 8.5},
+    {"id": "meet", "from": 8.5, "to": 16},
+    {"id": "campaigns", "from": 16, "to": 28},
+    {"id": "schedule", "from": 28, "to": 32},
+    {"id": "chatbots", "from": 32, "to": 42},
+    {"id": "inbox", "from": 42, "to": 54},
+    {"id": "followups", "from": 54, "to": 60},
+    {"id": "faq", "from": 60, "to": 66},
+    {"id": "analytics", "from": 66, "to": 72},
+    {"id": "integrations", "from": 72, "to": 78},
+    {"id": "words", "from": 78, "to": 85},
+    {"id": "end", "from": 85, "to": 91}
+  ],
+  "duration": 91
+}
