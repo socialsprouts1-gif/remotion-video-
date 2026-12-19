@@ -1,0 +1,1003 @@
+{
+ "fps": 30,
+ "frames": 1655,
+ "engine": "edge",
+ "scenes": [
+  {
+   "id": "hook",
+   "from": 0,
+   "frames": 106,
+   "voStart": 0.25,
+   "voDur": 2.97
+  },
+  {
+   "id": "intro",
+   "from": 106,
+   "frames": 112,
+   "voStart": 3.733,
+   "voDur": 3.29
+  },
+  {
+   "id": "t1",
+   "from": 218,
+   "frames": 342,
+   "voStart": 7.517,
+   "voDur": 10.81
+  },
+  {
+   "id": "t2",
+   "from": 560,
+   "frames": 165,
+   "voStart": 18.917,
+   "voDur": 4.89
+  },
+  {
+   "id": "t3",
+   "from": 725,
+   "frames": 191,
+   "voStart": 24.417,
+   "voDur": 5.77
+  },
+  {
+   "id": "t4",
+   "from": 916,
+   "frames": 169,
+   "voStart": 30.783,
+   "voDur": 4.99
+  },
+  {
+   "id": "t5",
+   "from": 1085,
+   "frames": 220,
+   "voStart": 36.417,
+   "voDur": 6.67
+  },
+  {
+   "id": "payoff",
+   "from": 1305,
+   "frames": 177,
+   "voStart": 43.8,
+   "voDur": 5.21
+  },
+  {
+   "id": "cta",
+   "from": 1482,
+   "frames": 173,
+   "voStart": 49.7,
+   "voDur": 3.67
+  }
+ ],
+ "words": [
+  {
+   "w": "Yeh",
+   "s": 0.25,
+   "e": 0.362,
+   "scene": "hook",
+   "hl": false
+  },
+  {
+   "w": "5",
+   "s": 0.362,
+   "e": 0.63,
+   "scene": "hook",
+   "hl": true
+  },
+  {
+   "w": "kaam",
+   "s": 0.638,
+   "e": 0.862,
+   "scene": "hook",
+   "hl": false
+  },
+  {
+   "w": "aap",
+   "s": 0.888,
+   "e": 1.078,
+   "scene": "hook",
+   "hl": false
+  },
+  {
+   "w": "abhi",
+   "s": 1.078,
+   "e": 1.311,
+   "scene": "hook",
+   "hl": false
+  },
+  {
+   "w": "bhi",
+   "s": 1.319,
+   "e": 1.44,
+   "scene": "hook",
+   "hl": false
+  },
+  {
+   "w": "haath",
+   "s": 1.457,
+   "e": 1.664,
+   "scene": "hook",
+   "hl": true
+  },
+  {
+   "w": "se",
+   "s": 1.664,
+   "e": 1.793,
+   "scene": "hook",
+   "hl": false
+  },
+  {
+   "w": "kar",
+   "s": 1.793,
+   "e": 1.914,
+   "scene": "hook",
+   "hl": false
+  },
+  {
+   "w": "rahe",
+   "s": 1.914,
+   "e": 2.121,
+   "scene": "hook",
+   "hl": false
+  },
+  {
+   "w": "ho?",
+   "s": 2.121,
+   "e": 2.302,
+   "scene": "hook",
+   "hl": false
+  },
+  {
+   "w": "Kyun?",
+   "s": 2.933,
+   "e": 3.088,
+   "scene": "hook",
+   "hl": true
+  },
+  {
+   "w": "Dekho,",
+   "s": 3.733,
+   "e": 4.041,
+   "scene": "intro",
+   "hl": false
+  },
+  {
+   "w": "AI",
+   "s": 4.119,
+   "e": 4.403,
+   "scene": "intro",
+   "hl": true
+  },
+  {
+   "w": "agent",
+   "s": 4.438,
+   "e": 4.722,
+   "scene": "intro",
+   "hl": true
+  },
+  {
+   "w": "baad",
+   "s": 4.722,
+   "e": 4.955,
+   "scene": "intro",
+   "hl": false
+  },
+  {
+   "w": "mein.",
+   "s": 4.955,
+   "e": 5.179,
+   "scene": "intro",
+   "hl": false
+  },
+  {
+   "w": "Pehle",
+   "s": 5.879,
+   "e": 6.095,
+   "scene": "intro",
+   "hl": false
+  },
+  {
+   "w": "yeh",
+   "s": 6.112,
+   "e": 6.267,
+   "scene": "intro",
+   "hl": false
+  },
+  {
+   "w": "basic",
+   "s": 6.267,
+   "e": 6.56,
+   "scene": "intro",
+   "hl": true
+  },
+  {
+   "w": "cheezein.",
+   "s": 6.577,
+   "e": 6.974,
+   "scene": "intro",
+   "hl": false
+  },
+  {
+   "w": "Ek.",
+   "s": 7.517,
+   "e": 7.664,
+   "scene": "t1",
+   "hl": true
+  },
+  {
+   "w": "Naye",
+   "s": 8.372,
+   "e": 8.579,
+   "scene": "t1",
+   "hl": false
+  },
+  {
+   "w": "lead",
+   "s": 8.605,
+   "e": 8.76,
+   "scene": "t1",
+   "hl": true
+  },
+  {
+   "w": "ko",
+   "s": 8.769,
+   "e": 8.907,
+   "scene": "t1",
+   "hl": false
+  },
+  {
+   "w": "pehla",
+   "s": 8.907,
+   "e": 9.191,
+   "scene": "t1",
+   "hl": false
+  },
+  {
+   "w": "reply.",
+   "s": 9.191,
+   "e": 9.57,
+   "scene": "t1",
+   "hl": true
+  },
+  {
+   "w": "Lead",
+   "s": 10.243,
+   "e": 10.458,
+   "scene": "t1",
+   "hl": true
+  },
+  {
+   "w": "aaya,",
+   "s": 10.484,
+   "e": 10.734,
+   "scene": "t1",
+   "hl": false
+  },
+  {
+   "w": "aapne",
+   "s": 10.889,
+   "e": 11.191,
+   "scene": "t1",
+   "hl": false
+  },
+  {
+   "w": "do",
+   "s": 11.191,
+   "e": 11.346,
+   "scene": "t1",
+   "hl": true
+  },
+  {
+   "w": "ghante",
+   "s": 11.346,
+   "e": 11.639,
+   "scene": "t1",
+   "hl": true
+  },
+  {
+   "w": "baad",
+   "s": 11.639,
+   "e": 11.881,
+   "scene": "t1",
+   "hl": false
+  },
+  {
+   "w": "reply",
+   "s": 11.907,
+   "e": 12.234,
+   "scene": "t1",
+   "hl": true
+  },
+  {
+   "w": "kiya...",
+   "s": 12.234,
+   "e": 12.493,
+   "scene": "t1",
+   "hl": false
+  },
+  {
+   "w": "woh",
+   "s": 13.2,
+   "e": 13.364,
+   "scene": "t1",
+   "hl": false
+  },
+  {
+   "w": "tab",
+   "s": 13.364,
+   "e": 13.553,
+   "scene": "t1",
+   "hl": false
+  },
+  {
+   "w": "tak",
+   "s": 13.562,
+   "e": 13.717,
+   "scene": "t1",
+   "hl": false
+  },
+  {
+   "w": "kisi",
+   "s": 13.717,
+   "e": 14.01,
+   "scene": "t1",
+   "hl": false
+  },
+  {
+   "w": "aur",
+   "s": 14.027,
+   "e": 14.183,
+   "scene": "t1",
+   "hl": false
+  },
+  {
+   "w": "se",
+   "s": 14.183,
+   "e": 14.329,
+   "scene": "t1",
+   "hl": false
+  },
+  {
+   "w": "baat",
+   "s": 14.329,
+   "e": 14.553,
+   "scene": "t1",
+   "hl": false
+  },
+  {
+   "w": "kar",
+   "s": 14.57,
+   "e": 14.683,
+   "scene": "t1",
+   "hl": false
+  },
+  {
+   "w": "chuka",
+   "s": 14.683,
+   "e": 14.933,
+   "scene": "t1",
+   "hl": false
+  },
+  {
+   "w": "hai.",
+   "s": 14.933,
+   "e": 15.157,
+   "scene": "t1",
+   "hl": false
+  },
+  {
+   "w": "WhatsApp",
+   "s": 16.105,
+   "e": 16.519,
+   "scene": "t1",
+   "hl": false
+  },
+  {
+   "w": "pe",
+   "s": 16.519,
+   "e": 16.639,
+   "scene": "t1",
+   "hl": false
+  },
+  {
+   "w": "auto-reply.",
+   "s": 16.691,
+   "e": 17.295,
+   "scene": "t1",
+   "hl": true
+  },
+  {
+   "w": "Turant.",
+   "s": 17.958,
+   "e": 18.2,
+   "scene": "t1",
+   "hl": true
+  },
+  {
+   "w": "Do.",
+   "s": 18.917,
+   "e": 19.087,
+   "scene": "t2",
+   "hl": true
+  },
+  {
+   "w": "Appointment",
+   "s": 19.726,
+   "e": 20.192,
+   "scene": "t2",
+   "hl": true
+  },
+  {
+   "w": "reminders.",
+   "s": 20.192,
+   "e": 20.7,
+   "scene": "t2",
+   "hl": true
+  },
+  {
+   "w": "'Kal",
+   "s": 21.407,
+   "e": 21.545,
+   "scene": "t2",
+   "hl": false
+  },
+  {
+   "w": "aana",
+   "s": 21.571,
+   "e": 21.787,
+   "scene": "t2",
+   "hl": false
+  },
+  {
+   "w": "hai",
+   "s": 21.787,
+   "e": 21.916,
+   "scene": "t2",
+   "hl": false
+  },
+  {
+   "w": "na?'",
+   "s": 21.916,
+   "e": 22.08,
+   "scene": "t2",
+   "hl": false
+  },
+  {
+   "w": "Yeh",
+   "s": 22.14,
+   "e": 22.295,
+   "scene": "t2",
+   "hl": false
+  },
+  {
+   "w": "call",
+   "s": 22.304,
+   "e": 22.537,
+   "scene": "t2",
+   "hl": false
+  },
+  {
+   "w": "roz",
+   "s": 22.537,
+   "e": 22.778,
+   "scene": "t2",
+   "hl": false
+  },
+  {
+   "w": "koi",
+   "s": 22.778,
+   "e": 22.968,
+   "scene": "t2",
+   "hl": false
+  },
+  {
+   "w": "insaan",
+   "s": 22.994,
+   "e": 23.33,
+   "scene": "t2",
+   "hl": true
+  },
+  {
+   "w": "kyun",
+   "s": 23.338,
+   "e": 23.485,
+   "scene": "t2",
+   "hl": true
+  },
+  {
+   "w": "kare?",
+   "s": 23.485,
+   "e": 23.718,
+   "scene": "t2",
+   "hl": false
+  },
+  {
+   "w": "Teen.",
+   "s": 24.417,
+   "e": 24.578,
+   "scene": "t3",
+   "hl": true
+  },
+  {
+   "w": "Payment",
+   "s": 25.269,
+   "e": 25.528,
+   "scene": "t3",
+   "hl": true
+  },
+  {
+   "w": "reminders.",
+   "s": 25.528,
+   "e": 26.037,
+   "scene": "t3",
+   "hl": true
+  },
+  {
+   "w": "Udhaar",
+   "s": 26.718,
+   "e": 26.985,
+   "scene": "t3",
+   "hl": true
+  },
+  {
+   "w": "maangna",
+   "s": 26.985,
+   "e": 27.338,
+   "scene": "t3",
+   "hl": false
+  },
+  {
+   "w": "awkward",
+   "s": 27.373,
+   "e": 27.7,
+   "scene": "t3",
+   "hl": false
+  },
+  {
+   "w": "lagta",
+   "s": 27.7,
+   "e": 28.011,
+   "scene": "t3",
+   "hl": false
+  },
+  {
+   "w": "hai.",
+   "s": 28.011,
+   "e": 28.226,
+   "scene": "t3",
+   "hl": false
+  },
+  {
+   "w": "Bot",
+   "s": 29.166,
+   "e": 29.425,
+   "scene": "t3",
+   "hl": true
+  },
+  {
+   "w": "ko",
+   "s": 29.425,
+   "e": 29.545,
+   "scene": "t3",
+   "hl": false
+  },
+  {
+   "w": "nahi",
+   "s": 29.545,
+   "e": 29.752,
+   "scene": "t3",
+   "hl": false
+  },
+  {
+   "w": "lagta.",
+   "s": 29.752,
+   "e": 30.088,
+   "scene": "t3",
+   "hl": false
+  },
+  {
+   "w": "Chaar.",
+   "s": 30.783,
+   "e": 30.962,
+   "scene": "t4",
+   "hl": true
+  },
+  {
+   "w": "Google",
+   "s": 31.636,
+   "e": 31.964,
+   "scene": "t4",
+   "hl": true
+  },
+  {
+   "w": "review.",
+   "s": 31.964,
+   "e": 32.24,
+   "scene": "t4",
+   "hl": true
+  },
+  {
+   "w": "Payment",
+   "s": 32.929,
+   "e": 33.188,
+   "scene": "t4",
+   "hl": true
+  },
+  {
+   "w": "hua,",
+   "s": 33.188,
+   "e": 33.421,
+   "scene": "t4",
+   "hl": false
+  },
+  {
+   "w": "do",
+   "s": 33.507,
+   "e": 33.705,
+   "scene": "t4",
+   "hl": true
+  },
+  {
+   "w": "ghante",
+   "s": 33.705,
+   "e": 34.007,
+   "scene": "t4",
+   "hl": true
+  },
+  {
+   "w": "baad",
+   "s": 34.007,
+   "e": 34.248,
+   "scene": "t4",
+   "hl": false
+  },
+  {
+   "w": "review",
+   "s": 34.248,
+   "e": 34.49,
+   "scene": "t4",
+   "hl": true
+  },
+  {
+   "w": "link.",
+   "s": 34.515,
+   "e": 34.722,
+   "scene": "t4",
+   "hl": true
+  },
+  {
+   "w": "Bas.",
+   "s": 35.395,
+   "e": 35.653,
+   "scene": "t4",
+   "hl": true
+  },
+  {
+   "w": "Paanch.",
+   "s": 36.417,
+   "e": 36.647,
+   "scene": "t5",
+   "hl": true
+  },
+  {
+   "w": "Daily",
+   "s": 37.321,
+   "e": 37.571,
+   "scene": "t5",
+   "hl": true
+  },
+  {
+   "w": "sales",
+   "s": 37.58,
+   "e": 37.864,
+   "scene": "t5",
+   "hl": true
+  },
+  {
+   "w": "report.",
+   "s": 37.864,
+   "e": 38.192,
+   "scene": "t5",
+   "hl": true
+  },
+  {
+   "w": "Raat",
+   "s": 38.838,
+   "e": 39.106,
+   "scene": "t5",
+   "hl": false
+  },
+  {
+   "w": "ko",
+   "s": 39.106,
+   "e": 39.244,
+   "scene": "t5",
+   "hl": false
+  },
+  {
+   "w": "Excel",
+   "s": 39.269,
+   "e": 39.588,
+   "scene": "t5",
+   "hl": true
+  },
+  {
+   "w": "kholna",
+   "s": 39.623,
+   "e": 39.925,
+   "scene": "t5",
+   "hl": false
+  },
+  {
+   "w": "band.",
+   "s": 39.925,
+   "e": 40.123,
+   "scene": "t5",
+   "hl": false
+  },
+  {
+   "w": "Subah",
+   "s": 40.83,
+   "e": 41.106,
+   "scene": "t5",
+   "hl": false
+  },
+  {
+   "w": "9",
+   "s": 41.106,
+   "e": 41.287,
+   "scene": "t5",
+   "hl": true
+  },
+  {
+   "w": "baje,",
+   "s": 41.287,
+   "e": 41.545,
+   "scene": "t5",
+   "hl": false
+  },
+  {
+   "w": "WhatsApp",
+   "s": 41.666,
+   "e": 42.106,
+   "scene": "t5",
+   "hl": false
+  },
+  {
+   "w": "pe",
+   "s": 42.106,
+   "e": 42.218,
+   "scene": "t5",
+   "hl": false
+  },
+  {
+   "w": "summary",
+   "s": 42.218,
+   "e": 42.494,
+   "scene": "t5",
+   "hl": true
+  },
+  {
+   "w": "aa",
+   "s": 42.528,
+   "e": 42.606,
+   "scene": "t5",
+   "hl": false
+  },
+  {
+   "w": "jaati",
+   "s": 42.606,
+   "e": 42.873,
+   "scene": "t5",
+   "hl": false
+  },
+  {
+   "w": "hai.",
+   "s": 42.873,
+   "e": 43.088,
+   "scene": "t5",
+   "hl": false
+  },
+  {
+   "w": "Sach",
+   "s": 43.8,
+   "e": 43.924,
+   "scene": "payoff",
+   "hl": false
+  },
+  {
+   "w": "bataun",
+   "s": 43.941,
+   "e": 44.234,
+   "scene": "payoff",
+   "hl": false
+  },
+  {
+   "w": "toh?",
+   "s": 44.234,
+   "e": 44.467,
+   "scene": "payoff",
+   "hl": false
+  },
+  {
+   "w": "Inme",
+   "s": 45.047,
+   "e": 45.288,
+   "scene": "payoff",
+   "hl": false
+  },
+  {
+   "w": "se",
+   "s": 45.288,
+   "e": 45.417,
+   "scene": "payoff",
+   "hl": false
+  },
+  {
+   "w": "koi",
+   "s": 45.417,
+   "e": 45.65,
+   "scene": "payoff",
+   "hl": false
+  },
+  {
+   "w": "bhi",
+   "s": 45.667,
+   "e": 45.797,
+   "scene": "payoff",
+   "hl": false
+  },
+  {
+   "w": "rocket",
+   "s": 45.797,
+   "e": 46.081,
+   "scene": "payoff",
+   "hl": true
+  },
+  {
+   "w": "science",
+   "s": 46.081,
+   "e": 46.391,
+   "scene": "payoff",
+   "hl": true
+  },
+  {
+   "w": "nahi",
+   "s": 46.391,
+   "e": 46.616,
+   "scene": "payoff",
+   "hl": false
+  },
+  {
+   "w": "hai.",
+   "s": 46.616,
+   "e": 46.84,
+   "scene": "payoff",
+   "hl": false
+  },
+  {
+   "w": "Ek",
+   "s": 47.771,
+   "e": 47.926,
+   "scene": "payoff",
+   "hl": true
+  },
+  {
+   "w": "din,",
+   "s": 47.96,
+   "e": 48.141,
+   "scene": "payoff",
+   "hl": false
+  },
+  {
+   "w": "ek",
+   "s": 48.253,
+   "e": 48.417,
+   "scene": "payoff",
+   "hl": true
+  },
+  {
+   "w": "workflow.",
+   "s": 48.426,
+   "e": 48.934,
+   "scene": "payoff",
+   "hl": true
+  },
+  {
+   "w": "Aap",
+   "s": 49.7,
+   "e": 49.856,
+   "scene": "cta",
+   "hl": false
+  },
+  {
+   "w": "inme",
+   "s": 49.899,
+   "e": 50.114,
+   "scene": "cta",
+   "hl": false
+  },
+  {
+   "w": "se",
+   "s": 50.114,
+   "e": 50.243,
+   "scene": "cta",
+   "hl": false
+  },
+  {
+   "w": "kaunsa",
+   "s": 50.243,
+   "e": 50.606,
+   "scene": "cta",
+   "hl": false
+  },
+  {
+   "w": "abhi",
+   "s": 50.614,
+   "e": 50.847,
+   "scene": "cta",
+   "hl": false
+  },
+  {
+   "w": "bhi",
+   "s": 50.864,
+   "e": 50.985,
+   "scene": "cta",
+   "hl": false
+  },
+  {
+   "w": "khud",
+   "s": 50.985,
+   "e": 51.192,
+   "scene": "cta",
+   "hl": true
+  },
+  {
+   "w": "kar",
+   "s": 51.226,
+   "e": 51.33,
+   "scene": "cta",
+   "hl": false
+  },
+  {
+   "w": "rahe",
+   "s": 51.33,
+   "e": 51.537,
+   "scene": "cta",
+   "hl": false
+  },
+  {
+   "w": "ho?",
+   "s": 51.537,
+   "e": 51.726,
+   "scene": "cta",
+   "hl": false
+  },
+  {
+   "w": "Comment",
+   "s": 52.374,
+   "e": 52.607,
+   "scene": "cta",
+   "hl": true
+  },
+  {
+   "w": "mein",
+   "s": 52.607,
+   "e": 52.728,
+   "scene": "cta",
+   "hl": false
+  },
+  {
+   "w": "number",
+   "s": 52.728,
+   "e": 53.004,
+   "scene": "cta",
+   "hl": true
+  },
+  {
+   "w": "likho.",
+   "s": 53.004,
+   "e": 53.288,
+   "scene": "cta",
+   "hl": false
+  }
+ ]
+}
