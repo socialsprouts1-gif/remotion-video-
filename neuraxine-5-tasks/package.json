@@ -5,7 +5,7 @@
   "description": "Neuraxine: 5 tasks to automate this week (9:16 motion graphics reel)",
   "scripts": {
     "studio": "remotion studio src/index.ts",
-    "render": "remotion render src/index.ts FiveTasks out/neuraxine-5-tasks-9x16.mp4 --codec=h264",
+    "render": "remotion render src/index.ts FiveTasks out/neuraxine-5-tasks-9x16.mp4 --codec=h264 --crf=26",
     "cover": "remotion still src/index.ts Cover out/cover.png --frame=72",
     "sfx": "python3 scripts/make_sfx.py"
   },
