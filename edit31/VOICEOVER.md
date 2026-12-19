@@ -30,3 +30,27 @@ Delivery: warm, confident, conversational, like you're showing a friend somethin
 1. Record one continuous take: WAV or MP3, mono, peaks around −3 dB.
 2. Save it as `public/audio/voice.wav`.
 3. Ask Claude to add it. The music bed then gets ducked about 8 dB under the voice, and both cuts are re-rendered.
+
+---
+
+# Hinglish version
+
+Same timings as above. Read it like you're explaining it to a friend over chai: relaxed, sure of yourself, not a sales pitch.
+Hindi carries the feeling, English carries the tech words. Don't translate tech words: "automation", not "swachalan".
+
+| Time | Voiceover |
+|---|---|
+| 0:00 – 0:08 | Bas karo yaar, har message ka manually reply. Wahi price, wahi timing… din mein sau baar. Ab aapka WhatsApp khud reply karega. |
+| 0:08 – 0:16 | Milo Neura Chat se: AI wala WhatsApp automation. Chatbots, campaigns, aur saari leads… sab ek jagah. |
+| 0:16 – 0:28 | Campaign banao, ek click mein saare customers ko bhej do. Aur har message mein unka apna naam. Sirf hot leads ko bhejna hai? Ho jayega. Image aur buttons wale templates bhi yahin. |
+| 0:28 – 0:32 | Ya phir schedule kar do, sahi time pe. |
+| 0:32 – 0:42 | Chatbot banana hai? Code ki zarurat nahi. Ya bas likh do kya chahiye, AI khud bana dega. Aur customer WhatsApp pe hi appointment book kar leta hai. |
+| 0:42 – 0:54 | Saari chats, ek inbox mein. Kaunsi chat kaun dekhega? Team ko assign karo. Lead ki poori detail ek nazar mein, aur uski booking, order, sab context ke saath. |
+| 0:54 – 1:00 | Follow-up bhoolne ka tension khatam: drip campaigns khud chalte hain. Reminders bhi time pe. |
+| 1:00 – 1:06 | Timing? Address? FAQ bot turant jawab deta hai. Aur chat mein hi becho, payment bhi wahin lo. |
+| 1:06 – 1:12 | Har campaign ka poora hisaab: kitne gaye, kitne padhe, kitno ne click kiya. Leads badhti hui dikhengi. |
+| 1:12 – 1:18 | Jo tools already use karte ho, Shopify, Google Sheets, Zapier, n8n, sab connect ho jaate hain. |
+| 1:18 – 1:25 | AI chatbots. *(beat)* Bulk campaigns. *(beat)* CRM built-in. *(beat)* Auto follow-ups. *(beat)* Aur code? Zero. |
+| 1:25 – 1:31 | Neura Chat. Apne WhatsApp ko bana do sales machine. Demo book karo, aaj hi. |
+
+Note: the on-screen text stays in English, which works fine under a Hinglish voice. If you want the on-screen text in Hinglish too, that's a small change and both cuts get re-rendered.
