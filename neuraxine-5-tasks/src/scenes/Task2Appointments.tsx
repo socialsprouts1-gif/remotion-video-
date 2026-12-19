@@ -1,6 +1,7 @@
 import React from 'react';
-import {AbsoluteFill, useCurrentFrame} from 'remotion';
-import {TEXT} from '../config';
+import {AbsoluteFill, Img, staticFile, useCurrentFrame} from 'remotion';
+import {PHOTOS, TEXT} from '../config';
+import {Logo, LogoBadge} from '../components/Logo';
 import {C, FONT} from '../theme';
 import {BOUNCE, exitT, FIRM, lin, mix, sp} from '../anim';
 import {DEMO_AT, TaskIntro} from '../components/TaskIntro';
@@ -21,7 +22,8 @@ const SLOTS: [number, number, number][] = [
 ];
 const COLLAPSE_AT = 124;
 const CAL_AT = 134;
-const BADGE_AT = 150;
+const BADGE_AT = 146;
+const EVENT_AT = 154;
 const D = 170;
 
 export const Task2Appointments: React.FC = () => {
@@ -32,6 +34,7 @@ export const Task2Appointments: React.FC = () => {
   const col = sp(f, COLLAPSE_AT, FIRM);
   const cal = sp(f, CAL_AT, BOUNCE);
   const badge = sp(f, BADGE_AT, BOUNCE);
+  const ev = sp(f, EVENT_AT, FIRM);
 
   // shake envelope: every ring shakes every visible phone
   let shake = 0;
@@ -111,6 +114,7 @@ export const Task2Appointments: React.FC = () => {
           background: C.surface,
           overflow: 'hidden',
           transform: `scale(${cal})`,
+          boxShadow: '0 40px 80px rgba(0,0,0,0.5)',
         }}
       >
         <div style={{height: 100, background: C.lime, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 50, fontWeight: 900, color: C.bg, letterSpacing: 6}}>
@@ -122,26 +126,60 @@ export const Task2Appointments: React.FC = () => {
         {[100, 240].map((x) => (
           <div key={x} style={{position: 'absolute', top: -10, left: x - 8, width: 16, height: 40, borderRadius: 8, background: C.bg}} />
         ))}
+        <div style={{position: 'absolute', bottom: 18, left: 0, right: 0, textAlign: 'center', fontSize: 28, fontWeight: 700, color: C.sub}}>{t.calWeekday}</div>
+      </div>
+      <div style={{position: 'absolute', left: 540 - 170 - 40, top: 860 - 190 - 40, transform: `scale(${cal}) rotate(-10deg)`}}>
+        <LogoBadge name="googlecalendar" size={96} />
+      </div>
+
+      {/* the appointment it now handles */}
+      <div
+        style={{
+          position: 'absolute',
+          left: 110,
+          right: 110,
+          top: 1090,
+          padding: 18,
+          borderRadius: 34,
+          background: C.surface,
+          display: 'flex',
+          alignItems: 'center',
+          gap: 22,
+          opacity: ev,
+          transform: `translateY(${50 * (1 - ev)}px)`,
+          boxShadow: '0 30px 60px rgba(0,0,0,0.45)',
+        }}
+      >
+        <Img src={staticFile(PHOTOS.clinic)} style={{width: 150, height: 150, borderRadius: 22, objectFit: 'cover'}} />
+        <div style={{flex: 1}}>
+          <div style={{fontSize: 36, fontWeight: 800, color: C.text}}>{t.clinic}</div>
+          <div style={{fontSize: 30, fontWeight: 700, color: C.lime, marginTop: 4}}>{t.slot}</div>
+          <div style={{display: 'flex', alignItems: 'center', gap: 10, marginTop: 8}}>
+            <Logo name="whatsapp" size={28} />
+            <span style={{fontSize: 26, fontWeight: 600, color: C.sub}}>{t.rule}</span>
+          </div>
+        </div>
       </div>
 
       <div
         style={{
           position: 'absolute',
-          left: 540,
-          top: 1145,
-          transform: `translate(-50%, -50%) scale(${badge})`,
+          left: 800,
+          top: 915,
+          transform: `translate(-50%, -50%) scale(${badge}) rotate(8deg)`,
+          boxShadow: '0 16px 30px rgba(0,0,0,0.45)',
           display: 'flex',
           alignItems: 'center',
           gap: 14,
           padding: '20px 40px 20px 30px',
           borderRadius: 60,
           background: C.lime,
-          fontSize: 50,
+          fontSize: 40,
           fontWeight: 800,
           color: C.bg,
         }}
       >
-        <Check size={46} stroke={3.6} />
+        <Check size={40} stroke={3.6} />
         {t.badge}
       </div>
 
@@ -150,6 +188,7 @@ export const Task2Appointments: React.FC = () => {
       ))}
       <Sfx at={CAL_AT} k="pop" />
       <Sfx at={BADGE_AT} k="pop" volume={0.55} />
+      <Sfx at={EVENT_AT} k="pop" volume={0.3} />
     </AbsoluteFill>
   );
 };

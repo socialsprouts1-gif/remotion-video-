@@ -1,10 +1,11 @@
 import React from 'react';
-import {AbsoluteFill, Easing, useCurrentFrame} from 'remotion';
-import {TEXT} from '../config';
+import {AbsoluteFill, Easing, Img, staticFile, useCurrentFrame} from 'remotion';
+import {PHOTOS, TEXT} from '../config';
+import {Logo, LogoBadge} from '../components/Logo';
+import {Phone} from '../components/Phone';
 import {C, FONT} from '../theme';
-import {exitT, FIRM, lin, sp} from '../anim';
+import {exitT, FIRM, lin, mix, sp} from '../anim';
 import {DEMO_AT, TaskIntro} from '../components/TaskIntro';
-import {ChatGlyph} from '../components/icons';
 import {Sfx} from '../components/Sfx';
 
 /** 33–40s: spreadsheet shrinks and closes; phone slides up; 9:00 AM summary notification drops in */
@@ -46,6 +47,11 @@ export const Task5Report: React.FC = () => {
 
   return (
     <AbsoluteFill style={{fontFamily: FONT, opacity: 1 - ex}}>
+      {/* late-night desk behind the spreadsheet */}
+      <AbsoluteFill style={{opacity: 0.55 * sheetIn * (1 - lin(f, CLOSE_AT, CLOSE_AT + 16))}}>
+        <Img src={staticFile(PHOTOS.desk)} style={{width: '100%', height: '100%', objectFit: 'cover', filter: 'blur(14px) brightness(0.55)', transform: `scale(${mix(1.15, 1.05, lin(f, 0, 120))})`}} />
+        <AbsoluteFill style={{background: 'rgba(17,17,17,0.35)'}} />
+      </AbsoluteFill>
       <TaskIntro i={4} from="slide" />
 
       {/* spreadsheet window */}
@@ -60,6 +66,7 @@ export const Task5Report: React.FC = () => {
             borderRadius: 32,
             background: C.surface,
             overflow: 'hidden',
+            boxShadow: '0 50px 90px rgba(0,0,0,0.6)',
             opacity: sheetIn,
             transform: `translateY(${60 * (1 - sheetIn)}px) scale(${1 - close}) rotate(${-6 * close}deg)`,
           }}
@@ -77,7 +84,10 @@ export const Task5Report: React.FC = () => {
             {[0, 1].map((k) => (
               <div key={k} style={{width: 26, height: 26, borderRadius: 13, background: C.sub, opacity: 0.5}} />
             ))}
-            <span style={{marginLeft: 14, fontSize: 30, fontWeight: 700, color: C.sub}}>{t.file}</span>
+            <div style={{marginLeft: 14}}>
+              <Logo name="googlesheets" size={34} />
+            </div>
+            <span style={{fontSize: 30, fontWeight: 700, color: C.sub}}>{t.file}</span>
           </div>
           <div style={{padding: 24, display: 'grid', gridTemplateColumns: '60px repeat(5, 1fr)', gap: 8}}>
             {Array.from({length: 8 * 6}, (_, k) => {
@@ -95,55 +105,49 @@ export const Task5Report: React.FC = () => {
         </div>
       )}
 
-      {/* phone */}
-      <div
-        style={{
-          position: 'absolute',
-          left: PH_X,
-          top: PH_Y,
-          width: PH_W,
-          height: PH_H,
-          borderRadius: 70,
-          background: C.surface,
-          padding: 16,
-          transform: `translateY(${900 * (1 - phone)}px)`,
-        }}
-      >
-        <div style={{position: 'relative', width: '100%', height: '100%', borderRadius: 56, background: C.bg, overflow: 'hidden'}}>
-          <div style={{position: 'absolute', top: 22, left: '50%', width: 120, height: 34, marginLeft: -60, borderRadius: 17, background: C.surface}} />
-          <div style={{position: 'absolute', top: 110, left: 0, right: 0, textAlign: 'center', color: C.text}}>
-            <span style={{fontSize: 150, fontWeight: 300, letterSpacing: -6}}>{t.clock}</span>
-            <span style={{fontSize: 40, fontWeight: 700, color: C.sub, marginLeft: 8}}>{t.clockSuffix}</span>
-          </div>
+      {/* phone lock screen */}
+      <Phone x={PH_X} y={PH_Y + 900 * (1 - phone)} w={PH_W} h={PH_H} time={t.clock} screenBg="#0E0F0C">
+        <div style={{position: 'absolute', top: 96, left: 0, right: 0, textAlign: 'center', fontSize: 26, fontWeight: 600, color: C.sub}}>{t.date}</div>
+        <div style={{position: 'absolute', top: 120, left: 0, right: 0, textAlign: 'center', color: C.text}}>
+          <span style={{fontSize: 150, fontWeight: 300, letterSpacing: -6}}>{t.clock}</span>
+          <span style={{fontSize: 40, fontWeight: 700, color: C.sub, marginLeft: 8}}>{t.clockSuffix}</span>
+        </div>
 
-          {/* notification */}
-          <div
-            style={{
-              position: 'absolute',
-              left: 20,
-              right: 20,
-              top: 330,
-              borderRadius: 34,
-              background: C.surface,
-              padding: '22px 26px 14px',
-              transform: `translateY(${-420 * (1 - notif)}px)`,
-              opacity: lin(f, NOTIF_AT, NOTIF_AT + 4),
-            }}
-          >
-            <div style={{display: 'flex', alignItems: 'center', gap: 12}}>
-              <div style={{width: 44, height: 44, borderRadius: 12, background: C.lime, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
-                <ChatGlyph size={28} />
-              </div>
-              <span style={{fontSize: 26, fontWeight: 700, color: C.sub, flex: 1}}>{t.notifApp}</span>
-              <span style={{fontSize: 26, fontWeight: 700, color: C.sub}}>{t.notifTime}</span>
+        {/* notification */}
+        <div
+          style={{
+            position: 'absolute',
+            left: 18,
+            right: 18,
+            top: 330,
+            borderRadius: 34,
+            background: 'rgba(38,40,36,0.98)',
+            padding: '20px 24px 16px',
+            boxShadow: '0 24px 48px rgba(0,0,0,0.55)',
+            transform: `translateY(${-420 * (1 - notif)}px)`,
+            opacity: lin(f, NOTIF_AT, NOTIF_AT + 4),
+          }}
+        >
+          <div style={{display: 'flex', alignItems: 'center', gap: 12}}>
+            <LogoBadge name="whatsapp" size={46} bg="#25D366" color="#FFFFFF" style={{boxShadow: 'none'}} />
+            <span style={{fontSize: 24, fontWeight: 700, color: C.sub, flex: 1}}>{t.notifApp}</span>
+            <span style={{fontSize: 24, fontWeight: 700, color: C.sub}}>{t.notifTime}</span>
+          </div>
+          <div style={{fontSize: 34, fontWeight: 800, color: C.text, margin: '14px 0 8px'}}>{t.notifTitle}</div>
+          {t.rows.map((r) => (
+            <Row key={r} text={r} />
+          ))}
+          <div style={{borderTop: `2px solid ${C.line}`, paddingTop: 12, marginTop: 2}}>
+            <div style={{fontSize: 22, fontWeight: 700, color: C.sub, marginBottom: 8}}>{t.chartLabel}</div>
+            <div style={{display: 'flex', alignItems: 'flex-end', gap: 10, height: 80}}>
+              {[0.45, 0.6, 0.38, 0.72, 0.55, 0.8, 1].map((h, k) => {
+                const g = lin(f, NOTIF_AT + 10 + k * 2, NOTIF_AT + 22 + k * 2);
+                return <div key={k} style={{flex: 1, height: `${h * 100 * g}%`, borderRadius: 6, background: k === 6 ? C.lime : 'rgba(242,242,240,0.25)'}} />;
+              })}
             </div>
-            <div style={{fontSize: 36, fontWeight: 800, color: C.text, margin: '16px 0 10px'}}>{t.notifTitle}</div>
-            {t.rows.map((r) => (
-              <Row key={r} text={r} />
-            ))}
           </div>
         </div>
-      </div>
+      </Phone>
 
       <Sfx at={SHEET_AT} k="pop" volume={0.3} />
       <Sfx at={CLOSE_PRESS} k="tick" volume={0.4} />

@@ -1,6 +1,6 @@
 import React from 'react';
 import {useCurrentFrame} from 'remotion';
-import {TEXT} from '../config';
+import {TASK_LOGOS, TEXT} from '../config';
 import {C, FONT} from '../theme';
 import {FIRM, lin, sp} from '../anim';
 import {Card, CENTER_POSE, fanPose, HEADER_POSE, lerpPose, Pose, TaskFront} from './Card';
@@ -40,7 +40,7 @@ export const TaskIntro: React.FC<{i: number; from: 'fan' | 'slide'}> = ({i, from
             const p = fanPose(j);
             return <Card key={j} pose={{...p, y: p.y + 120 * others, opacity: 1 - others}} />;
           })}
-      <Card pose={pose} front={<TaskFront num={t.num} title={t.title} />} />
+      <Card pose={pose} front={<TaskFront num={t.num} title={t.title} logo={TASK_LOGOS[i]} />} />
       <div
         style={{
           position: 'absolute',

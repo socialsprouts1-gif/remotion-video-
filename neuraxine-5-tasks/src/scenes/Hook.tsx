@@ -1,6 +1,7 @@
 import React from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
-import {TEXT} from '../config';
+import {TASK_LOGOS, TEXT} from '../config';
+import {LogoBadge} from '../components/Logo';
 import {C, FONT} from '../theme';
 import {BOUNCE, exitT, sp} from '../anim';
 import {Card, stackPose} from '../components/Card';
@@ -8,6 +9,13 @@ import {Sfx} from '../components/Sfx';
 
 /** 0–3s: five face-down cards, a lime "5" bounces in, headline */
 export const HOOK_DURATION = 90;
+const ORBIT: [number, number, number][] = [
+  [175, 880, -8],
+  [905, 860, 7],
+  [150, 1180, 6],
+  [930, 1205, -6],
+  [540, 1345, 0],
+];
 
 export const Hook: React.FC = () => {
   const f = useCurrentFrame();
@@ -48,6 +56,16 @@ export const Hook: React.FC = () => {
       >
         {TEXT.hook.number}
       </div>
+      {/* the five tools behind the five tasks, floating around the deck */}
+      {ORBIT.map(([x, y, r], k) => {
+        const a = sp(f, 30 + k * 4, BOUNCE);
+        const bob = Math.sin((f + k * 11) / 9) * 8;
+        return (
+          <div key={k} style={{position: 'absolute', left: x - 55, top: y - 55 + bob, transform: `scale(${a}) rotate(${r}deg)`, opacity: Math.min(1, a) * (1 - ex)}}>
+            <LogoBadge name={TASK_LOGOS[k]} size={110} />
+          </div>
+        );
+      })}
       <Sfx at={12} k="pop" />
     </AbsoluteFill>
   );

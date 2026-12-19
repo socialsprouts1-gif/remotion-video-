@@ -1,6 +1,8 @@
 import React from 'react';
 import {AbsoluteFill, interpolateColors, useCurrentFrame} from 'remotion';
-import {TEXT} from '../config';
+import {TASK_LOGOS, TEXT} from '../config';
+import {Logo} from '../components/Logo';
+import {LogoName} from '../components/logoPaths';
 import {C, FONT} from '../theme';
 import {BOUNCE, exitT, FIRM, lin, mix, sp} from '../anim';
 import {Sfx} from '../components/Sfx';
@@ -19,8 +21,8 @@ const HEAD_AT = 72;
 const pulseX = (f: number) => lin(f, PULSE_AT, PULSE_END, NODE_X(0), NODE_X(4));
 const litAt = (i: number) => PULSE_AT + ((PULSE_END - PULSE_AT) * i) / 4;
 
-/** card ↔ circle node. m: 0 = card, 1 = circle. lit: 0..1 lime fill */
-export const Node: React.FC<{x: number; y: number; m: number; lit: number; label: string; rot?: number; cardW: number; cardH: number; numSize: number; opacity?: number; scale?: number}> = ({
+/** card ↔ circle node. m: 0 = card, 1 = circle. lit: 0..1 lime ring. logoT: 0 = number, 1 = app logo */
+export const Node: React.FC<{x: number; y: number; m: number; lit: number; label: string; rot?: number; cardW: number; cardH: number; numSize: number; opacity?: number; scale?: number; logo?: LogoName; logoT?: number}> = ({
   x,
   y,
   m,
@@ -32,6 +34,8 @@ export const Node: React.FC<{x: number; y: number; m: number; lit: number; label
   numSize,
   opacity = 1,
   scale = 1,
+  logo,
+  logoT = 0,
 }) => {
   const w = mix(cardW, NODE_D, m);
   const h = mix(cardH, NODE_D, m);
@@ -44,21 +48,27 @@ export const Node: React.FC<{x: number; y: number; m: number; lit: number; label
         width: w,
         height: h,
         borderRadius: mix(30, NODE_D / 2, m),
-        background: interpolateColors(lit, [0, 1], [C.surface, C.lime]),
+        background: interpolateColors(logoT, [0, 1], [C.surface, C.text]),
         border: `2px solid ${C.line}`,
+        boxShadow: `0 0 0 ${8 * lit}px ${C.lime}, 0 24px 44px rgba(0,0,0,0.5)`,
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
         fontSize: mix(numSize, 60, m),
         fontWeight: 900,
-        color: interpolateColors(lit, [0, 1], [C.lime, C.bg]),
+        color: C.lime,
         letterSpacing: -2,
         transform: `rotate(${rot}deg) scale(${scale})`,
         opacity,
         fontFamily: FONT,
       }}
     >
-      {label}
+      <span style={{opacity: 1 - logoT}}>{label}</span>
+      {logo && (
+        <div style={{position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: logoT}}>
+          <Logo name={logo} size={NODE_D * 0.5} />
+        </div>
+      )}
     </div>
   );
 };
@@ -110,6 +120,8 @@ export const Payoff: React.FC = () => {
             m={m}
             lit={Math.min(1, lit)}
             label={String(i + 1)}
+            logo={TASK_LOGOS[i]}
+            logoT={lin(f, MORPH_AT + 6, MORPH_AT + 18)}
             cardW={160}
             cardH={220}
             numSize={110}
@@ -123,6 +135,32 @@ export const Payoff: React.FC = () => {
       {f >= PULSE_AT && f <= PULSE_END + 6 && (
         <div style={{position: 'absolute', left: px - 18, top: NODE_Y - 18, width: 36, height: 36, borderRadius: 18, background: C.lime, opacity: 1 - lin(f, PULSE_END, PULSE_END + 6)}} />
       )}
+
+      {TEXT.payoff.nodeLabels.map((l, i) => (
+        <div key={l} style={{position: 'absolute', left: NODE_X(i) - 90, width: 180, top: NODE_Y + 100, textAlign: 'center', fontSize: 24, fontWeight: 700, color: px >= NODE_X(i) ? C.text : C.sub, opacity: lin(f, LINES_AT + i * 3, LINES_AT + i * 3 + 10)}}>
+          {l}
+        </div>
+      ))}
+      <div
+        style={{
+          position: 'absolute',
+          left: 540,
+          top: NODE_Y - 150,
+          transform: 'translateX(-50%)',
+          display: 'flex',
+          alignItems: 'center',
+          gap: 12,
+          padding: '10px 22px',
+          borderRadius: 30,
+          border: `2px solid ${C.line}`,
+          background: C.surface,
+          opacity: lin(f, LINES_AT, LINES_AT + 12),
+        }}
+      >
+        <Logo name="n8n" size={30} />
+        <span style={{fontSize: 24, fontWeight: 800, color: C.text, letterSpacing: 1}}>{TEXT.payoff.builtWith}</span>
+        <span style={{fontSize: 24, fontWeight: 800, color: C.lime}}>{f >= PULSE_END ? '● Active' : '○ Running'}</span>
+      </div>
 
       <div
         style={{

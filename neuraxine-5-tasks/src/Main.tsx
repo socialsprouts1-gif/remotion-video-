@@ -7,6 +7,8 @@ import {Hook} from './scenes/Hook';
 import {Subtitles} from './components/Subtitles';
 import {Wordmark} from './components/Wordmark';
 import {AudioLayer} from './components/AudioLayer';
+import {DotGrid, Grain} from './components/Atmos';
+import {Hud} from './components/Hud';
 
 export {TOTAL};
 
@@ -15,6 +17,7 @@ export const Main: React.FC = () => {
   if (!ok) return null;
   return (
     <AbsoluteFill style={{background: C.bg}}>
+      <DotGrid />
       <Series>
         {SCENES.map(({id, C: Scene, dur}) => (
           <Series.Sequence key={id} durationInFrames={dur} name={id}>
@@ -22,8 +25,10 @@ export const Main: React.FC = () => {
           </Series.Sequence>
         ))}
       </Series>
+      <Hud />
       <Subtitles />
       <Wordmark total={TOTAL} />
+      <Grain />
       <AudioLayer total={TOTAL} />
     </AbsoluteFill>
   );
@@ -36,8 +41,10 @@ export const Cover: React.FC = () => {
   if (!ok) return null;
   return (
     <AbsoluteFill style={{background: C.bg}}>
+      <DotGrid />
       <Hook />
       <Wordmark total={1e9} />
+      <Grain />
     </AbsoluteFill>
   );
 };

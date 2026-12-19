@@ -35,6 +35,26 @@ npm run cover          # -> out/cover.png (hook frame, no subtitles)
 | Payoff | 150 | 40s |
 | CTA | 150 | 45s |
 
+## Premium layer (v2)
+
+- **Real-looking app screens.** Each task now plays out in an app screen:
+  - **Task 1:** WhatsApp chat in a phone frame, with the competitor's message arriving as a notification and the reply as a product card.
+  - **Task 2:** Google Calendar plus a clinic appointment row.
+  - **Task 3:** boutique payment reminder with a Razorpay pay button and Google Pay / PhonePe / Paytm.
+  - **Task 4:** Google review card for a café.
+  - **Task 5:** WhatsApp lock-screen summary with a 7-day chart.
+  - **Payoff:** an n8n-style chain of app logos.
+  - **CTA:** Instagram comments, where each comment makes its numbered card hop.
+- **Photos** are in `public/img/` and listed in `PHOTOS` in `src/config.ts`. They were AI-generated with no people, at 200px, so they're only used at small sizes or blurred.
+  - Replace them with your clients' real photos (same file names) for the most authentic look.
+  - Larger originals will look sharper anywhere.
+- **Logos** come from simple-icons (`src/components/logoPaths.ts`). The tool on each card is set by `TASK_LOGOS` in `src/config.ts`.
+- **Overall look:**
+  - progress bar at the top (`Hud.tsx`)
+  - faint dot grid and moving film grain (`Atmos.tsx`)
+  - soft shadows on cards and screens
+- **Business names** are made up: Smile Dental Clinic, Kavya Boutique, Brew & Bloom Café and the comment handles. Change them in `src/config.ts`.
+
 ## Retiming to your voice-over
 
 1. Drop your files in `public/`:

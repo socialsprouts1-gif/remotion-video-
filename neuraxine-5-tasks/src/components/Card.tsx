@@ -1,6 +1,8 @@
 import React from 'react';
 import {C, FONT} from '../theme';
 import {mix} from '../anim';
+import {LogoBadge} from './Logo';
+import {LogoName} from './logoPaths';
 
 export const CARD_W = 320;
 export const CARD_H = 440;
@@ -66,8 +68,9 @@ export const CardBack: React.FC = () => (
   </div>
 );
 
-export const TaskFront: React.FC<{num: string; title: string}> = ({num, title}) => (
+export const TaskFront: React.FC<{num: string; title: string; logo?: LogoName}> = ({num, title, logo}) => (
   <div style={{position: 'absolute', inset: 0, padding: 30, display: 'flex', flexDirection: 'column'}}>
+    {logo && <LogoBadge name={logo} size={78} style={{position: 'absolute', right: 26, top: 30, boxShadow: 'none'}} />}
     <div style={{fontSize: 132, fontWeight: 900, color: C.lime, letterSpacing: -6, lineHeight: 1}}>{num}</div>
     <div style={{flex: 1}} />
     <div style={{width: 60, height: 10, borderRadius: 5, background: C.lime, marginBottom: 20}} />
@@ -88,6 +91,7 @@ export const Card: React.FC<{pose: Pose; front?: React.ReactNode}> = ({pose, fro
         transform: `rotate(${rot}deg) scale(${scale})`,
         opacity,
         perspective: 1400,
+        filter: 'drop-shadow(0 26px 36px rgba(0,0,0,0.5))',
       }}
     >
       <div style={{position: 'relative', width: '100%', height: '100%', transformStyle: 'preserve-3d', transform: `rotateY(${rotY}deg)`}}>
