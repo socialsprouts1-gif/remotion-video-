@@ -5,7 +5,7 @@ import vo from './vo.json';
 export const VIDEO = {width: 1080, height: 1920, fps: 30};
 export const fr = (s: number) => Math.round(s * VIDEO.fps);
 
-export const BRAND = {name: 'Digital Buddiess', city: 'Nagpur', logo: 'brand/logo.png', violet: '#FF7A1A', purple: '#FF4D00', wa: '#25D366'};
+export const BRAND = {name: 'Digital Buddiess', handle: 'db_agency_and_institute', tagline: 'BRANDING IS BETTER', city: 'Nagpur', logo: 'brand/logo.png', violet: '#FF7A1A', purple: '#FF4D00', wa: '#25D366'};
 
 // Ink-black studio, warm white type, one hot-orange brand accent; red for "galti", green for "sahi".
 export const C = {
@@ -16,14 +16,14 @@ export const C = {
   silver: '#DADBE0',
   white: '#F7F6F3',
   muted: '#80818C',
-  lime: '#FF7A1A', // brand accent (kept under this key so the shared toolkit picks it up)
-  lime2: '#FFB23F',
+  lime: '#F26A2E', // brand accent (kept under this key so the shared toolkit picks it up)
+  lime2: '#FF9A5C',
   red: '#FF3355',
   amber: '#FFB547',
   good: '#2EE6A6',
   blue: '#4C7DFF',
   text: '#F7F6F3',
-  purple: '#FF7A1A',
+  purple: '#F26A2E',
 };
 
 export const FONT = {

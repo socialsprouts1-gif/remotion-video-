@@ -7,7 +7,7 @@ import {ease, mix, prog, rand} from './lib/anim';
 import {Burst, Cam, Chars, Dust, Flash, Rise, Sweep, addShakes, clamp01, hit, punches, rgbSplit, shake} from './lib/fx';
 
 const ACC = C.lime;
-const accA = (a: number) => `rgba(255,122,26,${a})`;
+const accA = (a: number) => `rgba(242,106,46,${a})`;
 
 /** Studio backdrop: ink-black, perspective grid floor, warm light leak, dust. */
 export const Backdrop: React.FC<{f: number; glow?: number; gx?: number; gy?: number; seed?: number}> = ({f, glow = 1, gx = 50, gy = 40, seed = 1}) => (
@@ -21,9 +21,35 @@ export const Backdrop: React.FC<{f: number; glow?: number; gx?: number; gy?: num
   </AbsoluteFill>
 );
 
-/** The DB monogram (placeholder until the real logo file is dropped in). */
-export const Logo: React.FC<{size: number}> = ({size}) => (
-  <div style={{width: size, height: size, borderRadius: size * 0.28, background: `linear-gradient(135deg, ${C.lime2}, ${ACC} 55%, #FF4D00)`, display: 'grid', placeItems: 'center', boxShadow: `0 ${size * 0.12}px ${size * 0.45}px ${accA(0.45)}`, fontFamily: FONT.display, fontWeight: 900, fontSize: size * 0.42, color: '#140A02', letterSpacing: -size * 0.02}}>DB</div>
+/** The Digital Buddiess "D" mark: three concentric orange D strokes (recreated from the brand logo). */
+export const DMark: React.FC<{size: number; draw?: number; color?: string}> = ({size, draw = 1, color = ACC}) => (
+  <svg width={size} height={size} viewBox="0 0 100 100">
+    {['M8 6 H48 A44 44 0 0 1 48 94 H8 Z', 'M19 17 H48 A33 33 0 0 1 48 83 H19 Z', 'M30 28 H48 A22 22 0 0 1 48 72 H30 Z'].map((d, i) => (
+      <path key={i} d={d} stroke={color} strokeWidth={5.5} fill="none" strokeLinejoin="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - clamp01(draw * 1.6 - i * 0.3)} />
+    ))}
+  </svg>
+);
+
+/** Full lockup: D mark + DIGITAL / BUDDIESS + tagline. `dark` = black type (for white surfaces). */
+export const Lockup: React.FC<{h: number; dark?: boolean; draw?: number; tag?: boolean}> = ({h, dark = false, draw = 1, tag = true}) => {
+  const ink = dark ? '#111' : C.white;
+  return (
+    <div style={{display: 'flex', alignItems: 'center', gap: h * 0.16}}>
+      <DMark size={h} draw={draw} />
+      <div style={{fontFamily: FONT.wide, lineHeight: 0.92, opacity: clamp01(draw * 2 - 0.6)}}>
+        <div style={{fontWeight: 800, fontSize: h * 0.36, letterSpacing: h * 0.012, color: ink}}>DIGITAL</div>
+        <div style={{fontWeight: 800, fontSize: h * 0.36, letterSpacing: h * 0.012, color: ink}}>BUDDIESS</div>
+        {tag && <div style={{fontWeight: 700, fontSize: h * 0.115, letterSpacing: h * 0.018, color: dark ? '#3A2A22' : ACC, marginTop: h * 0.05}}>{BRAND.tagline}</div>}
+      </div>
+    </div>
+  );
+};
+
+/** Round avatar like the Instagram profile picture: white disc with the dark lockup. */
+export const Avatar: React.FC<{size: number}> = ({size}) => (
+  <div style={{width: size, height: size, borderRadius: size, background: '#fff', display: 'grid', placeItems: 'center'}}>
+    <Lockup h={size * 0.26} dark />
+  </div>
 );
 
 /** HUD over everything: corner brackets, brand tag, city tag. */
@@ -39,8 +65,8 @@ export const Hud: React.FC<{frame: number}> = ({frame}) => {
       {corners.map((c, r) => (
         <div key={r} style={{position: 'absolute', width: 56, height: 56, borderColor: 'rgba(247,246,243,0.5)', borderStyle: 'solid', borderWidth: 0, ...c}} />
       ))}
-      <div style={{position: 'absolute', left: 116, top: 66, display: 'flex', alignItems: 'center', gap: 12, fontSize: 22, fontWeight: 800, letterSpacing: 3, color: C.silver}}>
-        <span style={{width: 12, height: 12, borderRadius: 12, background: ACC, boxShadow: `0 0 ${8 + Math.sin(frame / 6) * 4}px ${ACC}`}} /> DIGITAL BUDDIESS
+      <div style={{position: 'absolute', left: 116, display: 'flex', alignItems: 'center', gap: 12, fontSize: 22, fontWeight: 800, letterSpacing: 3, color: C.silver, top: 56}}>
+        <Lockup h={46} tag={false} />
       </div>
       <div style={{position: 'absolute', right: 116, top: 66, fontSize: 22, fontWeight: 700, letterSpacing: 3, color: C.muted}}>
         NAGPUR · <span style={{color: ACC}}>MH</span>
@@ -415,31 +441,27 @@ export const Trust: React.FC<{f: number}> = ({f}) => {
 };
 
 // ── 5 · Brand ──────────────────────────────────────────────────────────────
-// Iris opens on the DB mark flipping in over rotating light rays; the wordmark flips in; "alag hai." rises.
+// Iris opens; the three D strokes draw on over slow light rays, the wordmark and tagline settle,
+// then "alag hai." rises underneath.
 export const Brand: React.FC<{f: number}> = ({f}) => {
-  const dw = wordAt('brand', 0, 1);
   const al = wordAt('brand', 0, 3);
-  const lp = prog(f, 2, 16, ease.out);
+  const draw = prog(f, 2, 22, ease.inOut);
+  const lp = prog(f, 2, 18, ease.out);
   return (
     <AbsoluteFill>
-      <Backdrop f={f} gy={38} glow={1.6} seed={5} />
-      <Cam f={f} keys={[{at: 0, s: 1.2}, {at: 24, s: 1}, {at: SCENES.brand.dur, s: 1.04}]} punch={punches(f, [4], 0.06) + punches(f, [al], 0.05)} shake={shake(f, 4, 12, 12)}>
-        <div style={{position: 'absolute', left: 540 - 700, top: 640 - 700, width: 1400, height: 1400, borderRadius: '50%', background: `repeating-conic-gradient(from ${f * 1.2}deg, ${accA(0.16)} 0deg 6deg, transparent 6deg 18deg)`, maskImage: 'radial-gradient(circle, black 10%, transparent 60%)', WebkitMaskImage: 'radial-gradient(circle, black 10%, transparent 60%)', opacity: lp}} />
-        <div style={{position: 'absolute', left: 540 - 140, top: 500, perspective: 900}}>
-          <div style={{transform: `rotateY(${(1 - lp) * 200}deg) scale(${mix(lp, 0.2, 1)})`, opacity: clamp01(lp * 2)}}>
-            <Logo size={280} />
-          </div>
+      <Backdrop f={f} gy={40} glow={1.4} seed={5} />
+      <Cam f={f} keys={[{at: 0, s: 1.12}, {at: 26, s: 1}, {at: SCENES.brand.dur, s: 1.03}]} punch={punches(f, [al], 0.035)}>
+        <div style={{position: 'absolute', left: 540 - 700, top: 760 - 700, width: 1400, height: 1400, borderRadius: '50%', background: `repeating-conic-gradient(from ${f * 0.8}deg, ${accA(0.1)} 0deg 5deg, transparent 5deg 20deg)`, maskImage: 'radial-gradient(circle, black 10%, transparent 60%)', WebkitMaskImage: 'radial-gradient(circle, black 10%, transparent 60%)', opacity: lp}} />
+        <div style={{position: 'absolute', left: 0, right: 0, top: 600, display: 'flex', justifyContent: 'center', transform: `scale(${mix(lp, 0.86, 1)})`}}>
+          <Lockup h={300} draw={draw} />
         </div>
-        <div style={{position: 'absolute', left: 0, right: 0, top: 860, textAlign: 'center'}}>
-          <Chars text="Digital Buddiess" f={f} at={dw - 4} stagger={1} style={{fontFamily: FONT.display, fontWeight: 900, fontSize: 124, letterSpacing: -4, color: C.white}} />
-          <Rise f={f} at={al - 2} style={{fontFamily: FONT.serif, fontStyle: 'italic', fontSize: 150, color: ACC, marginTop: 10}}>
+        <div style={{position: 'absolute', left: 0, right: 0, top: 1010, textAlign: 'center'}}>
+          <Rise f={f} at={al - 2} style={{fontFamily: FONT.serif, fontStyle: 'italic', fontSize: 150, color: ACC}}>
             alag hai.
           </Rise>
         </div>
-        <Burst f={f} at={4} x={540} y={640} r={560} n={24} />
-        <Sweep f={f} at={dw + 6} dur={22} o={0.35} />
+        <Sweep f={f} at={20} dur={24} o={0.22} />
       </Cam>
-      <Flash f={f} at={3} dur={5} max={0.5} color={C.lime2} />
     </AbsoluteFill>
   );
 };
@@ -463,9 +485,9 @@ export const Proof: React.FC<{f: number}> = ({f}) => {
             const z = ((rand(i * 7) * 2600 + f * 34) % 2600) - 2300;
             const o = clamp01((z + 2300) / 600) * clamp01((300 - z) / 300);
             const hue = Math.round(rand(i * 11) * 360);
-            const ini = String.fromCharCode(65 + Math.floor(rand(i * 13) * 26)) + String.fromCharCode(65 + Math.floor(rand(i * 17) * 26));
+            const ini = SHOPS[i % SHOPS.length];
             return (
-              <div key={i} style={{position: 'absolute', left: -80, top: -80, width: 160, height: 160, borderRadius: 34, background: `linear-gradient(135deg, hsl(${hue},55%,45%), hsl(${hue},45%,25%))`, display: 'grid', placeItems: 'center', fontFamily: FONT.display, fontWeight: 900, fontSize: 56, color: 'rgba(255,255,255,0.9)', transform: `translate3d(${Math.cos(a) * R}px, ${Math.sin(a) * R}px, ${z}px)`, opacity: o * 0.85}}>
+              <div key={i} style={{position: 'absolute', left: -80, top: -80, width: 160, height: 160, borderRadius: 34, background: `linear-gradient(135deg, hsl(${hue},55%,45%), hsl(${hue},45%,25%))`, display: 'grid', placeItems: 'center', fontFamily: FONT.sans, fontWeight: 800, fontSize: 28, color: 'rgba(255,255,255,0.92)', transform: `translate3d(${Math.cos(a) * R}px, ${Math.sin(a) * R}px, ${z}px)`, opacity: o * 0.85}}>
                 {ini}
               </div>
             );
@@ -562,8 +584,8 @@ export const Services: React.FC<{f: number}> = ({f}) => {
       <CardHead n="02" title="Performance marketing" />
       <div style={{position: 'absolute', left: 44, right: 44, top: 290, display: 'flex', gap: 16}}>
         {[
-          {k: 'ROAS', v: `${(mix(prog(f, l[2] + 4, 30), 0, 4.2)).toFixed(1)}x`},
-          {k: 'LEADS', v: `+${Math.round(mix(prog(f, l[2] + 8, 30), 0, 312))}%`},
+          {k: 'META + GOOGLE', v: 'Ads'},
+          {k: 'TRACKED', v: 'Leads ↑'},
         ].map((m) => (
           <div key={m.k} style={{flex: 1, padding: '18px 22px', borderRadius: 20, background: C.bg2, border: `1px solid ${C.line}`}}>
             <div style={{fontSize: 20, fontWeight: 800, letterSpacing: 3, color: C.muted}}>{m.k}</div>
@@ -735,73 +757,92 @@ export const Problem: React.FC<{f: number}> = ({f}) => {
 };
 
 // ── 9 · CTA ────────────────────────────────────────────────────────────────
-// Profile card with a spinning gradient ring; a cursor taps Follow (ripple, burst, hearts).
+// The real Instagram profile, rebuilt as a clean card: avatar in the story ring, handle + verified tick,
+// bio, "6+ Years | 100+ Brands", services; a cursor taps Follow.
+const Verified: React.FC<{size: number}> = ({size}) => (
+  <svg width={size} height={size} viewBox="0 0 24 24">
+    <path d="M12 1.5 L14.6 3.6 L17.9 3.2 L18.9 6.4 L21.8 8 L20.9 11.2 L22.3 14.2 L19.6 16.1 L19.2 19.4 L15.9 19.8 L14 22.5 L12 21.2 L10 22.5 L8.1 19.8 L4.8 19.4 L4.4 16.1 L1.7 14.2 L3.1 11.2 L2.2 8 L5.1 6.4 L6.1 3.2 L9.4 3.6 Z" fill="#3897F0" />
+    <path d="M8 12.2 L10.8 15 L16.2 9.4" stroke="#fff" strokeWidth={2.2} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
+
 export const Cta: React.FC<{f: number}> = ({f}) => {
   const fw = wordAt('cta', 0, 1);
   const tap = fw + 12;
   const following = f >= tap;
   const cardIn = prog(f, 0, 18, ease.out);
   const cur = prog(f, tap - 22, 20, ease.inOut);
-  const btn = {x: 540, y: 1185};
-  const cx = mix(cur, 920, btn.x + 40);
+  const btn = {x: 300, y: 1140};
+  const cx = mix(cur, 900, btn.x + 30);
   const cy = mix(cur, 1720, btn.y + 10);
+  const chips = ['Branding', 'Performance Marketing', 'AI Solutions', 'Web'];
   return (
     <AbsoluteFill>
-      <Backdrop f={f} gy={35} glow={1.3} seed={9} />
-      <Cam f={f} keys={[{at: 0, s: 1.12, r: -2}, {at: 24, s: 1, r: 0}, {at: SCENES.cta.dur, s: 1.05}]} punch={punches(f, [tap], 0.05)} shake={shake(f, tap, 8, 10)}>
-        <div style={{position: 'absolute', left: 0, right: 0, top: 230, textAlign: 'center'}}>
-          <Chars text="FOLLOW KARO" f={f} at={fw - 6} stagger={1.4} style={{fontFamily: FONT.display, fontWeight: 900, fontSize: 120, letterSpacing: -4, color: C.white}} />
+      <Backdrop f={f} gy={35} glow={1.1} seed={9} />
+      <Cam f={f} keys={[{at: 0, s: 1.08}, {at: 24, s: 1}, {at: SCENES.cta.dur, s: 1.04}]} punch={punches(f, [tap], 0.03)}>
+        <div style={{position: 'absolute', left: 0, right: 0, top: 280, textAlign: 'center'}}>
+          <Rise f={f} at={fw - 8} style={{fontFamily: FONT.sans, fontSize: 30, fontWeight: 800, letterSpacing: 8, color: ACC}}>
+            FOLLOW KARO
+          </Rise>
         </div>
-        <div style={{position: 'absolute', left: 110, right: 110, top: 430, height: 880, borderRadius: 48, background: `linear-gradient(170deg, ${C.bg2}, ${C.panel})`, border: `1px solid ${C.line}`, boxShadow: `0 60px 140px rgba(0,0,0,0.6), 0 0 ${following ? 80 : 30}px ${accA(following ? 0.3 : 0.12)}`, transform: `translateY(${(1 - cardIn) * 400}px) rotateX(${(1 - cardIn) * 40}deg)`, opacity: cardIn, fontFamily: FONT.sans}}>
-          <div style={{position: 'absolute', left: '50%', top: 70, width: 250, height: 250, transform: 'translateX(-50%)'}}>
-            <div style={{position: 'absolute', inset: 0, borderRadius: 250, background: `conic-gradient(from ${f * 4}deg, ${ACC}, ${C.lime2}, #FF4D00, ${ACC})`}} />
-            <div style={{position: 'absolute', inset: 10, borderRadius: 250, background: C.bg2, display: 'grid', placeItems: 'center'}}>
-              <Logo size={170} />
+        <div style={{position: 'absolute', left: 70, right: 70, top: 360, height: 900, borderRadius: 44, background: '#0E0E12', border: `1px solid ${C.line}`, boxShadow: `0 60px 140px rgba(0,0,0,0.65), 0 0 ${following ? 70 : 0}px ${accA(0.22)}`, transform: `translateY(${(1 - cardIn) * 300}px)`, opacity: cardIn, fontFamily: FONT.sans, overflow: 'hidden'}}>
+          {/* header */}
+          <div style={{position: 'absolute', left: 50, top: 50, display: 'flex', alignItems: 'center', gap: 12}}>
+            <span style={{fontWeight: 800, fontSize: 38, color: C.white}}>{BRAND.handle}</span>
+            <Verified size={34} />
+          </div>
+          {/* avatar + name */}
+          <div style={{position: 'absolute', left: 50, top: 140, width: 250, height: 250}}>
+            <div style={{position: 'absolute', inset: 0, borderRadius: 250, background: `conic-gradient(from ${f * 2}deg, #FEDA75, #FA7E1E, #D62976, #962FBF, #FEDA75)`}} />
+            <div style={{position: 'absolute', inset: 9, borderRadius: 250, background: '#0E0E12', display: 'grid', placeItems: 'center'}}>
+              <Avatar size={214} />
             </div>
           </div>
-          <div style={{position: 'absolute', left: 0, right: 0, top: 350, textAlign: 'center'}}>
-            <div style={{fontFamily: FONT.display, fontWeight: 900, fontSize: 76, color: C.white, letterSpacing: -2}}>{BRAND.name}</div>
-            <div style={{display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 10, marginTop: 10, fontSize: 28, fontWeight: 600, color: C.muted}}>
-              <Pin size={24} /> {BRAND.city} · Branding · Performance · AI
-            </div>
+          <div style={{position: 'absolute', left: 340, top: 175, right: 40}}>
+            <div style={{fontWeight: 800, fontSize: 36, color: C.white, lineHeight: 1.2}}>Digital Buddiess</div>
+            <div style={{fontWeight: 600, fontSize: 28, color: C.silver, lineHeight: 1.3, marginTop: 6}}>Agency &amp; Institute · Nagpur</div>
+            <div style={{fontWeight: 600, fontSize: 24, color: C.muted, marginTop: 12}}>Advertising / Marketing</div>
           </div>
-          <div style={{position: 'absolute', left: 50, right: 50, top: 540, display: 'flex', justifyContent: 'space-around'}}>
+          {/* bio */}
+          <div style={{position: 'absolute', left: 50, right: 50, top: 440}}>
             {[
-              ['6+', 'saal'],
-              ['100+', 'brands'],
-              ['10x', 'AI speed'],
-            ].map(([v, k], i) => {
-              const p = prog(f, 10 + i * 4, 14, ease.out);
+              ['Helping Brands To Grow Online', C.white, 8],
+              ['6+ Years | 100+ Brands 🔥', C.white, 14],
+            ].map(([t, c, at]) => {
+              const p = prog(f, at as number, 14, ease.out);
               return (
-                <div key={k} style={{textAlign: 'center', opacity: p, transform: `translateY(${(1 - p) * 30}px)`}}>
-                  <div style={{fontFamily: FONT.display, fontWeight: 900, fontSize: 64, color: C.white}}>{v}</div>
-                  <div style={{fontSize: 24, fontWeight: 700, color: C.muted}}>{k}</div>
+                <div key={t as string} style={{fontSize: 40, fontWeight: 700, color: c as string, lineHeight: 1.35, opacity: p, transform: `translateY(${(1 - p) * 20}px)`}}>
+                  {t}
                 </div>
               );
             })}
+            <div style={{display: 'flex', flexWrap: 'wrap', gap: 14, marginTop: 26}}>
+              {chips.map((c, i) => {
+                const p = prog(f, 20 + i * 4, 12, ease.out);
+                return (
+                  <div key={c} style={{padding: '12px 22px', borderRadius: 999, border: `2px solid ${accA(0.6)}`, color: C.white, fontSize: 26, fontWeight: 700, opacity: p, transform: `scale(${mix(p, 0.8, 1)})`}}>
+                    {c}
+                  </div>
+                );
+              })}
+            </div>
           </div>
-          <div style={{position: 'absolute', left: 60, right: 60, top: 700, height: 116, borderRadius: 116, background: following ? C.panel : `linear-gradient(90deg, ${ACC}, #FF4D00)`, border: `3px solid ${ACC}`, display: 'grid', placeItems: 'center', fontFamily: FONT.display, fontWeight: 900, fontSize: 54, color: following ? ACC : '#140A02', transform: `scale(${f >= tap && f < tap + 5 ? 0.94 : 1})`, boxShadow: following ? `0 0 ${50 * (1 - prog(f, tap, 30))}px ${ACC}` : `0 0 40px ${accA(0.45)}`}}>
-            {following ? 'Following ✓' : 'Follow'}
+          {/* buttons */}
+          <div style={{position: 'absolute', left: 50, right: 50, top: 730, display: 'flex', gap: 16}}>
+            <div style={{flex: 1.2, height: 100, borderRadius: 22, background: following ? '#2A2A30' : ACC, display: 'grid', placeItems: 'center', fontWeight: 800, fontSize: 34, color: following ? C.white : '#fff', transform: `scale(${f >= tap && f < tap + 5 ? 0.95 : 1})`, boxShadow: following ? 'none' : `0 0 40px ${accA(0.45)}`}}>
+              {following ? 'Following ✓' : 'Follow'}
+            </div>
+            <div style={{flex: 1, height: 100, borderRadius: 22, background: '#2A2A30', display: 'grid', placeItems: 'center', fontWeight: 800, fontSize: 32, color: C.white}}>Message</div>
+            <div style={{flex: 1, height: 100, borderRadius: 22, background: '#2A2A30', display: 'grid', placeItems: 'center', fontWeight: 800, fontSize: 32, color: C.white}}>WhatsApp</div>
           </div>
         </div>
-        {f >= tap && f < tap + 20 && <div style={{position: 'absolute', left: btn.x - 120, top: btn.y - 120, width: 240, height: 240, borderRadius: 240, border: `4px solid ${ACC}`, transform: `scale(${mix(prog(f, tap, 20), 0.3, 2.2)})`, opacity: 1 - prog(f, tap, 20)}} />}
-        <Burst f={f} at={tap} x={btn.x} y={btn.y} r={340} n={18} ring={false} />
-        {following &&
-          Array.from({length: 12}).map((_, i) => {
-            const t = (f - tap - i * 3) / 40;
-            if (t < 0 || t > 1) return null;
-            return (
-              <div key={i} style={{position: 'absolute', left: 540 + (rand(i * 5) - 0.5) * 600 + Math.sin(t * 6 + i) * 30, top: 1150 - t * 700, fontSize: 40 + rand(i) * 30, color: i % 3 ? ACC : C.white, opacity: 1 - t}}>
-                ♥
-              </div>
-            );
-          })}
+        {f >= tap && f < tap + 20 && <div style={{position: 'absolute', left: btn.x - 110, top: btn.y - 110, width: 220, height: 220, borderRadius: 220, border: `4px solid ${ACC}`, transform: `scale(${mix(prog(f, tap, 20), 0.3, 2)})`, opacity: 1 - prog(f, tap, 20)}} />}
         {f >= tap - 22 && f < tap + 26 && (
           <svg width={74} height={74} viewBox="0 0 24 24" style={{position: 'absolute', left: cx, top: cy, opacity: 1 - prog(f, tap + 12, 12), transform: `scale(${f >= tap && f < tap + 4 ? 0.85 : 1})`, filter: 'drop-shadow(0 6px 12px rgba(0,0,0,0.6))'}}>
             <path d="M3 2 L3 19 L8 14.5 L11.5 22 L14.5 20.6 L11 13.2 L18 13.2 Z" fill="#fff" stroke="#111" strokeWidth={1.2} />
           </svg>
         )}
-        <Sweep f={f} at={SCENES.cta.dur - 36} dur={30} o={0.3} width={400} />
+        <Sweep f={f} at={SCENES.cta.dur - 36} dur={30} o={0.2} width={400} />
       </Cam>
     </AbsoluteFill>
   );

@@ -8,7 +8,7 @@ Scenes (timed to the voice in `src/vo.json`): hook (Nagpur map, 90%, 9/10 storef
 brand (DB mark reveal) · proof (6+ saal, 100+ brands tunnel) · services (ads ✗ → branding, performance, AI 10x) ·
 problem (product ✓, presentation ✗) · CTA (profile card + Follow).
 
-The DB monogram is a placeholder; drop the real logo into `public/brand/logo.png` and swap `Logo` in `src/Scenes.tsx`.
+The logo (`DMark` / `Lockup` / `Avatar` in `src/Scenes.tsx`) is redrawn as SVG from the brand's Instagram profile, in brand orange `#F26A2E`. The end card uses only real profile facts (handle, bio, 6+ Years | 100+ Brands, services). No testimonials or client numbers are invented; add a testimonial scene only from real client quotes.
 
 ```bash
 ~/.cache/kokoro/venv/bin/python scripts/make_voiceover.py

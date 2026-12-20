@@ -71,17 +71,21 @@ export const Cam: React.FC<{f: number; keys: CamKey[]; children: React.ReactNode
 
 // ── Hits ──────────────────────────────────────────────────────────────────
 /** Chromatic aberration as two tinted offset ghosts. */
-export const rgbSplit = (k: number) => (k < 0.4 ? '' : `drop-shadow(${k.toFixed(1)}px 0 0 rgba(255,40,90,0.75)) drop-shadow(${(-k).toFixed(1)}px 0 0 rgba(40,220,255,0.75))`);
+// kept subtle: a clean, professional hit rather than a heavy glitch
+export const rgbSplit = (k0: number) => {
+  const k = k0 * 0.45;
+  return k < 0.4 ? '' : `drop-shadow(${k.toFixed(1)}px 0 0 rgba(255,60,90,0.5)) drop-shadow(${(-k).toFixed(1)}px 0 0 rgba(60,200,255,0.5))`;
+};
 export const hit = (f: number, at: number, k = 12, dur = 10) => (f < at ? 0 : k * (1 - clamp01((f - at) / dur)));
 
 export const Flash: React.FC<{f: number; at: number; dur?: number; color?: string; max?: number}> = ({f, at, dur = 6, color = '#fff', max = 0.85}) => {
   const t = f - at;
   if (t < 0 || t > dur) return null;
-  return <AbsoluteFill style={{background: color, opacity: max * (1 - t / dur), mixBlendMode: 'screen', pointerEvents: 'none'}} />;
+  return <AbsoluteFill style={{background: color, opacity: max * 0.55 * (1 - t / dur), mixBlendMode: 'screen', pointerEvents: 'none'}} />;
 };
 
 /** Shockwave ring + sparks radiating from a point. */
-export const Burst: React.FC<{f: number; at: number; x: number; y: number; n?: number; r?: number; color?: string; ring?: boolean}> = ({f, at, x, y, n = 18, r = 420, color = '#FF7A1A', ring = true}) => {
+export const Burst: React.FC<{f: number; at: number; x: number; y: number; n?: number; r?: number; color?: string; ring?: boolean}> = ({f, at, x, y, n = 18, r = 420, color = '#F26A2E', ring = true}) => {
   const t = f - at;
   if (t < 0 || t > 28) return null;
   const p = ease.out(t / 28);
@@ -112,7 +116,7 @@ export const Sweep: React.FC<{f: number; at: number; dur?: number; width?: numbe
 };
 
 /** Drifting dust motes with depth. */
-export const Dust: React.FC<{f: number; n?: number; color?: string; seed?: number; speed?: number}> = ({f, n = 36, color = '#FF7A1A', seed = 1, speed = 1}) => (
+export const Dust: React.FC<{f: number; n?: number; color?: string; seed?: number; speed?: number}> = ({f, n = 36, color = '#F26A2E', seed = 1, speed = 1}) => (
   <AbsoluteFill style={{pointerEvents: 'none'}}>
     {Array.from({length: n}).map((_, i) => {
       const z = 0.25 + rand(seed * 100 + i) * 0.75;
