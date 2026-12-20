@@ -201,9 +201,9 @@ const Burst: React.FC<{t: number; at: number; y: number; col: string}> = ({t, at
 };
 
 const Leak: React.FC<{t: number; at: number; col: string; x: number; y: number; r?: number}> = ({t, at, col, x, y, r = 900}) => {
-  const k = interpolate(t, [at - 0.05, at + 0.05, at + 0.7], [0, 1, 0], clamp);
+  const k = interpolate(t, [at - 0.25, at + 0.2, at + 1.2], [0, 1, 0], {...clamp, easing: Easing.inOut(Easing.sin)});
   if (k <= 0) return null;
-  return <AbsoluteFill style={{background: `radial-gradient(circle at ${x}px ${y}px, ${col} 0, transparent ${r}px)`, mixBlendMode: 'screen', opacity: k * 0.8}} />;
+  return <AbsoluteFill style={{background: `radial-gradient(circle at ${x}px ${y}px, ${col} 0, transparent ${r}px)`, mixBlendMode: 'screen', opacity: k * 0.45}} />;
 };
 
 const BURST_COL: Record<string, string> = {orange: 'rgba(255,140,40,0.9)', red: 'rgba(255,70,50,0.9)', blue: 'rgba(80,170,255,0.9)', green: 'rgba(110,255,90,0.9)', white: 'rgba(255,255,255,0.85)', cyan: 'rgba(80,220,255,0.9)'};
@@ -280,39 +280,25 @@ export const Film: React.FC = () => {
   const lastFrame = Math.round(VIDEO_END * fps) - 1;
   const vf = Math.min(frame, lastFrame);
 
-  // camera: intro zoom, kicks on every word, big hits on hero words, zoom-blur at every cut, whips on whip exits
-  const punch = (at: number, amt: number) => {
-    const f = (t - at) * fps;
-    if (f < 0 || f > 40) return 0;
-    return amt * Math.exp(-f / 6) * (1 - Math.exp(-f / 1.1));
-  };
-  const intro = interpolate(t, [0, 0.45], [1, 0], {...clamp, easing: ease});
-  let zoom = 1.04 + intro * 0.3 + 0.015 * Math.sin(t * 0.7);
-  let rot = -intro * 4;
-  WORDS.forEach((w, i) => { zoom += punch(w.s, 0.014); rot += punch(w.s, i % 2 ? 0.6 : -0.6); });
-  GROUPS.forEach((g) => { zoom += punch(W(g.hero), 0.06); });
-  const bump = (at: number) => interpolate(t, [at - 0.09, at, at + 0.1], [0, 1, 0], clamp);
-  let blur = intro * 14, wx = 0;
-  GROUPS.forEach((g, i) => {
-    const b = bump(groupTimes[i].off + 0.03);
-    if (b <= 0) return;
-    if (g.exit === 'zoom') { zoom += b * 0.12; rot += b * 2.5; blur += b * 10; }
-    if (g.exit === 'whip') { zoom += b * 0.14; rot -= b * 3; wx -= b * 90; blur += b * 12; }
-  });
-  CUTS.forEach((c) => { const b = bump(c); zoom += b * 0.05; blur += b * 4; });
-  const endZoom = t > VIDEO_END ? interpolate(t, [VIDEO_END, VIDEO_END + 2], [0, 0.08], clamp) : 0;
-  zoom += endZoom;
-  const heroHits = GROUPS.map((g) => W(g.hero));
-  const lastHit = heroHits.filter((h) => h <= t).pop() ?? -9;
-  const sh = Math.max(0, 1 - (t - lastHit) / 0.25) * 0.7;
-  const sx = Math.sin(t * 93) * 10 * sh + wx, sy = Math.cos(t * 71) * 8 * sh;
-  const endBlur = t > VIDEO_END ? interpolate(t, [VIDEO_END, VIDEO_END + 0.4], [0, 16], clamp) : 0;
-  const cam: React.CSSProperties = {transform: `translate(${sx}px, ${sy}px) scale(${zoom}) rotate(${rot}deg)`, transformOrigin: '50% 40%', filter: blur + endBlur > 0.3 ? `blur(${blur + endBlur}px)` : undefined};
+  // camera: smooth, continuous moves like the reference — each shot gets one slow eased push-in (or pull-out)
+  // with a gentle sideways drift; no kicks, shakes, whips or blur.
+  const bounds = [0, ...CUTS, VIDEO_END, 99];
+  let si = 0;
+  while (si < bounds.length - 2 && t >= bounds[si + 1]) si++;
+  const s0 = bounds[si], s1 = Math.min(bounds[si + 1], VIDEO_END + 2.3);
+  const p = Easing.inOut(Easing.sin)(Math.min(1, Math.max(0, (t - s0) / Math.max(0.5, s1 - s0))));
+  const inward = si % 3 !== 2;
+  let zoom = inward ? 1.03 + 0.07 * p : 1.1 - 0.06 * p;
+  const dir = si % 2 ? 1 : -1;
+  const sx = dir * (p - 0.5) * 36;
+  const sy = (p - 0.5) * -14;
+  if (t > VIDEO_END) zoom = 1.06 + 0.05 * Easing.inOut(Easing.sin)(Math.min(1, (t - VIDEO_END) / 2.2));
+  const endBlur = t > VIDEO_END ? interpolate(t, [VIDEO_END, VIDEO_END + 0.5], [0, 16], {...clamp, easing: Easing.inOut(Easing.sin)}) : 0;
+  const cam: React.CSSProperties = {transform: `translate(${sx}px, ${sy}px) scale(${zoom})`, transformOrigin: '50% 40%', filter: endBlur > 0.3 ? `blur(${endBlur}px)` : undefined};
 
   const grade = 'contrast(1.07) saturate(1.12) brightness(1.02)';
   const fg = staticFile(`clips/fg/f${String(vf).padStart(4, '0')}.webp`);
-  let flash = 0;
-  GROUPS.forEach((g, i) => { if (g.exit === 'zoom') flash = Math.max(flash, interpolate(t, [groupTimes[i].off + 0.02, groupTimes[i].off + 0.05, groupTimes[i].off + 0.16], [0, 0.4, 0], clamp)); });
+  const flash = 0;
 
   const video = <OffthreadVideo src={staticFile('clips/main.mp4')} muted style={{width: 1080, height: 1920, filter: grade}} />;
   return (

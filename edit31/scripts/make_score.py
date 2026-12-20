@@ -205,7 +205,7 @@ while t0 < VEND:
 reveal = Wt[100]
 b = 0; t0 = 0.0
 while t0 < VEND - 0.2:
-    quiet = Wt[89] - 0.2 < t0 < reveal - 0.05
+    quiet = False
     lift = 1.25 if t0 >= reveal else 1.0
     if not quiet:
         if b % 2 == 0: place(kick(0.8), t0, gain=0.2 * lift, verb=0.05)
@@ -213,35 +213,8 @@ while t0 < VEND - 0.2:
         place(pluck([57, 60, 64, 67, 64, 60, 62, 64][b % 8], 0.18, 0.4), t0, gain=0.03, pan=-0.3, verb=0.45)
     t0 += BEAT; b += 1
 
-place(whoosh(0.5, 300, 6000, 0.3), 0.0, gain=0.14)
-for gi, g in enumerate(G):
-    on = Wt[g["s"]]
-    if gi:
-        prev = G[gi - 1]["exit"]
-        if prev == "whip": place(whoosh(0.35, 300, 5000, 0.7), on - 0.3, gain=0.14, pan=-0.6)
-        else: place(whoosh(0.4, 400, 8000, 0.75), on - 0.3, gain=0.11)
-    h = Wt[g["hero"]]
-    big = any(r.get("k") == "slam" for r in g["rows"] if r.get("back"))
-    place(impact(0.7 if big else 0.4, 1.4), h, gain=0.22 if big else 0.12, verb=0.4)
-    place(tick(False), h, gain=0.07)
-    for r in g["rows"]:
-        if not r.get("back"):
-            pop(Wt[r["w"][0]] + r.get("delay", 0))
-            if r.get("k") == "fly": place(whoosh(0.28, 600, 7000, 0.7), Wt[r["w"][0]] - 0.2, gain=0.07, pan=0.4 if r.get("from") == 1 else -0.4)
-    for i, ic in enumerate(g.get("icons", [])):
-        t1 = Wt[ic["w"]] + 0.06 + i * 0.1
-        place(blip(900, 0.04), t1, gain=0.06, verb=0.25)
-        place(blip(1800, 0.02), t1 + 0.03, gain=0.035, verb=0.25)
-# reveal + ending
-place(riser(1.6), reveal - 1.55, gain=0.12, verb=0.3)
-place(impact(1.0, 2.2), reveal, gain=0.3, verb=0.5)
-place(bell(84, 0.6), reveal + 0.02, gain=0.05, verb=0.6)
-place(riser(1.0), Wt[128] - 0.95, gain=0.08, verb=0.3)
-place(impact(0.9, 2.2), VEND, gain=0.22, verb=0.5)
+# (no sound effects — music bed only)
 place(pad([57, 64, 69, 72, 76], DUR - VEND, attack=0.05, release=0.8, harm=4), VEND, gain=0.08, verb=0.7)
-place(bell(81, 0.5), VEND + 0.05, gain=0.05, verb=0.6)
-place(tick(), VEND + 1.35, gain=0.08)
-pop(VEND + 1.36, 0.09)
 
 # ------------------------------------------------------------------ room + master
 def ir(d=3.2):
