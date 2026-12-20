@@ -74,14 +74,32 @@ const motion = (t: number, at: number, out: number, exit: Exit, fps: number) => 
   return {sp, lin, ex, drift, exSc: exit === 'zoom' ? 1 + ex * 1.4 : 1, exX: exit === 'whip' ? -ex * 1300 : 0, exBlur: ex * (exit === 'zoom' ? 22 : 14), fade: 1 - (exit === 'none' ? 0 : interpolate(t, [out, out + 0.12], [0, 1], clamp))};
 };
 
+// rough advance widths (em) for Poppins Black / Playfair Black Italic, tracking included
+const textEm = (s: string, serif: boolean) => {
+  let w = 0;
+  for (const c of s) {
+    let a = 0.6;
+    if (/[A-Z]/.test(c)) a = /[MW]/.test(c) ? 0.98 : /[I]/.test(c) ? 0.32 : 0.74;
+    else if (/[mw]/.test(c)) a = 0.9;
+    else if (/[ijl]/.test(c)) a = 0.3;
+    else if (/[tfr]/.test(c)) a = 0.44;
+    else if (/[0-9]/.test(c)) a = 0.64;
+    else if (/\s|\u00a0/.test(c)) a = 0.28;
+    else if (/[-&]/.test(c)) a = 0.5;
+    w += (serif ? a * 0.82 : a) - (serif ? 0.02 : 0.05);
+  }
+  return w + 0.06;
+};
+
 // ---------------------------------------------------------------- a kinetic word
 const Word: React.FC<{t: number; at: number; out: number; exit: Exit; text: string; x: number; y: number; size: number; fill: Fill; align: 'left' | 'center' | 'right'; serif?: boolean; kind: string; from: number}> = ({t, at, out, exit, text, x, y, size, fill, align, serif, kind, from}) => {
   const {fps} = useVideoConfig();
   if (t < at - 0.02 || t > out + 0.2) return null;
   const m = motion(t, at, out, exit, fps);
   // fit width
-  const k = serif ? 0.5 : 0.6;
-  size = Math.min(size, 990 / Math.max(1, text.length * k));
+  // keep every word inside the frame (camera zoom + drift + hit punches can add ~20%)
+  const maxW = align === 'center' ? 800 : 680;
+  size = Math.min(size, maxW / Math.max(1, textEm(text, !!serif)));
   let sc = 1, tx = 0, sx = 1, blur = 0, rot = 0;
   if (kind === 'pop') { sc = 0.3 + 0.7 * m.sp; blur = (1 - m.lin) * 10; rot = (1 - m.sp) * -8 * from; }
   if (kind === 'slam') { sc = interpolate(t, [at, at + 0.13], [2.6, 1], {...clamp, easing: ease}) * (1 + 0.06 * (1 - m.sp)); blur = (1 - m.lin) * 20; }
@@ -196,7 +214,10 @@ const GroupLayer: React.FC<{t: number; gi: number; layer: 'back' | 'front'}> = (
   const g = GROUPS[gi];
   const {on, off} = groupTimes[gi];
   if (t < on - 0.05 || t > off + 0.3) return null;
-  const H = groupH(gi);
+  // in close-ups push the whole block down so the top line never touches the frame edge
+  const H0 = groupH(gi);
+  const minTop = Math.min(...g.rows.map((r) => slotY(r.slot, H0) + (r.dy ?? 0)));
+  const H = H0 + Math.max(0, 160 - minTop);
   const exit = g.exit as Exit;
   const heroRow = g.rows.find((r) => r.back);
   return (
@@ -207,10 +228,10 @@ const GroupLayer: React.FC<{t: number; gi: number; layer: 'back' | 'front'}> = (
         if (!!r.back !== (layer === 'back')) return null;
         const text = rowText(r);
         const xa = r.x ?? 'c';
-        const x = xa === 'l' ? 95 : xa === 'r' ? 985 : 540;
+        const x = xa === 'l' ? 110 : xa === 'r' ? 970 : 540;
         const align = xa === 'l' ? 'left' : xa === 'r' ? 'right' : 'center';
         const kind = r.k ?? (r.back ? (text.length <= 10 ? 'letters' : 'slam') : 'pop');
-        return <Word key={i} t={t} at={W(r.w[0]) + (r.delay ?? 0)} out={off} exit={exit} text={text} x={x} y={Math.max(70, slotY(r.slot, H) + (r.dy ?? 0))} size={r.z} fill={r.f as Fill} align={align} serif={r.serif} kind={kind} from={r.from ?? (i % 2 ? 1 : -1)} />;
+        return <Word key={i} t={t} at={W(r.w[0]) + (r.delay ?? 0)} out={off} exit={exit} text={text} x={x} y={slotY(r.slot, H) + (r.dy ?? 0)} size={r.z} fill={r.f as Fill} align={align} serif={r.serif} kind={kind} from={r.from ?? (i % 2 ? 1 : -1)} />;
       })}
       {layer === 'front' &&
         (g.icons ?? []).map((ic, i) => {
