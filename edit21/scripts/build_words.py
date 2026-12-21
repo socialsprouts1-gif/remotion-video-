@@ -74,10 +74,13 @@ for place, lines in G:
             toks.append({"t": word, "s": round(a["s"], 3), "e": round(a["e"], 3), "size": size, "color": color})
             i += 1
         out_lines.append(toks)
-    if place == "low":  # lower third sits over his white shirt: strong warm/cool colours only
+    # Motion-graphic cards own the lower half, so every caption sits up top on the
+    # yellow wall: keep yellow/lime off it.
+    if place != "end":
+        place = "top"
         for l in out_lines:
             for w in l:
-                w["color"] = {"y": "o", "l": "c", "w": "w"}.get(w["color"], w["color"])
+                w["color"] = {"y": "w", "l": "c"}.get(w["color"], w["color"])
     groups.append({"place": place, "lines": out_lines})
 assert i == len(asr), (i, len(asr))
 json.dump({"groups": groups}, open(os.path.join(ROOT, "src", "data.json"), "w"), indent=1)

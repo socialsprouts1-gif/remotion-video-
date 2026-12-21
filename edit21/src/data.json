@@ -61,7 +61,7 @@
    ]
   },
   {
-   "place": "low",
+   "place": "top",
    "lines": [
     [
      {
@@ -76,7 +76,7 @@
       "s": 2.18,
       "e": 2.92,
       "size": "I",
-      "color": "o"
+      "color": "w"
      },
      {
       "t": "in",
@@ -129,7 +129,7 @@
       "s": 3.76,
       "e": 3.82,
       "size": "I",
-      "color": "l"
+      "color": "c"
      },
      {
       "t": "leads.",
@@ -142,7 +142,7 @@
    ]
   },
   {
-   "place": "low",
+   "place": "top",
    "lines": [
     [
      {
@@ -180,7 +180,7 @@
       "s": 5.24,
       "e": 5.72,
       "size": "I",
-      "color": "o"
+      "color": "w"
      },
      {
       "t": "question",
@@ -261,13 +261,13 @@
       "s": 7.74,
       "e": 8.04,
       "size": "B",
-      "color": "l"
+      "color": "c"
      }
     ]
    ]
   },
   {
-   "place": "low",
+   "place": "top",
    "lines": [
     [
      {
@@ -354,7 +354,7 @@
       "s": 11.6,
       "e": 11.54,
       "size": "I",
-      "color": "y"
+      "color": "w"
      }
     ],
     [
@@ -390,7 +390,7 @@
    ]
   },
   {
-   "place": "low",
+   "place": "top",
    "lines": [
     [
      {
@@ -566,7 +566,7 @@
    ]
   },
   {
-   "place": "low",
+   "place": "top",
    "lines": [
     [
      {
@@ -646,7 +646,7 @@
       "s": 22.74,
       "e": 22.52,
       "size": "I",
-      "color": "y"
+      "color": "w"
      }
     ],
     [
@@ -682,7 +682,7 @@
    ]
   },
   {
-   "place": "low",
+   "place": "top",
    "lines": [
     [
      {
@@ -770,7 +770,7 @@
    ]
   },
   {
-   "place": "low",
+   "place": "top",
    "lines": [
     [
      {
@@ -851,7 +851,7 @@
    ]
   },
   {
-   "place": "low",
+   "place": "top",
    "lines": [
     [
      {
@@ -955,7 +955,7 @@
    ]
   },
   {
-   "place": "low",
+   "place": "top",
    "lines": [
     [
      {
@@ -1074,13 +1074,13 @@
       "s": 40.46,
       "e": 41.0,
       "size": "I",
-      "color": "y"
+      "color": "w"
      }
     ]
    ]
   },
   {
-   "place": "low",
+   "place": "top",
    "lines": [
     [
      {
@@ -1163,7 +1163,7 @@
    ]
   },
   {
-   "place": "low",
+   "place": "top",
    "lines": [
     [
      {
@@ -1247,13 +1247,13 @@
       "s": 48.88,
       "e": 49.34,
       "size": "I",
-      "color": "y"
+      "color": "w"
      }
     ]
    ]
   },
   {
-   "place": "low",
+   "place": "top",
    "lines": [
     [
      {
@@ -1387,7 +1387,7 @@
    ]
   },
   {
-   "place": "low",
+   "place": "top",
    "lines": [
     [
      {
@@ -1499,7 +1499,7 @@
       "s": 59.88,
       "e": 60.1,
       "size": "I",
-      "color": "y"
+      "color": "w"
      }
     ],
     [

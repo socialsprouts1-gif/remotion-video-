@@ -2,6 +2,7 @@ import React from 'react';
 import {AbsoluteFill, Audio, Easing, Img, interpolate, OffthreadVideo, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import data from './data.json';
 import head from './head.json';
+import {VisualLayer} from './Visuals';
 
 export const FPS = 30;
 export const FRAMES = head.frames;
@@ -90,14 +91,14 @@ const layout = groups.map((g, i) => {
   const f1 = Math.max(f0, Math.min(FRAMES - 1, Math.round(spans[i].end * FPS)));
   for (let f = f0; f <= f1; f += 3) {
     const {s, ty, h} = reframeAt(f);
-    headTop = Math.min(headTop, ty + s * h[1] - 150 * s);
+    headTop = Math.min(headTop, ty + s * h[1] - 240 * s);
   }
   const gh = groupHeight(g);
   if (g.place === 'top') {
     const top = Math.max(180, Math.min(420, headTop - gh - 10));
     // Behind her only when the hair would cover a small part of the type.
     const overlap = top + gh - headTop;
-    return {top, behind: overlap < gh * 0.08};
+    return {top, behind: overlap < 0};
   }
   if (g.place === 'low') return {top: 1330, behind: false};
   return {top: 1420, behind: false};
@@ -192,6 +193,17 @@ const EndCard: React.FC = () => {
   );
 };
 
+// Motion graphics: each phrase's visual holds until the next phrase starts (no flicker between short phrases).
+const Graphics: React.FC = () => {
+  const t = useCurrentFrame() / FPS;
+  let i = -1;
+  for (let k = 0; k < groups.length; k++) if (t >= spans[k].start) i = k;
+  if (i < 0) return null;
+  const start = spans[i].start;
+  const end = i + 1 < groups.length ? spans[i + 1].start : FRAMES / FPS;
+  return <VisualLayer key={i} idx={i} lt={t - start} dur={end - start} />;
+};
+
 export const Film: React.FC = () => {
   const {s, tx, ty} = reframeAt(useCurrentFrame());
   const camera: React.CSSProperties = {transform: `translate(${tx}px, ${ty}px) scale(${s})`, transformOrigin: '0 0'};
@@ -205,6 +217,7 @@ export const Film: React.FC = () => {
       <AbsoluteFill style={camera}>
         <OffthreadVideo src={staticFile('clips/person.webm')} transparent muted style={{width: W, height: H}} />
       </AbsoluteFill>
+      <Graphics />
       <EndCard />
       <Captions layer="front" />
       <Audio src={staticFile('audio/voice.wav')} />
