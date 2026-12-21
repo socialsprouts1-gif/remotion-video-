@@ -30,13 +30,13 @@ const FILL: Record<string, [string, string]> = {
 
 // Type scale — kept well under the reference (indoor, tight framing).
 const SIZE: Record<string, {px: number; font: string; weight: number; ls: number; k: number}> = {
-  s: {px: 40, font: 'Pop', weight: 700, ls: -0.5, k: 0.6},
-  b: {px: 66, font: 'Pop', weight: 800, ls: -1.5, k: 0.66},
-  B: {px: 112, font: 'Pop', weight: 800, ls: -3.5, k: 0.66},
-  i: {px: 60, font: 'Play', weight: 800, ls: -0.5, k: 0.52},
-  I: {px: 82, font: 'Play', weight: 800, ls: -0.5, k: 0.52},
+  s: {px: 46, font: 'Pop', weight: 700, ls: -0.5, k: 0.6},
+  b: {px: 76, font: 'Pop', weight: 800, ls: -1.5, k: 0.66},
+  B: {px: 128, font: 'Pop', weight: 800, ls: -3.5, k: 0.66},
+  i: {px: 69, font: 'Play', weight: 800, ls: -0.5, k: 0.52},
+  I: {px: 94, font: 'Play', weight: 800, ls: -0.5, k: 0.52},
 };
-const MAX_LINE = 860;
+const MAX_LINE = 920;
 const lineWidth = (l: Tok[]) => l.reduce((a, w) => a + w.t.length * SIZE[w.size].px * SIZE[w.size].k, 0) + (l.length - 1) * 16;
 
 // Group timing ----------------------------------------------------------------
@@ -94,10 +94,10 @@ const layout = groups.map((g, i) => {
   }
   const gh = groupHeight(g);
   if (g.place === 'top') {
-    const top = Math.max(200, Math.min(420, headTop - gh - 10));
+    const top = Math.max(180, Math.min(420, headTop - gh - 10));
     // Behind her only when the hair would cover a small part of the type.
     const overlap = top + gh - headTop;
-    return {top, behind: overlap < gh * 0.2};
+    return {top, behind: overlap < gh * 0.08};
   }
   if (g.place === 'low') return {top: 1330, behind: false};
   return {top: 1420, behind: false};
