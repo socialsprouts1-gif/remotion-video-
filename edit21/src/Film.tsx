@@ -37,7 +37,7 @@ const SIZE: Record<string, {px: number; font: string; weight: number; ls: number
   I: {px: 94, font: 'Play', weight: 800, ls: -0.5, k: 0.52},
 };
 const MAX_LINE = 920;
-const lineWidth = (l: Tok[]) => l.reduce((a, w) => a + w.t.length * SIZE[w.size].px * SIZE[w.size].k, 0) + (l.length - 1) * 16;
+const lineWidth = (l: Tok[]) => l.filter((w) => w.t).reduce((a, w) => a + w.t.length * SIZE[w.size].px * SIZE[w.size].k, 0) + (l.length - 1) * 16;
 
 // Group timing ----------------------------------------------------------------
 const firstStart = (g: Group) => g.lines[0][0].s;
@@ -147,12 +147,14 @@ const GroupView: React.FC<{g: Group; span: {start: number; end: number}; t: numb
   const outScale = interpolate(out, [0, 1], [0.94, 1]);
   const drift = interpolate(t, [span.start, span.end], [0, -10]);
   return (
-    <div style={{position: 'absolute', left: 0, right: 0, top, display: 'flex', flexDirection: 'column', alignItems: 'center', opacity: out, transform: `translateY(${drift}px) scale(${outScale})`, filter: 'drop-shadow(0 6px 18px rgba(0,0,0,0.45)) drop-shadow(0 2px 3px rgba(0,0,0,0.35))'}}>
+    <div style={{position: 'absolute', left: 0, right: 0, top, display: 'flex', flexDirection: 'column', alignItems: 'center', opacity: out, transform: `translateY(${drift}px) scale(${outScale})`, filter: g.place === 'low' || g.place === 'end'
+        ? 'drop-shadow(0 0 3px rgba(0,0,0,0.85)) drop-shadow(0 0 14px rgba(0,0,0,0.7)) drop-shadow(0 6px 22px rgba(0,0,0,0.55))'
+        : 'drop-shadow(0 6px 18px rgba(0,0,0,0.45)) drop-shadow(0 2px 3px rgba(0,0,0,0.35))'}}>
       {g.lines.map((l, li) => {
         const scale = Math.min(1, MAX_LINE / lineWidth(l));
         return (
           <div key={li} style={{display: 'flex', alignItems: 'baseline', justifyContent: 'center', gap: 16 * scale, marginTop: li === 0 ? 0 : -6}}>
-            {l.map((w, wi) => <Word key={wi} w={w} scale={scale} t={t} />)}
+            {l.filter((w) => w.t).map((w, wi) => <Word key={wi} w={w} scale={scale} t={t} />)}
           </div>
         );
       })}

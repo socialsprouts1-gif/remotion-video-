@@ -1,9 +1,9 @@
 {
-  "name": "edit20-neuraxine-ai-revolution",
+  "name": "edit20-neuraxine-gym-enquiries",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Neuraxine AI-revolution reel: kinetic typography over a talking head (Remotion). node_modules is shared with ../neurachat-pitch.",
+  "description": "Neuraxine gym-enquiries reel: kinetic typography over a talking head (Remotion). node_modules is shared with ../neurachat-pitch.",
   "scripts": {
     "words": "python3 scripts/build_words.py",
     "stills": "node scripts/stills.mjs",
