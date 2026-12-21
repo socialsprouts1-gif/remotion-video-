@@ -1,0 +1,35 @@
+[
+ {"s":0,"e":2,"exit":"zoom","hero":1,"draw":"store","rows":[
+   {"w":[0,0],"slot":"top","x":"l","z":120,"f":"white","k":"fly"},
+   {"w":[1,1],"t":"BUSINESS","slot":"hero","z":200,"f":"orange","back":true},
+   {"w":[2,2],"slot":"chest","x":"r","z":125,"f":"cyan"}]},
+ {"s":3,"e":6,"exit":"whip","hero":3,"draw":"circles","rows":[
+   {"w":[3,3],"slot":"hero","z":340,"f":"white","back":true,"k":"slam","dy":-90},
+   {"w":[4,4],"slot":"chest","z":190,"f":"green"},
+   {"w":[5,6],"slot":"chest2","z":150,"f":"cyan","serif":true,"k":"fly","from":1,"dy":40}]},
+ {"s":7,"e":9,"exit":"zoom","hero":9,"draw":"frame","rows":[
+   {"w":[7,8],"slot":"top","z":120,"f":"white","k":"fly"},
+   {"w":[9,9],"slot":"hero","z":220,"f":"blue","back":true}]},
+ {"s":10,"e":13,"exit":"whip","hero":13,"rows":[
+   {"w":[10,11],"slot":"top","z":110,"f":"white","k":"fly"},
+   {"w":[12,12],"slot":"chest","z":150,"f":"cyan","serif":true},
+   {"w":[13,13],"slot":"hero","z":230,"f":"orange","back":true}]},
+ {"s":14,"e":19,"exit":"zoom","hero":16,"draw":"bubble","rows":[
+   {"w":[14,15],"slot":"top","x":"l","z":115,"f":"white","k":"fly"},
+   {"w":[16,16],"slot":"hero","z":200,"f":"blue","back":true},
+   {"w":[17,18],"slot":"chest","z":130,"f":"white","serif":true,"k":"fly","from":1},
+   {"w":[19,19],"slot":"chest2","z":150,"f":"green"}]},
+ {"s":20,"e":25,"exit":"whip","hero":25,"rows":[
+   {"w":[20,23],"slot":"top","z":100,"f":"white","k":"fly","dy":-110},
+   {"w":[24,24],"slot":"top","z":140,"f":"cyan","dy":10},
+   {"w":[25,25],"t":"SMARTER","slot":"hero","z":220,"f":"green","back":true,"dy":40}]},
+ {"s":26,"e":30,"exit":"zoom","hero":29,"rows":[
+   {"w":[26,28],"t":"and I am","slot":"top","x":"l","z":115,"f":"white","k":"fly"},
+   {"w":[29,29],"t":"FOUNDER","slot":"hero","z":220,"f":"orange","back":true},
+   {"w":[30,30],"slot":"chest","x":"r","z":110,"f":"white"}]},
+ {"s":31,"e":35,"exit":"none","hero":31,"rows":[
+   {"w":[31,31],"t":"NEURAXINE","slot":"hero","z":175,"f":"white","back":true},
+   {"w":[32,33],"t":"your AI","slot":"chest","z":130,"f":"cyan","k":"fly"},
+   {"w":[34,35],"slot":"chest2","z":120,"f":"orange","serif":true,"k":"fly","from":1,"dy":30}],
+  "icons":[{"src":"../brand/nc-logo.png","w":31,"x":"c","y":"top","z":190}]}
+]
