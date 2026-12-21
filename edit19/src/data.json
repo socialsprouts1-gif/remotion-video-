@@ -1,0 +1,969 @@
+{
+ "groups": [
+  {
+   "place": "top",
+   "lines": [
+    [
+     {
+      "t": "Every",
+      "s": 0.0,
+      "e": 0.28,
+      "size": "s",
+      "color": "w"
+     },
+     {
+      "t": "generation",
+      "s": 0.28,
+      "e": 0.6,
+      "size": "B",
+      "color": "o"
+     }
+    ],
+    [
+     {
+      "t": "has",
+      "s": 0.6,
+      "e": 0.9,
+      "size": "s",
+      "color": "w"
+     },
+     {
+      "t": "a",
+      "s": 0.9,
+      "e": 1.0,
+      "size": "s",
+      "color": "w"
+     },
+     {
+      "t": "technology",
+      "s": 1.0,
+      "e": 1.38,
+      "size": "I",
+      "color": "c"
+     }
+    ]
+   ]
+  },
+  {
+   "place": "low",
+   "lines": [
+    [
+     {
+      "t": "that",
+      "s": 1.38,
+      "e": 1.84,
+      "size": "s",
+      "color": "w"
+     },
+     {
+      "t": "changes",
+      "s": 1.84,
+      "e": 2.18,
+      "size": "b",
+      "color": "w"
+     },
+     {
+      "t": "the",
+      "s": 2.18,
+      "e": 2.44,
+      "size": "s",
+      "color": "w"
+     },
+     {
+      "t": "way",
+      "s": 2.44,
+      "e": 2.66,
+      "size": "s",
+      "color": "w"
+     }
+    ],
+    [
+     {
+      "t": "the",
+      "s": 2.66,
+      "e": 2.98,
+      "size": "s",
+      "color": "w"
+     },
+     {
+      "t": "world",
+      "s": 2.98,
+      "e": 3.26,
+      "size": "B",
+      "color": "c"
+     }
+    ],
+    [
+     {
+      "t": "works.",
+      "s": 3.26,
+      "e": 3.6,
+      "size": "I",
+      "color": "l"
+     }
+    ]
+   ]
+  },
+  {
+   "place": "top",
+   "lines": [
+    [
+     {
+      "t": "Internet",
+      "s": 3.68,
+      "e": 3.88,
+      "size": "B",
+      "color": "o"
+     }
+    ],
+    [
+     {
+      "t": "changed",
+      "s": 3.88,
+      "e": 4.44,
+      "size": "s",
+      "color": "w"
+     },
+     {
+      "t": "everything,",
+      "s": 4.44,
+      "e": 5.0,
+      "size": "I",
+      "color": "w"
+     }
+    ]
+   ]
+  },
+  {
+   "place": "low",
+   "lines": [
+    [
+     {
+      "t": "smartphone",
+      "s": 5.2,
+      "e": 5.52,
+      "size": "B",
+      "color": "c"
+     }
+    ],
+    [
+     {
+      "t": "changed",
+      "s": 5.52,
+      "e": 6.1,
+      "size": "s",
+      "color": "w"
+     },
+     {
+      "t": "everything,",
+      "s": 6.1,
+      "e": 6.6,
+      "size": "I",
+      "color": "l"
+     }
+    ]
+   ]
+  },
+  {
+   "place": "top",
+   "lines": [
+    [
+     {
+      "t": "now",
+      "s": 7.08,
+      "e": 7.16,
+      "size": "s",
+      "color": "w"
+     },
+     {
+      "t": "AI",
+      "s": 7.16,
+      "e": 7.46,
+      "size": "B",
+      "color": "l"
+     }
+    ],
+    [
+     {
+      "t": "is",
+      "s": 7.46,
+      "e": 7.74,
+      "size": "s",
+      "color": "w"
+     },
+     {
+      "t": "changing",
+      "s": 7.74,
+      "e": 7.98,
+      "size": "b",
+      "color": "w"
+     }
+    ],
+    [
+     {
+      "t": "everything",
+      "s": 7.98,
+      "e": 8.44,
+      "size": "I",
+      "color": "w"
+     },
+     {
+      "t": "again.",
+      "s": 8.44,
+      "e": 8.9,
+      "size": "I",
+      "color": "o"
+     }
+    ]
+   ]
+  },
+  {
+   "place": "low",
+   "lines": [
+    [
+     {
+      "t": "Businesses",
+      "s": 9.24,
+      "e": 9.74,
+      "size": "b",
+      "color": "w"
+     },
+     {
+      "t": "are",
+      "s": 9.74,
+      "e": 9.88,
+      "size": "s",
+      "color": "w"
+     },
+     {
+      "t": "entering",
+      "s": 9.88,
+      "e": 10.32,
+      "size": "s",
+      "color": "w"
+     }
+    ],
+    [
+     {
+      "t": "a",
+      "s": 10.32,
+      "e": 10.68,
+      "size": "s",
+      "color": "w"
+     },
+     {
+      "t": "new",
+      "s": 10.68,
+      "e": 10.92,
+      "size": "s",
+      "color": "w"
+     },
+     {
+      "t": "era,",
+      "s": 10.92,
+      "e": 11.24,
+      "size": "B",
+      "color": "c"
+     }
+    ]
+   ]
+  },
+  {
+   "place": "top",
+   "lines": [
+    [
+     {
+      "t": "but",
+      "s": 11.5,
+      "e": 11.6,
+      "size": "s",
+      "color": "w"
+     },
+     {
+      "t": "technology",
+      "s": 11.6,
+      "e": 11.98,
+      "size": "I",
+      "color": "c"
+     }
+    ],
+    [
+     {
+      "t": "is",
+      "s": 11.98,
+      "e": 12.36,
+      "size": "s",
+      "color": "w"
+     },
+     {
+      "t": "only",
+      "s": 12.36,
+      "e": 12.64,
+      "size": "s",
+      "color": "w"
+     },
+     {
+      "t": "powerful",
+      "s": 12.64,
+      "e": 13.1,
+      "size": "B",
+      "color": "l"
+     }
+    ]
+   ]
+  },
+  {
+   "place": "low",
+   "lines": [
+    [
+     {
+      "t": "when",
+      "s": 13.1,
+      "e": 13.4,
+      "size": "s",
+      "color": "w"
+     },
+     {
+      "t": "it",
+      "s": 13.4,
+      "e": 13.56,
+      "size": "s",
+      "color": "w"
+     },
+     {
+      "t": "solves",
+      "s": 13.56,
+      "e": 13.76,
+      "size": "b",
+      "color": "w"
+     }
+    ],
+    [
+     {
+      "t": "real",
+      "s": 13.76,
+      "e": 14.06,
+      "size": "I",
+      "color": "l"
+     },
+     {
+      "t": "problems.",
+      "s": 14.06,
+      "e": 14.56,
+      "size": "B",
+      "color": "c"
+     }
+    ]
+   ]
+  },
+  {
+   "place": "top",
+   "lines": [
+    [
+     {
+      "t": "That's",
+      "s": 14.88,
+      "e": 15.24,
+      "size": "s",
+      "color": "w"
+     },
+     {
+      "t": "where",
+      "s": 15.24,
+      "e": 15.48,
+      "size": "s",
+      "color": "w"
+     }
+    ],
+    [
+     {
+      "t": "Neuraxine",
+      "s": 15.48,
+      "e": 16.24,
+      "size": "B",
+      "color": "w"
+     }
+    ],
+    [
+     {
+      "t": "comes",
+      "s": 16.24,
+      "e": 16.54,
+      "size": "s",
+      "color": "w"
+     },
+     {
+      "t": "in.",
+      "s": 16.54,
+      "e": 16.8,
+      "size": "I",
+      "color": "c"
+     }
+    ]
+   ]
+  },
+  {
+   "place": "low",
+   "lines": [
+    [
+     {
+      "t": "We",
+      "s": 17.68,
+      "e": 17.84,
+      "size": "s",
+      "color": "w"
+     },
+     {
+      "t": "are",
+      "s": 17.84,
+      "e": 18.08,
+      "size": "s",
+      "color": "w"
+     },
+     {
+      "t": "an",
+      "s": 18.08,
+      "e": 18.24,
+      "size": "s",
+      "color": "w"
+     }
+    ],
+    [
+     {
+      "t": "AI",
+      "s": 18.24,
+      "e": 18.48,
+      "size": "B",
+      "color": "c"
+     },
+     {
+      "t": "automation",
+      "s": 18.48,
+      "e": 18.8,
+      "size": "B",
+      "color": "c"
+     }
+    ],
+    [
+     {
+      "t": "agency",
+      "s": 18.8,
+      "e": 19.46,
+      "size": "I",
+      "color": "c"
+     }
+    ]
+   ]
+  },
+  {
+   "place": "top",
+   "lines": [
+    [
+     {
+      "t": "helping",
+      "s": 19.46,
+      "e": 19.84,
+      "size": "s",
+      "color": "w"
+     },
+     {
+      "t": "businesses",
+      "s": 19.84,
+      "e": 20.4,
+      "size": "b",
+      "color": "w"
+     }
+    ],
+    [
+     {
+      "t": "through",
+      "s": 20.4,
+      "e": 21.1,
+      "size": "s",
+      "color": "w"
+     },
+     {
+      "t": "intelligent",
+      "s": 21.1,
+      "e": 21.6,
+      "size": "I",
+      "color": "l"
+     }
+    ],
+    [
+     {
+      "t": "automation.",
+      "s": 21.6,
+      "e": 22.22,
+      "size": "B",
+      "color": "o"
+     }
+    ]
+   ]
+  },
+  {
+   "place": "low",
+   "lines": [
+    [
+     {
+      "t": "Our",
+      "s": 22.42,
+      "e": 22.56,
+      "size": "s",
+      "color": "w"
+     },
+     {
+      "t": "vision",
+      "s": 22.56,
+      "e": 22.84,
+      "size": "I",
+      "color": "c"
+     }
+    ],
+    [
+     {
+      "t": "is",
+      "s": 22.84,
+      "e": 23.26,
+      "size": "s",
+      "color": "w"
+     },
+     {
+      "t": "simple.",
+      "s": 23.26,
+      "e": 23.74,
+      "size": "B",
+      "color": "c"
+     }
+    ]
+   ]
+  },
+  {
+   "place": "top",
+   "lines": [
+    [
+     {
+      "t": "Help",
+      "s": 23.92,
+      "e": 24.08,
+      "size": "s",
+      "color": "w"
+     },
+     {
+      "t": "businesses",
+      "s": 24.08,
+      "e": 24.5,
+      "size": "s",
+      "color": "w"
+     }
+    ],
+    [
+     {
+      "t": "spend",
+      "s": 24.5,
+      "e": 24.94,
+      "size": "s",
+      "color": "w"
+     },
+     {
+      "t": "less",
+      "s": 24.94,
+      "e": 25.24,
+      "size": "I",
+      "color": "l"
+     },
+     {
+      "t": "time",
+      "s": 25.24,
+      "e": 25.52,
+      "size": "B",
+      "color": "c"
+     }
+    ]
+   ]
+  },
+  {
+   "place": "low",
+   "lines": [
+    [
+     {
+      "t": "on",
+      "s": 25.52,
+      "e": 25.64,
+      "size": "s",
+      "color": "w"
+     },
+     {
+      "t": "repetitive",
+      "s": 25.64,
+      "e": 25.84,
+      "size": "I",
+      "color": "l"
+     }
+    ],
+    [
+     {
+      "t": "tasks",
+      "s": 25.84,
+      "e": 26.32,
+      "size": "B",
+      "color": "c"
+     }
+    ]
+   ]
+  },
+  {
+   "place": "top",
+   "lines": [
+    [
+     {
+      "t": "and",
+      "s": 26.32,
+      "e": 26.62,
+      "size": "s",
+      "color": "w"
+     },
+     {
+      "t": "more",
+      "s": 26.62,
+      "e": 26.86,
+      "size": "I",
+      "color": "l"
+     },
+     {
+      "t": "time",
+      "s": 26.86,
+      "e": 27.14,
+      "size": "s",
+      "color": "w"
+     },
+     {
+      "t": "on",
+      "s": 27.14,
+      "e": 27.4,
+      "size": "s",
+      "color": "w"
+     }
+    ],
+    [
+     {
+      "t": "innovation",
+      "s": 27.4,
+      "e": 27.8,
+      "size": "B",
+      "color": "c"
+     }
+    ]
+   ]
+  },
+  {
+   "place": "low",
+   "lines": [
+    [
+     {
+      "t": "customers",
+      "s": 27.8,
+      "e": 28.4,
+      "size": "I",
+      "color": "l"
+     },
+     {
+      "t": "and",
+      "s": 28.4,
+      "e": 28.78,
+      "size": "s",
+      "color": "w"
+     }
+    ],
+    [
+     {
+      "t": "growth.",
+      "s": 28.78,
+      "e": 28.98,
+      "size": "B",
+      "color": "l"
+     }
+    ]
+   ]
+  },
+  {
+   "place": "top",
+   "lines": [
+    [
+     {
+      "t": "The",
+      "s": 28.98,
+      "e": 29.28,
+      "size": "s",
+      "color": "w"
+     },
+     {
+      "t": "future",
+      "s": 29.28,
+      "e": 29.62,
+      "size": "B",
+      "color": "c"
+     }
+    ],
+    [
+     {
+      "t": "isn't",
+      "s": 29.62,
+      "e": 30.22,
+      "size": "s",
+      "color": "w"
+     },
+     {
+      "t": "waiting",
+      "s": 30.22,
+      "e": 30.42,
+      "size": "I",
+      "color": "y"
+     }
+    ],
+    [
+     {
+      "t": "for",
+      "s": 30.42,
+      "e": 30.64,
+      "size": "s",
+      "color": "w"
+     },
+     {
+      "t": "anyone,",
+      "s": 30.64,
+      "e": 30.9,
+      "size": "b",
+      "color": "w"
+     }
+    ]
+   ]
+  },
+  {
+   "place": "low",
+   "lines": [
+    [
+     {
+      "t": "it's",
+      "s": 31.18,
+      "e": 31.34,
+      "size": "s",
+      "color": "w"
+     },
+     {
+      "t": "being",
+      "s": 31.34,
+      "e": 31.52,
+      "size": "s",
+      "color": "w"
+     }
+    ],
+    [
+     {
+      "t": "built",
+      "s": 31.52,
+      "e": 31.88,
+      "size": "B",
+      "color": "c"
+     }
+    ],
+    [
+     {
+      "t": "right",
+      "s": 31.88,
+      "e": 32.46,
+      "size": "s",
+      "color": "w"
+     },
+     {
+      "t": "now.",
+      "s": 32.46,
+      "e": 32.86,
+      "size": "I",
+      "color": "c"
+     }
+    ]
+   ]
+  },
+  {
+   "place": "top",
+   "lines": [
+    [
+     {
+      "t": "And",
+      "s": 33.06,
+      "e": 33.12,
+      "size": "s",
+      "color": "w"
+     },
+     {
+      "t": "your",
+      "s": 33.12,
+      "e": 33.34,
+      "size": "s",
+      "color": "w"
+     },
+     {
+      "t": "business",
+      "s": 33.34,
+      "e": 33.72,
+      "size": "B",
+      "color": "w"
+     }
+    ],
+    [
+     {
+      "t": "deserves",
+      "s": 33.72,
+      "e": 34.1,
+      "size": "I",
+      "color": "l"
+     }
+    ],
+    [
+     {
+      "t": "to",
+      "s": 34.1,
+      "e": 34.42,
+      "size": "s",
+      "color": "w"
+     },
+     {
+      "t": "be",
+      "s": 34.42,
+      "e": 34.56,
+      "size": "s",
+      "color": "w"
+     },
+     {
+      "t": "a",
+      "s": 34.56,
+      "e": 34.68,
+      "size": "s",
+      "color": "w"
+     },
+     {
+      "t": "part",
+      "s": 34.68,
+      "e": 35.0,
+      "size": "b",
+      "color": "w"
+     },
+     {
+      "t": "of",
+      "s": 35.0,
+      "e": 35.22,
+      "size": "s",
+      "color": "w"
+     },
+     {
+      "t": "it.",
+      "s": 35.22,
+      "e": 35.34,
+      "size": "s",
+      "color": "w"
+     }
+    ]
+   ]
+  },
+  {
+   "place": "low",
+   "lines": [
+    [
+     {
+      "t": "So",
+      "s": 35.44,
+      "e": 35.52,
+      "size": "s",
+      "color": "w"
+     },
+     {
+      "t": "book",
+      "s": 35.52,
+      "e": 35.78,
+      "size": "s",
+      "color": "w"
+     },
+     {
+      "t": "your",
+      "s": 35.78,
+      "e": 35.96,
+      "size": "s",
+      "color": "w"
+     }
+    ],
+    [
+     {
+      "t": "demo",
+      "s": 35.96,
+      "e": 36.24,
+      "size": "B",
+      "color": "c"
+     },
+     {
+      "t": "call",
+      "s": 36.24,
+      "e": 36.5,
+      "size": "B",
+      "color": "c"
+     }
+    ],
+    [
+     {
+      "t": "today.",
+      "s": 36.5,
+      "e": 36.88,
+      "size": "I",
+      "color": "l"
+     }
+    ]
+   ]
+  },
+  {
+   "place": "end",
+   "lines": [
+    [
+     {
+      "t": "Neuraxine,",
+      "s": 37.26,
+      "e": 37.78,
+      "size": "B",
+      "color": "w"
+     }
+    ],
+    [
+     {
+      "t": "automate,",
+      "s": 38.04,
+      "e": 38.42,
+      "size": "I",
+      "color": "c"
+     },
+     {
+      "t": "connect",
+      "s": 38.68,
+      "e": 38.92,
+      "size": "I",
+      "color": "c"
+     }
+    ],
+    [
+     {
+      "t": "and",
+      "s": 38.92,
+      "e": 39.32,
+      "size": "s",
+      "color": "w"
+     },
+     {
+      "t": "grow.",
+      "s": 39.32,
+      "e": 39.56,
+      "size": "B",
+      "color": "l"
+     }
+    ]
+   ]
+  }
+ ]
+}
