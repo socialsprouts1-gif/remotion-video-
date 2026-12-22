@@ -102,33 +102,33 @@ const Word: React.FC<{t: number; at: number; out: number; exit: Exit; text: stri
   const maxW = align === 'center' ? 800 : 680;
   size = Math.min(size, maxW / Math.max(1, textEm(text, !!serif)));
   const hero = kind === 'hero';
-  const dur = hero ? 0.2 : 0.13;
+  // reference: a quick start, then a long, soft glide that settles over ~0.7s, then the word keeps floating
+  const dur = hero ? 0.85 : 0.7;
   const p = interpolate(t, [at, at + dur], [0, 1], clamp);
-  const e = Easing.out(Easing.cubic)(p);
-  const settle = spring({frame: Math.round((t - at - dur) * fps), fps, config: {damping: 14, stiffness: 320, mass: 0.5}});
-  const travel = hero ? 1500 : 950;
-  let tx = (1 - e) * travel * from + (p >= 1 ? (1 - settle) * -24 * from : 0);
-  // speed of this frame -> streak length
-  const vIn = p < 1 ? (travel * 3) / (dur * fps) * (1 - p) * (1 - p) : 0;
-  let sx = 1 + Math.min(0.9, vIn / 900);
-  let sc = hero ? interpolate(t, [at, at + dur], [1.25, 1], clamp) : 1;
-  sc *= 1 + 0.025 * interpolate(t, [at, at + 1.6], [0, 1], clamp);
-  // exit: sweep sideways with the streak
-  let vOut = 0, op = interpolate(t, [at, at + 0.04], [0, 1], clamp);
+  const e = 1 - Math.pow(1 - p, 4);
+  const travel = hero ? 520 : 300;
+  const life = Math.max(0, t - at);
+  let tx = (1 - e) * travel * from + Math.sin(life * 0.9 + at) * 6;
+  const ty = Math.sin(life * 1.1 + at * 2) * 5;
+  const vIn = p < 1 ? (4 * travel * Math.pow(1 - p, 3)) / (dur * fps) : 0;
+  let sx = 1 + Math.min(0.25, vIn / 260);
+  let sc = (hero ? 1.3 - 0.3 * e : 1.12 - 0.12 * e) * (1 - 0.04 * interpolate(life, [0, 3], [0, 1], clamp));
+  // exit: glide out sideways with the streak
+  let vOut = 0, op = interpolate(t, [at, at + 0.1], [0, 1], clamp);
   if (exit !== 'none') {
-    const q = interpolate(t, [out - 0.04, out + 0.12], [0, 1], {...clamp, easing: Easing.in(Easing.cubic)});
-    tx += q * 1500 * (exit === 'whip' ? -1 : 1);
-    vOut = q > 0 && q < 1 ? 260 * q : 0;
-    sx += Math.min(0.8, vOut / 300);
-    op *= 1 - interpolate(t, [out + 0.06, out + 0.14], [0, 1], clamp);
+    const q = interpolate(t, [out - 0.1, out + 0.16], [0, 1], {...clamp, easing: Easing.inOut(Easing.cubic)});
+    tx += q * 900 * (exit === 'whip' ? -1 : 1);
+    vOut = q > 0 && q < 1 ? 90 * Math.sin(Math.PI * q) : 0;
+    sx += Math.min(0.3, vOut / 300);
+    op *= 1 - interpolate(t, [out + 0.02, out + 0.16], [0, 1], clamp);
   }
-  const blurX = Math.min(60, vIn * 0.22 + vOut * 0.25);
+  const blurX = Math.min(24, vIn * 0.35 + vOut * 0.2);
   const ax = align === 'center' ? '-50%' : align === 'right' ? '-100%' : '0%';
   const base: React.CSSProperties = {
     position: 'absolute', left: x, top: y, whiteSpace: 'nowrap',
     fontFamily: serif ? 'PlayX' : 'PopX', fontStyle: serif ? 'italic' : 'normal', fontWeight: 900,
     fontSize: size, lineHeight: 1, letterSpacing: serif ? '-0.02em' : '-0.05em',
-    transform: `translate(calc(${ax} + ${tx}px), 0) scale(${sc * sx}, ${sc})`,
+    transform: `translate(calc(${ax} + ${tx}px), ${ty}px) scale(${sc * sx}, ${sc})`,
     transformOrigin: align === 'center' ? '50% 60%' : align === 'right' ? '100% 60%' : '0% 60%',
     opacity: op, filter: blurX > 0.5 ? `url(#${id}) ${shadow}` : shadow, paddingBottom: size * 0.14, paddingRight: size * 0.06,
   };
@@ -148,7 +148,7 @@ const Word: React.FC<{t: number; at: number; out: number; exit: Exit; text: stri
 // ---------------------------------------------------------------- colour speed-streak that swipes across on each group change
 const STREAK: Record<string, [string, string]> = {orange: ['#FF6A00', '#FFC15A'], red: ['#FF2D2D', '#FF9A5C'], blue: ['#1E7BFF', '#9BEBFF'], green: ['#22D65E', '#C9FF6A'], white: ['#FFFFFF', '#9BD8FF'], cyan: ['#19C8FF', '#FFFFFF']};
 const Streak: React.FC<{t: number; at: number; y: number; col: string; dir: number; seed: number}> = ({t, at, y, col, dir, seed}) => {
-  const d = 0.26;
+  const d = 0.4;
   if (t < at - 0.02 || t > at + d + 0.05) return null;
   const p = interpolate(t, [at, at + d], [0, 1], {...clamp, easing: Easing.inOut(Easing.quad)});
   const [c1, c2] = STREAK[col] ?? STREAK.orange;
@@ -319,7 +319,7 @@ export const Film: React.FC = () => {
   const vf = Math.min(frame, lastFrame);
 
   // camera like the reference: slow push-in per shot + constant handheld wobble,
-  // and a hard shake hit every time a group changes (streak swipe) or a hero word lands.
+  // (slow, floaty — no shake hits).
   const bounds = [0, ...CUTS, VIDEO_END, 99];
   let si = 0;
   while (si < bounds.length - 2 && t >= bounds[si + 1]) si++;
@@ -327,23 +327,9 @@ export const Film: React.FC = () => {
   const p = Math.min(1, Math.max(0, (t - s0) / Math.max(0.5, s1 - s0)));
   let zoom = 1.08 + 0.05 * p;
   const tt = Math.min(t, VIDEO_END + 0.4);
-  let sx = Math.sin(tt * 2.1) * 7 + Math.sin(tt * 5.3 + 1) * 3.5 + Math.sin(tt * 11.7 + 2) * 1.2;
-  let sy = Math.sin(tt * 1.7 + 3) * 6 + Math.sin(tt * 4.6) * 3 + Math.sin(tt * 13.1 + 1) * 1.0;
-  let rot = Math.sin(tt * 1.3 + 0.5) * 0.35 + Math.sin(tt * 3.9) * 0.15;
-  const hits: [number, number][] = [];
-  GROUPS.forEach((g, i) => {
-    hits.push([W(g.hero), i === GROUPS.length - 1 ? 1.2 : 1]);
-    if (g.exit !== 'none' && GROUPS[i + 1]) hits.push([groupTimes[i].off - 0.02, 1.3]);
-  });
-  for (const [at, amp] of hits) {
-    const d = t - at;
-    if (d < 0 || d > 0.45) continue;
-    const k = amp * Math.exp(-d / 0.09);
-    sx += Math.sin(d * 78 + at) * 34 * k;
-    sy += Math.sin(d * 63 + at * 2 + 1) * 26 * k;
-    rot += Math.sin(d * 55 + at) * 1.1 * k;
-    zoom += 0.05 * k;
-  }
+  let sx = Math.sin(tt * 0.9) * 10 + Math.sin(tt * 1.9 + 1) * 4;
+  let sy = Math.sin(tt * 0.7 + 3) * 8 + Math.sin(tt * 1.6) * 3;
+  let rot = Math.sin(tt * 0.6 + 0.5) * 0.3;
   if (t > VIDEO_END) zoom = 1.08 + 0.04 * Easing.inOut(Easing.sin)(Math.min(1, (t - VIDEO_END) / 2.2));
   const endBlur = t > VIDEO_END ? interpolate(t, [VIDEO_END, VIDEO_END + 0.5], [0, 16], {...clamp, easing: Easing.inOut(Easing.sin)}) : 0;
   const cam: React.CSSProperties = {transform: `translate(${sx}px, ${sy}px) rotate(${rot}deg) scale(${zoom})`, transformOrigin: '50% 40%', filter: endBlur > 0.3 ? `blur(${endBlur}px)` : undefined};

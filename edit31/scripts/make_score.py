@@ -213,27 +213,14 @@ while t0 < VEND - 0.2:
         place(pluck([57, 60, 64, 67, 64, 60, 62, 64][b % 8], 0.18, 0.4), t0, gain=0.03, pan=-0.3, verb=0.45)
     t0 += BEAT; b += 1
 
-# ---- sound effects like the reference: a fast whoosh on every word that shoots in,
-# a heavier swoosh + low hit when a hero word lands, a big swoosh + boom on each streak swipe.
+# ---- sound effects like the reference: only a soft whoosh on each streak transition
 for gi, g in enumerate(G):
     on = Wt[g["s"]] - 0.06
     nxt = G[gi + 1] if gi + 1 < len(G) else None
     off = Wt[nxt["s"]] - 0.1 if nxt else None
-    for ri, r in enumerate(g["rows"]):
-        at = Wt[r["w"][0]] + r.get("delay", 0)
-        pan = 0.35 if (ri + gi) % 2 else -0.35
-        if r.get("back"):
-            place(whoosh(0.32, 400, 7000, 0.75), at - 0.24, gain=0.22, pan=-pan, verb=0.2)
-            place(impact(0.6, 1.2), at, gain=0.30, verb=0.25)
-            place(tick(True), at, gain=0.06, verb=0.1)
-        else:
-            place(whoosh(0.22, 700, 8000, 0.7), at - 0.15, gain=0.13, pan=-pan, verb=0.12)
-            place(tick(ri % 2 == 0), at, gain=0.035, pan=pan, verb=0.05)
     if off is not None and g["exit"] != "none":
         d = 1 if g["exit"] == "zoom" else -1
-        place(whoosh(0.5, 200, 6000, 0.55), off - 0.36, gain=0.30, pan=-0.4 * d, verb=0.3)
-        place(impact(0.8, 1.6), off - 0.02, gain=0.32, verb=0.3)
-place(riser(1.2), reveal - 1.2, gain=0.10, verb=0.4)
+        place(whoosh(0.6, 250, 5000, 0.55), off - 0.38, gain=0.22, pan=-0.4 * d, verb=0.35)
 place(bell(81, 1.0), VEND + 0.55, gain=0.08, verb=0.5)
 place(pad([57, 64, 69, 72, 76], DUR - VEND, attack=0.05, release=0.8, harm=4), VEND, gain=0.08, verb=0.7)
 
