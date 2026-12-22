@@ -71,7 +71,7 @@ const motion = (t: number, at: number, out: number, exit: Exit, fps: number) => 
   const lin = interpolate(t, [at, at + 0.1], [0, 1], clamp);
   const ex = exit === 'none' ? 0 : interpolate(t, [out - 0.06, out + 0.12], [0, 1], {...clamp, easing: Easing.in(Easing.cubic)});
   const drift = 1 + 0.04 * interpolate(t, [at, at + 1.6], [0, 1], clamp);
-  return {sp, lin, ex, drift, exSc: exit === 'zoom' ? 1 + ex * 1.4 : 1, exX: exit === 'whip' ? -ex * 1300 : 0, exBlur: ex * (exit === 'zoom' ? 22 : 14), fade: 1 - (exit === 'none' ? 0 : interpolate(t, [out, out + 0.12], [0, 1], clamp))};
+  return {sp, lin, ex, drift, exSc: 1, exX: exit === 'none' ? 0 : ex * 1400 * (exit === 'whip' ? -1 : 1), exBlur: ex * 12, fade: 1 - (exit === 'none' ? 0 : interpolate(t, [out, out + 0.12], [0, 1], clamp))};
 };
 
 // rough advance widths (em) for Poppins Black / Playfair Black Italic, tracking included
@@ -91,50 +91,88 @@ const textEm = (s: string, serif: boolean) => {
   return w + 0.06;
 };
 
-// ---------------------------------------------------------------- a kinetic word
+// ---------------------------------------------------------------- a kinetic word (reference style)
+// Words don't pop — they shoot in sideways in 3-5 frames with a horizontal motion-blur streak, overshoot a hair,
+// then hold still. On the group change everything is swept out sideways by the colour streak.
+let mbId = 0;
 const Word: React.FC<{t: number; at: number; out: number; exit: Exit; text: string; x: number; y: number; size: number; fill: Fill; align: 'left' | 'center' | 'right'; serif?: boolean; kind: string; from: number}> = ({t, at, out, exit, text, x, y, size, fill, align, serif, kind, from}) => {
   const {fps} = useVideoConfig();
+  const id = React.useMemo(() => `mb${mbId++}`, []);
   if (t < at - 0.02 || t > out + 0.2) return null;
-  const m = motion(t, at, out, exit, fps);
-  // fit width
-  // keep every word inside the frame (camera zoom + drift + hit punches can add ~20%)
   const maxW = align === 'center' ? 800 : 680;
   size = Math.min(size, maxW / Math.max(1, textEm(text, !!serif)));
-  let sc = 1, tx = 0, sx = 1, blur = 0, rot = 0;
-  if (kind === 'pop') { sc = 0.3 + 0.7 * m.sp; blur = (1 - m.lin) * 10; rot = (1 - m.sp) * -8 * from; }
-  if (kind === 'slam') { sc = interpolate(t, [at, at + 0.13], [2.6, 1], {...clamp, easing: ease}) * (1 + 0.06 * (1 - m.sp)); blur = (1 - m.lin) * 20; }
-  if (kind === 'fly') { const p = interpolate(t, [at, at + 0.2], [0, 1], {...clamp, easing: ease}); tx = (1 - p) * 760 * from; sx = 1 + (1 - p) * 0.9; blur = (1 - p) * 14; }
-  sc *= m.drift * m.exSc;
-  blur += m.exBlur;
-  const op = (kind === 'letters' ? 1 : m.lin) * m.fade;
+  const hero = kind === 'hero';
+  const dur = hero ? 0.2 : 0.13;
+  const p = interpolate(t, [at, at + dur], [0, 1], clamp);
+  const e = Easing.out(Easing.cubic)(p);
+  const settle = spring({frame: Math.round((t - at - dur) * fps), fps, config: {damping: 14, stiffness: 320, mass: 0.5}});
+  const travel = hero ? 1500 : 950;
+  let tx = (1 - e) * travel * from + (p >= 1 ? (1 - settle) * -24 * from : 0);
+  // speed of this frame -> streak length
+  const vIn = p < 1 ? (travel * 3) / (dur * fps) * (1 - p) * (1 - p) : 0;
+  let sx = 1 + Math.min(0.9, vIn / 900);
+  let sc = hero ? interpolate(t, [at, at + dur], [1.25, 1], clamp) : 1;
+  sc *= 1 + 0.025 * interpolate(t, [at, at + 1.6], [0, 1], clamp);
+  // exit: sweep sideways with the streak
+  let vOut = 0, op = interpolate(t, [at, at + 0.04], [0, 1], clamp);
+  if (exit !== 'none') {
+    const q = interpolate(t, [out - 0.04, out + 0.12], [0, 1], {...clamp, easing: Easing.in(Easing.cubic)});
+    tx += q * 1500 * (exit === 'whip' ? -1 : 1);
+    vOut = q > 0 && q < 1 ? 260 * q : 0;
+    sx += Math.min(0.8, vOut / 300);
+    op *= 1 - interpolate(t, [out + 0.06, out + 0.14], [0, 1], clamp);
+  }
+  const blurX = Math.min(60, vIn * 0.22 + vOut * 0.25);
   const ax = align === 'center' ? '-50%' : align === 'right' ? '-100%' : '0%';
   const base: React.CSSProperties = {
     position: 'absolute', left: x, top: y, whiteSpace: 'nowrap',
     fontFamily: serif ? 'PlayX' : 'PopX', fontStyle: serif ? 'italic' : 'normal', fontWeight: 900,
     fontSize: size, lineHeight: 1, letterSpacing: serif ? '-0.02em' : '-0.05em',
-    transform: `translate(calc(${ax} + ${tx + m.exX}px), 0) scale(${sc * sx}, ${sc}) rotate(${rot}deg)`,
+    transform: `translate(calc(${ax} + ${tx}px), 0) scale(${sc * sx}, ${sc})`,
     transformOrigin: align === 'center' ? '50% 60%' : align === 'right' ? '100% 60%' : '0% 60%',
-    opacity: op, filter: `blur(${blur}px) ${shadow}`, paddingBottom: size * 0.14, paddingRight: size * 0.06,
+    opacity: op, filter: blurX > 0.5 ? `url(#${id}) ${shadow}` : shadow, paddingBottom: size * 0.14, paddingRight: size * 0.06,
   };
   const paint: React.CSSProperties = {backgroundImage: FILL[fill], WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent'};
-  if (kind === 'letters') {
-    const ch = text.split('');
-    return (
-      <div style={base}>
-        {ch.map((c, i) => {
-          const a = at + i * 0.028;
-          const p = interpolate(t, [a, a + 0.12], [0, 1], {...clamp, easing: ease});
-          const s2 = spring({frame: Math.round((t - a) * fps), fps, config: {damping: 9, stiffness: 260, mass: 0.5}});
-          return (
-            <span key={i} style={{display: 'inline-block', whiteSpace: 'pre', transform: `translateY(${(1 - s2) * -size * 0.35}px) scale(${interpolate(p, [0, 1], [2.4, 1])})`, opacity: p, filter: `blur(${(1 - p) * 12}px)`, ...paint, backgroundSize: `${ch.length * 100}% 100%`, backgroundPosition: `${(i / Math.max(1, ch.length - 1)) * 100}% 0`}}>
-              {c}
-            </span>
-          );
-        })}
-      </div>
-    );
-  }
-  return <div style={{...base, ...paint}}>{text}</div>;
+  return (
+    <>
+      {blurX > 0.5 && (
+        <svg width={0} height={0} style={{position: 'absolute'}}>
+          <filter id={id} x="-50%" y="-20%" width="200%" height="140%"><feGaussianBlur stdDeviation={`${blurX} 0.6`} /></filter>
+        </svg>
+      )}
+      <div style={{...base, ...paint}}>{text}</div>
+    </>
+  );
+};
+
+// ---------------------------------------------------------------- colour speed-streak that swipes across on each group change
+const STREAK: Record<string, [string, string]> = {orange: ['#FF6A00', '#FFC15A'], red: ['#FF2D2D', '#FF9A5C'], blue: ['#1E7BFF', '#9BEBFF'], green: ['#22D65E', '#C9FF6A'], white: ['#FFFFFF', '#9BD8FF'], cyan: ['#19C8FF', '#FFFFFF']};
+const Streak: React.FC<{t: number; at: number; y: number; col: string; dir: number; seed: number}> = ({t, at, y, col, dir, seed}) => {
+  const d = 0.26;
+  if (t < at - 0.02 || t > at + d + 0.05) return null;
+  const p = interpolate(t, [at, at + d], [0, 1], {...clamp, easing: Easing.inOut(Easing.quad)});
+  const [c1, c2] = STREAK[col] ?? STREAK.orange;
+  const head = -500 + p * 2100;
+  const len = 900 * Math.sin(Math.PI * Math.min(1, p * 1.1)) + 120;
+  const g = `sg${seed}`;
+  return (
+    <svg width={1080} height={1920} style={{position: 'absolute', inset: 0}}>
+      <defs>
+        <linearGradient id={g} x1="0" x2="1">
+          <stop offset="0" stopColor={c1} stopOpacity={0} />
+          <stop offset="0.55" stopColor={c1} stopOpacity={0.95} />
+          <stop offset="0.85" stopColor={c2} />
+          <stop offset="1" stopColor="#FFFFFF" />
+        </linearGradient>
+        <filter id={`${g}f`} x="-20%" y="-100%" width="140%" height="300%"><feGaussianBlur stdDeviation="14 3" /></filter>
+      </defs>
+      <g transform={`translate(${dir > 0 ? 0 : 1080} ${y}) scale(${dir} 1) rotate(-8)`} filter={`url(#${g}f)`}>
+        <path d={`M${head - len} -6 L${head} -70 Q${head + 60} 0 ${head} 70 L${head - len} 6 Z`} fill={`url(#${g})`} />
+        <path d={`M${head - len * 0.8} 60 L${head - 40} 40 L${head - 60} 95 Z`} fill={c2} opacity={0.8} />
+        <path d={`M${head - len * 0.7} -80 L${head - 60} -60 L${head - 80} -30 Z`} fill="#FFFFFF" opacity={0.7} />
+      </g>
+    </svg>
+  );
 };
 
 // ---------------------------------------------------------------- real 3D icons / logos
@@ -223,15 +261,15 @@ const GroupLayer: React.FC<{t: number; gi: number; layer: 'back' | 'front'}> = (
   return (
     <>
       {layer === 'back' && g.draw && <Neon t={t} at={W(g.hero) - 0.05} out={off} exit={exit} kind={g.draw} H={H} />}
-      {layer === 'back' && heroRow && <Burst t={t} at={W(g.hero)} y={H - 80} col={BURST_COL[heroRow.f]} />}
+      {layer === 'front' && exit !== 'none' && <Streak t={t} at={off - 0.1} y={H + 60} col={heroRow?.f ?? 'orange'} dir={exit === 'whip' ? -1 : 1} seed={gi} />}
       {g.rows.map((r, i) => {
         if (!!r.back !== (layer === 'back')) return null;
         const text = rowText(r);
         const xa = r.x ?? 'c';
         const x = xa === 'l' ? 110 : xa === 'r' ? 970 : 540;
         const align = xa === 'l' ? 'left' : xa === 'r' ? 'right' : 'center';
-        const kind = r.k ?? (r.back ? (text.length <= 10 ? 'letters' : 'slam') : 'pop');
-        return <Word key={i} t={t} at={W(r.w[0]) + (r.delay ?? 0)} out={off} exit={exit} text={text} x={x} y={slotY(r.slot, H) + (r.dy ?? 0)} size={r.z} fill={r.f as Fill} align={align} serif={r.serif} kind={kind} from={r.from ?? (i % 2 ? 1 : -1)} />;
+        const kind = r.back ? 'hero' : 'slide';
+        return <Word key={i} t={t} at={W(r.w[0]) + (r.delay ?? 0)} out={off} exit={exit} text={text} x={x} y={slotY(r.slot, H) + (r.dy ?? 0)} size={r.z} fill={r.f as Fill} align={align} serif={r.serif} kind={kind} from={r.from ?? ((i + gi) % 2 ? 1 : -1)} />;
       })}
       {layer === 'front' &&
         (g.icons ?? []).map((ic, i) => {
@@ -280,21 +318,35 @@ export const Film: React.FC = () => {
   const lastFrame = Math.round(VIDEO_END * fps) - 1;
   const vf = Math.min(frame, lastFrame);
 
-  // camera: smooth, continuous moves like the reference — each shot gets one slow eased push-in (or pull-out)
-  // with a gentle sideways drift; no kicks, shakes, whips or blur.
+  // camera like the reference: slow push-in per shot + constant handheld wobble,
+  // and a hard shake hit every time a group changes (streak swipe) or a hero word lands.
   const bounds = [0, ...CUTS, VIDEO_END, 99];
   let si = 0;
   while (si < bounds.length - 2 && t >= bounds[si + 1]) si++;
   const s0 = bounds[si], s1 = Math.min(bounds[si + 1], VIDEO_END + 2.3);
-  const p = Easing.inOut(Easing.sin)(Math.min(1, Math.max(0, (t - s0) / Math.max(0.5, s1 - s0))));
-  const inward = si % 3 !== 2;
-  let zoom = inward ? 1.03 + 0.07 * p : 1.1 - 0.06 * p;
-  const dir = si % 2 ? 1 : -1;
-  const sx = dir * (p - 0.5) * 36;
-  const sy = (p - 0.5) * -14;
-  if (t > VIDEO_END) zoom = 1.06 + 0.05 * Easing.inOut(Easing.sin)(Math.min(1, (t - VIDEO_END) / 2.2));
+  const p = Math.min(1, Math.max(0, (t - s0) / Math.max(0.5, s1 - s0)));
+  let zoom = 1.08 + 0.05 * p;
+  const tt = Math.min(t, VIDEO_END + 0.4);
+  let sx = Math.sin(tt * 2.1) * 7 + Math.sin(tt * 5.3 + 1) * 3.5 + Math.sin(tt * 11.7 + 2) * 1.2;
+  let sy = Math.sin(tt * 1.7 + 3) * 6 + Math.sin(tt * 4.6) * 3 + Math.sin(tt * 13.1 + 1) * 1.0;
+  let rot = Math.sin(tt * 1.3 + 0.5) * 0.35 + Math.sin(tt * 3.9) * 0.15;
+  const hits: [number, number][] = [];
+  GROUPS.forEach((g, i) => {
+    hits.push([W(g.hero), i === GROUPS.length - 1 ? 1.2 : 1]);
+    if (g.exit !== 'none' && GROUPS[i + 1]) hits.push([groupTimes[i].off - 0.02, 1.3]);
+  });
+  for (const [at, amp] of hits) {
+    const d = t - at;
+    if (d < 0 || d > 0.45) continue;
+    const k = amp * Math.exp(-d / 0.09);
+    sx += Math.sin(d * 78 + at) * 34 * k;
+    sy += Math.sin(d * 63 + at * 2 + 1) * 26 * k;
+    rot += Math.sin(d * 55 + at) * 1.1 * k;
+    zoom += 0.05 * k;
+  }
+  if (t > VIDEO_END) zoom = 1.08 + 0.04 * Easing.inOut(Easing.sin)(Math.min(1, (t - VIDEO_END) / 2.2));
   const endBlur = t > VIDEO_END ? interpolate(t, [VIDEO_END, VIDEO_END + 0.5], [0, 16], {...clamp, easing: Easing.inOut(Easing.sin)}) : 0;
-  const cam: React.CSSProperties = {transform: `translate(${sx}px, ${sy}px) scale(${zoom})`, transformOrigin: '50% 40%', filter: endBlur > 0.3 ? `blur(${endBlur}px)` : undefined};
+  const cam: React.CSSProperties = {transform: `translate(${sx}px, ${sy}px) rotate(${rot}deg) scale(${zoom})`, transformOrigin: '50% 40%', filter: endBlur > 0.3 ? `blur(${endBlur}px)` : undefined};
 
   const grade = 'contrast(1.07) saturate(1.12) brightness(1.02)';
   const fg = staticFile(`clips/fg/f${String(vf).padStart(4, '0')}.webp`);
