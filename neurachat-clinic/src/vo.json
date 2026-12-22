@@ -1,0 +1,125 @@
+{
+ "total": 57.282,
+ "lines": [
+  {
+   "scene": "hook",
+   "start": 0.45,
+   "dur": 1.943,
+   "text": "Clinic mein patients ki kami nahi hai."
+  },
+  {
+   "scene": "hook",
+   "start": 2.553,
+   "dur": 1.251,
+   "text": "Kami hai… system ki."
+  },
+  {
+   "scene": "calls",
+   "start": 4.224,
+   "dur": 2.14,
+   "text": "Reception pe phone bajta rehta hai."
+  },
+  {
+   "scene": "calls",
+   "start": 6.524,
+   "dur": 2.273,
+   "text": "Ek call uthao, toh teen miss ho jaati hain."
+  },
+  {
+   "scene": "night",
+   "start": 9.217,
+   "dur": 3.53,
+   "text": "Raat das baje, patient appointment ke liye message karta hai."
+  },
+  {
+   "scene": "night",
+   "start": 12.907,
+   "dur": 1.036,
+   "text": "Clinic band hai."
+  },
+  {
+   "scene": "night",
+   "start": 14.104,
+   "dur": 2.887,
+   "text": "Subah tak, woh doosre doctor ke paas chala jaata hai."
+  },
+  {
+   "scene": "noshow",
+   "start": 17.41,
+   "dur": 3.134,
+   "text": "Aur jo appointment book hoti hai… patient bhool jaata hai."
+  },
+  {
+   "scene": "noshow",
+   "start": 20.704,
+   "dur": 2.215,
+   "text": "Chair khaali. Doctor ka time waste."
+  },
+  {
+   "scene": "switch",
+   "start": 23.339,
+   "dur": 2.127,
+   "text": "Ab yahi clinic… Neura Chat ke saath."
+  },
+  {
+   "scene": "booking",
+   "start": 25.885,
+   "dur": 2.254,
+   "text": "Patient WhatsApp pe “Hi” bhejta hai."
+  },
+  {
+   "scene": "booking",
+   "start": 28.299,
+   "dur": 4.314,
+   "text": "AI slots dikhata hai, aur appointment do second mein book. Raat ko bhi."
+  },
+  {
+   "scene": "reminder",
+   "start": 33.033,
+   "dur": 2.944,
+   "text": "Ek din pehle reminder. Do ghante pehle, ek aur."
+  },
+  {
+   "scene": "reminder",
+   "start": 36.137,
+   "dur": 3.127,
+   "text": "Patient ek tap mein confirm ya reschedule karta hai."
+  },
+  {
+   "scene": "recall",
+   "start": 39.684,
+   "dur": 2.954,
+   "text": "Aur chhe mahine baad? Check-up ka follow-up, apne aap."
+  },
+  {
+   "scene": "crm",
+   "start": 43.058,
+   "dur": 1.914,
+   "text": "Har patient ki history, ek jagah."
+  },
+  {
+   "scene": "result",
+   "start": 45.392,
+   "dur": 2.478,
+   "text": "Phone kam bajta hai. Chairs bhari rehti hain."
+  },
+  {
+   "scene": "payoff",
+   "start": 48.29,
+   "dur": 1.373,
+   "text": "Aap ilaaj pe dhyaan do."
+  },
+  {
+   "scene": "payoff",
+   "start": 49.823,
+   "dur": 2.266,
+   "text": "Appointments… Neura Chat sambhalega."
+  },
+  {
+   "scene": "end",
+   "start": 52.509,
+   "dur": 3.174,
+   "text": "Neura Chat. Comment karo “CLINIC”, link DM mein milega."
+  }
+ ]
+}
