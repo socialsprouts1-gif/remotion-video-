@@ -3,7 +3,11 @@ import {AbsoluteFill, Audio, Freeze, Img, OffthreadVideo, interpolate, spring, s
 import edit from './edit.json';
 import heads from './heads.json';
 
-// ---------------------------------------------------------------- fonts (Inter for the white type, Anton for the gold condensed heroes)
+// A shot-for-shot copy of the reference's grammar:
+// camera reframes (wide / medium / close) with the text living in camera space, typed small words with a
+// cursor block, gold condensed words that grow or drop in letter by letter, white Inter stacks, curved text,
+// a box that morphs into a star, wavy and swoosh lines, a halftone beam, a frosted band, flash cuts, logo glow.
+
 const FONTS = `
 @font-face{font-family:'Int';src:url(${staticFile('fonts/inter-latin-500-normal.woff2')}) format('woff2');font-weight:500;}
 @font-face{font-family:'Int';src:url(${staticFile('fonts/inter-latin-700-normal.woff2')}) format('woff2');font-weight:700;}
@@ -14,171 +18,237 @@ const FONTS = `
 const WORDS = edit.words;
 const W = (i: number) => WORDS[i].s;
 const VIDEO_END = edit.video;
+const FPS = 30;
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
-const outQ = Easing.out(Easing.cubic);
-const word = (i: number) => WORDS[i].w.replace(/[.,]/g, '');
-const words = (a: number, b: number) => Array.from({length: b - a + 1}, (_, k) => word(a + k));
+const outC = Easing.out(Easing.cubic);
+const inOut = Easing.inOut(Easing.cubic);
+const lin = (t: number, a: number, b: number, from = 0, to = 1, easing = outC) => interpolate(t, [a, b], [from, to], {...clamp, easing});
 
-const GOLD = 'linear-gradient(180deg, #FFE48A 0%, #FFC21A 38%, #FF9A00 72%, #FF7A00 100%)';
-const GOLD_SOLID = '#FFA31A';
-const SOFT = 'drop-shadow(0 6px 18px rgba(0,0,0,0.35))';
+const GOLD = 'linear-gradient(180deg, #FFE36E 0%, #FFC21A 35%, #FFA000 70%, #FF8000 100%)';
+const ORANGE = '#FFA21A';
+const SOFT = 'drop-shadow(0 6px 16px rgba(0,0,0,0.35))';
+let uid = 0;
+const useUid = (p: string) => React.useMemo(() => `${p}${uid++}`, []);
 
-// ---------------------------------------------------------------- element specs
-type El =
-  | {k: 'small'; w: number[]; y: number; x0: number; x1: number; size?: number; gold?: number[]; vertical?: {x: number}}
-  | {k: 'flip'; w: number[]; t?: string; y: number; x?: number; size: number; align?: 'center' | 'left' | 'right'}
-  | {k: 'hero'; w: number; t: string; y: number; x?: number; size: number; back?: boolean}
-  | {k: 'arc'; w: number[]; t?: string[]; gold?: number[]; cx: number; cy: number; r: number; size: number; under?: boolean}
-  | {k: 'swoosh'; w: number[]; t?: string; y: number; size: number; rise?: number}
-  | {k: 'tag'; w: number; t: string; x: number; y: number; size: number; rot: number; star?: boolean};
-type Group = {on: number; off: number; zoom: number; dir: 1 | -1; els: El[]};
+// ---------------------------------------------------------------- camera segments (zoom keys are absolute zoom values)
+type Seg = {on: number; off: number; keys: [number, number][]; flash?: boolean; blurBg?: [number, number]};
+const SEGS: Seg[] = [
+  {on: 0, off: 1.95, keys: [[0, 1.0], [1.95, 1.03]], blurBg: [0.74, 1.95]},
+  {on: 1.95, off: 3.68, keys: [[1.95, 1.15], [3.68, 1.19]]},
+  {on: 3.68, off: 4.3, keys: [[3.68, 1.5], [4.3, 1.54]]},
+  {on: 4.3, off: 6.15, keys: [[4.3, 1.3], [5.0, 1.32], [5.5, 1.0], [6.15, 1.02]]},
+  {on: 6.15, off: 8.5, keys: [[6.15, 1.0], [8.5, 1.04]]},
+  {on: 8.5, off: 11.43, keys: [[8.5, 1.4], [10.88, 1.46], [11.4, 1.16]], flash: true},
+  {on: 11.43, off: 12.44, keys: [[11.43, 1.0], [12.44, 1.07]], flash: true},
+  {on: 12.44, off: 99, keys: [[12.44, 1.0], [14.94, 1.04]]},
+];
+const segAt = (t: number) => {
+  let i = 0;
+  while (i < SEGS.length - 1 && t >= SEGS[i + 1].on) i++;
+  return i;
+};
+const zoomAt = (s: Seg, t: number) => {
+  const k = s.keys;
+  if (t <= k[0][0]) return k[0][1];
+  for (let i = 0; i < k.length - 1; i++) if (t <= k[i + 1][0]) return interpolate(t, [k[i][0], k[i + 1][0]], [k[i][1], k[i + 1][1]], {...clamp, easing: inOut});
+  return k[k.length - 1][1];
+};
+const originOf = (s: Seg) => {
+  const h = (heads as number[][])[Math.min(Math.round((s.on + 0.3) * FPS), heads.length - 1)] ?? [500, 540];
+  return [h[1], h[0] + 150];
+};
 
-const G: Group[] = [
-  {on: W(0) - 0.06, off: W(3) - 0.08, zoom: 1.0, dir: -1, els: [
-    {k: 'small', w: [0, 0], y: 150, x0: 130, x1: 600},
-    {k: 'small', w: [2, 2], y: 150, x0: 760, x1: 950},
-    {k: 'hero', w: 1, t: 'BUSINESS', y: 185, size: 250, back: true},
-  ]},
-  {on: W(3) - 0.06, off: W(7) - 0.08, zoom: 1.1, dir: 1, els: [
-    {k: 'flip', w: [3, 3], y: 70, size: 190},
-    {k: 'flip', w: [4, 4], y: 245, size: 190},
-    {k: 'arc', w: [5, 6], gold: [6], cx: 540, cy: 560, r: 420, size: 104, under: true},
-  ]},
-  {on: W(7) - 0.06, off: W(10) - 0.08, zoom: 1.0, dir: -1, els: [
-    {k: 'arc', w: [7, 8], cx: 558, cy: 720, r: 270, size: 60},
-    {k: 'tag', w: 9, t: 'CUSTOMER', x: 540, y: 190, size: 150, rot: -5},
-  ]},
-  {on: W(10) - 0.06, off: W(14) - 0.08, zoom: 1.08, dir: 1, els: [
-    {k: 'flip', w: [10, 11], y: 90, size: 116},
-    {k: 'flip', w: [12, 12], y: 225, size: 150},
-    {k: 'hero', w: 13, t: 'ATTENTION', y: 395, size: 225, back: true},
-  ]},
-  {on: W(14) - 0.06, off: W(20) - 0.1, zoom: 1.0, dir: -1, els: [
-    {k: 'arc', w: [14, 16], gold: [16], cx: 554, cy: 660, r: 330, size: 66},
-    {k: 'small', w: [17, 18], y: 1215, x0: 230, x1: 850, size: 50},
-    {k: 'tag', w: 19, t: 'OPPORTUNITY', x: 540, y: 1300, size: 140, rot: -4, star: true},
-  ]},
-  {on: W(20) - 0.06, off: W(25) - 0.08, zoom: 1.0, dir: 1, els: [
-    {k: 'small', w: [20, 22], y: 140, x0: 140, x1: 940},
-    {k: 'flip', w: [23, 23], y: 215, size: 170},
-    {k: 'swoosh', w: [24, 24], y: 560, size: 112, rise: 300},
-  ]},
-  {on: W(25) - 0.06, off: W(26) - 0.1, zoom: 1.12, dir: -1, els: [
-    {k: 'hero', w: 25, t: 'SMARTER', y: 300, size: 290, back: true},
-  ]},
-  {on: W(26) - 0.06, off: W(31) - 0.08, zoom: 1.0, dir: 1, els: [
-    {k: 'small', w: [26, 28], y: 120, x0: 170, x1: 910},
-    {k: 'hero', w: 29, t: 'FOUNDER', y: 160, size: 235, back: true},
-    {k: 'small', w: [30, 30], y: 560, x0: 0, x1: 0, size: 64, vertical: {x: 125}},
-  ]},
-  {on: W(31) - 0.06, off: 99, zoom: 1.04, dir: -1, els: [
-    {k: 'arc', w: [31, 31], t: ['NEURAXINE'], gold: [31], cx: 440, cy: 640, r: 330, size: 84},
-    {k: 'flip', w: [32, 33], t: 'your AI', y: 1120, size: 130},
-    {k: 'swoosh', w: [34, 35], y: 1420, size: 92, rise: 260},
-  ]},
+// ---------------------------------------------------------------- elements (screen coordinates at the segment's first zoom)
+type El = {seg: number; back?: boolean; until?: number} & (
+  | {k: 'type'; w: number[]; x: number; y: number; size?: number; dir?: 'row' | 'col' | 'vert'; gap?: number}
+  | {k: 'tower'; w: number[]; pos: [number, number, number][]}
+  | {k: 'grow'; w: number; t: string; x: number; y: number; size: number; fromX: number; fromY: number}
+  | {k: 'drop'; w: number; t: string; x: number; y: number; size: number; align?: 'left' | 'center'}
+  | {k: 'arc'; w: number[]; t?: string[]; gold?: boolean; cx: number; cy: number; r: number; a0: number; a1: number; size: number; swing?: number; streak?: boolean}
+  | {k: 'slab'; w: number; t: string; x: number; y: number; size: number}
+  | {k: 'wave'; w: number; t: string; y: number; size: number}
+  | {k: 'boxstar'; w: number; t: string; x: number; y: number; size: number; starAt: number; sx: number; sy: number}
+  | {k: 'slide'; w: number; t: string; x: number; y: number; size: number; font?: 'Ant' | 'Int'; color?: string; from?: number}
+  | {k: 'big'; w: number; t: string; x: number; y: number; size: number; outAt: number}
+  | {k: 'beam'; w: number; x: number; y: number}
+  | {k: 'band'; at: number; y: number; h: number}
+  | {k: 'stack'; w: number[]; t: string[]; right: number; top: number; size: number}
+);
+
+const ELS: El[] = [
+  // S1 "every business has" — white words drop into a tilted tower over a blurred frame, then zoom through the lens
+  {seg: 0, k: 'tower', w: [0, 1, 2], pos: [[410, 250, 175], [540, 430, 230], [650, 630, 215]]},
+  // S2 "one thing in COMMON / that is" — typed row, gold word grows out of the first word, curved line swings in
+  {seg: 1, k: 'type', w: [3, 5], x: 110, y: 150, size: 46, dir: 'row', gap: 860},
+  {seg: 1, k: 'grow', w: 6, t: 'COMMON', x: 540, y: 205, size: 285, fromX: 150, fromY: 215, back: true},
+  {seg: 1, k: 'arc', w: [7, 8], cx: 1300, cy: 2600, r: 1550, a0: 212, a1: 250, size: 150, swing: -14},
+  // S3 "customer" — close-up, gold arc over the head with an orange streak
+  {seg: 2, k: 'arc', w: [9, 9], t: ['CUSTOMER'], gold: true, cx: 585, cy: 700, r: 300, a0: -150, a1: -30, size: 108, swing: 25, streak: true},
+  // S4 "every customer deserves ATTENTION" — condensed white slabs, wavy line, orange box that turns into a star
+  {seg: 3, k: 'slab', w: 10, t: 'every', x: 80, y: 170, size: 210},
+  {seg: 3, k: 'slab', w: 11, t: 'customer', x: 80, y: 360, size: 210},
+  {seg: 3, k: 'wave', w: 12, t: 'deserves', y: 1380, size: 120},
+  {seg: 3, k: 'boxstar', w: 13, t: 'ATTENTION', x: 250, y: 1110, size: 120, starAt: 5.78, sx: 840, sy: 905},
+  // S5 "and every CONVERSATION / deserves an OPPORTUNITY" — typed column, gold words left & right, frosted band
+  {seg: 4, k: 'type', w: [14, 15], x: 120, y: 420, size: 46, dir: 'col', gap: 52},
+  {seg: 4, k: 'slide', w: 16, t: 'CONVERSATION', x: -12, y: 250, size: 150, from: -1, back: true},
+  {seg: 4, k: 'slide', w: 17, t: 'deserves an', x: 1010, y: 600, size: 70, font: 'Int', color: '#fff', from: 1},
+  {seg: 4, k: 'slide', w: 19, t: 'OPPORTUNITY', x: 1040, y: 690, size: 135, from: 1},
+  {seg: 4, k: 'band', at: 8.1, y: 560, h: 150},
+  // S6 "let's make your BUSINESS communication SMARTER" — vertical small words, gold arc, big white word, gold drop + beam
+  {seg: 5, k: 'type', w: [20, 22], x: 330, y: 640, size: 46, dir: 'vert'},
+  {seg: 5, k: 'arc', w: [23, 23], t: ['BUSINESS'], gold: true, cx: 530, cy: 920, r: 300, a0: -145, a1: -35, size: 86, swing: 20},
+  {seg: 5, k: 'big', w: 24, t: 'communication', x: 40, y: 1330, size: 150, outAt: 10.78},
+  {seg: 5, k: 'drop', w: 25, t: 'SMARTER', x: 70, y: 230, size: 230, align: 'left', back: true},
+  {seg: 5, k: 'beam', w: 25, x: 905, y: 330},
+  // S7 "and I am FOUNDER of" — typed column, gold letters tumble in
+  {seg: 6, k: 'type', w: [26, 28], x: 120, y: 330, size: 46, dir: 'col', gap: 52},
+  {seg: 6, k: 'drop', w: 29, t: 'FOUNDER', x: 540, y: 120, size: 235, back: true},
+  {seg: 6, k: 'type', w: [30, 30], x: 880, y: 380, size: 46, dir: 'row', gap: 0},
+  // S8 "NEURAXINE / your AI automation agency" — gold drop at the top, white stack building at the right
+  {seg: 7, k: 'drop', w: 31, t: 'NEURAXINE', x: 540, y: 80, size: 205, back: true},
+  {seg: 7, k: 'stack', w: [32, 33, 34, 35], t: ['your', 'AI', 'automation', 'agency'], right: 1035, top: 860, size: 150},
 ];
 
-// ---------------------------------------------------------------- shared timing helpers
-const appear = (t: number, at: number, d = 0.22) => interpolate(t, [at, at + d], [0, 1], {...clamp, easing: outQ});
-// group exit: everything slides off sideways with a horizontal blur, like the reference
-const exitOf = (t: number, g: Group) => interpolate(t, [g.off - 0.16, g.off], [0, 1], {...clamp, easing: Easing.in(Easing.cubic)});
+// ---------------------------------------------------------------- primitives
+const emInter = (s: string) => [...s].reduce((a, c) => a + (/[mwMW]/.test(c) ? 0.86 : /[iljI'’.]/.test(c) ? 0.27 : /[tfr]/.test(c) ? 0.4 : /\s/.test(c) ? 0.26 : /[A-Z]/.test(c) ? 0.7 : 0.58) - 0.05, 0);
+const emAnton = (s: string) => [...s].reduce((a, c) => a + (/[MW]/.test(c) ? 0.6 : /[I]/.test(c) ? 0.25 : /\s/.test(c) ? 0.2 : /[a-z]/.test(c) ? 0.42 : 0.47), 0);
+const wtext = (i: number) => WORDS[i].w.replace(/[.,]/g, '');
 
-let uid = 0;
-const useId = (p: string) => React.useMemo(() => `${p}${uid++}`, []);
-
-// rough advance (em) for width fitting
-const emInter = (s: string) => [...s].reduce((a, c) => a + (/[mwMW]/.test(c) ? 0.86 : /[iljI'’.]/.test(c) ? 0.27 : /[tfr]/.test(c) ? 0.4 : /\s/.test(c) ? 0.26 : /[A-Z]/.test(c) ? 0.7 : 0.58) - 0.04, 0);
-const emAnton = (s: string) => [...s].reduce((a, c) => a + (/[MW]/.test(c) ? 0.62 : /[I]/.test(c) ? 0.24 : 0.47), 0);
-
-// ---------------------------------------------------------------- small spaced words ("look   into   your")
-const Small: React.FC<{t: number; e: Extract<El, {k: 'small'}>}> = ({t, e}) => {
-  const ws = words(e.w[0], e.w[1]);
+// small words that type in, each preceded by a white cursor block
+const Typed: React.FC<{t: number; e: Extract<El, {k: 'type'}>}> = ({t, e}) => {
   const size = e.size ?? 46;
-  if (e.vertical) {
-    const p = appear(t, W(e.w[0]), 0.15);
+  const ids = Array.from({length: e.w[1] - e.w[0] + 1}, (_, k) => e.w[0] + k);
+  const dir = e.dir ?? 'row';
+  const items = ids.map((i, k) => {
+    const at = W(i);
+    const block = t >= at - 0.1 && t < at;
+    const on = t >= at;
+    const txt = wtext(i).toLowerCase();
+    const st: React.CSSProperties = {position: 'relative', display: 'inline-block', fontFamily: 'Int', fontWeight: 500, fontSize: size, lineHeight: 1, color: '#fff', filter: SOFT, whiteSpace: 'nowrap'};
     return (
-      <div style={{position: 'absolute', left: e.vertical.x, top: e.y, transform: `translate(-50%, -50%) rotate(-90deg) translateY(${(1 - p) * 14}px)`, opacity: p, fontFamily: 'Int', fontWeight: 700, fontSize: size, lineHeight: 1, color: '#fff', filter: SOFT, whiteSpace: 'nowrap'}}>{ws.join(' ')}</div>
+      <span key={k} style={{...st, ...(dir === 'row' ? {} : {display: 'block', marginTop: k ? (e.gap ?? 52) - size : 0})}}>
+        <span style={{opacity: on ? 1 : 0}}>{txt}</span>
+        {block && <span style={{position: 'absolute', left: 0, top: size * 0.12, width: size * 0.95, height: size * 0.78, background: '#fff'}} />}
+      </span>
     );
-  }
+  });
+  if (dir === 'vert')
+    return (
+      <div style={{position: 'absolute', left: e.x, top: e.y, transform: 'translate(-50%,-50%) rotate(-90deg)', display: 'flex', gap: size * 0.45}}>{items}</div>
+    );
+  if (dir === 'col') return <div style={{position: 'absolute', left: e.x, top: e.y}}>{items}</div>;
+  return <div style={{position: 'absolute', left: e.x, top: e.y, width: e.gap || undefined, display: 'flex', justifyContent: ids.length > 1 ? 'space-between' : 'flex-start'}}>{items}</div>;
+};
+
+// tower of white words; each new word flies in from the lens and the earlier ones settle back
+const Tower: React.FC<{t: number; e: Extract<El, {k: 'tower'}>; exitAt: number}> = ({t, e, exitAt}) => {
+  const through = lin(t, exitAt - 0.16, exitAt, 0, 1, Easing.in(Easing.cubic));
   return (
-    <div style={{position: 'absolute', left: e.x0, width: e.x1 - e.x0, top: e.y, display: 'flex', justifyContent: ws.length > 1 ? 'space-between' : 'flex-start'}}>
-      {ws.map((w, i) => {
-        const p = appear(t, W(e.w[0] + i), 0.12);
-        const g = e.gold?.includes(e.w[0] + i);
-        return <span key={i} style={{fontFamily: 'Int', fontWeight: 700, fontSize: size, lineHeight: 1, color: g ? GOLD_SOLID : '#fff', opacity: p, transform: `translateY(${(1 - p) * 12}px) scale(${0.9 + 0.1 * p})`, display: 'inline-block', filter: SOFT}}>{w.toLowerCase()}</span>;
+    <div style={{position: 'absolute', inset: 0, transform: `scale(${1 + through * 3.2}) rotate(-7deg)`, transformOrigin: '540px 480px', opacity: 1 - lin(t, exitAt - 0.06, exitAt, 0, 1, Easing.linear), filter: through > 0.01 ? `blur(${through * 22}px)` : undefined}}>
+      {e.w.map((wi, k) => {
+        const at = W(wi);
+        if (t < at - 0.02) return null;
+        const p = lin(t, at, at + 0.2);
+        const later = e.w.slice(k + 1).filter((x) => t >= W(x)).length;
+        const settle = 1 - 0.07 * later;
+        const [x, y, size] = e.pos[k];
+        const txt = wtext(wi).toLowerCase();
+        const fs = Math.min(size, 900 / emInter(txt));
+        return (
+          <div key={k} style={{position: 'absolute', left: x, top: y, transform: `translate(-50%,-50%) scale(${(2.4 - 1.4 * p) * settle})`, opacity: Math.min(1, p * 2.5), filter: `blur(${(1 - p) * 16}px) ${SOFT}`, fontFamily: 'Int', fontWeight: 900, fontSize: fs, letterSpacing: '-0.06em', lineHeight: 0.9, color: '#fff', whiteSpace: 'nowrap'}}>
+            {txt}
+          </div>
+        );
       })}
     </div>
   );
 };
 
-// ---------------------------------------------------------------- white heavy words that roll in (3D flip + blur)
-const Flip: React.FC<{t: number; e: Extract<El, {k: 'flip'}>}> = ({t, e}) => {
-  const at = W(e.w[0]);
-  const text = (e.t ?? words(e.w[0], e.w[1]).join(' ')).toLowerCase();
-  const size = Math.min(e.size, 900 / Math.max(1, emInter(text)));
-  const p = interpolate(t, [at, at + 0.3], [0, 1], clamp);
-  const k = Easing.out(Easing.back(1.4))(p);
-  const blur = (1 - outQ(p)) * 14;
-  const float = Math.sin((t - at) * 1.3) * 4;
-  const x = e.x ?? 540;
-  const ax = (e.align ?? 'center') === 'center' ? '-50%' : e.align === 'right' ? '-100%' : '0%';
-  return (
-    <div style={{position: 'absolute', left: x, top: e.y + float, perspective: 900}}>
-      <div style={{transform: `translateX(${ax}) translateY(${(1 - k) * -50}px) rotateX(${(1 - k) * 85}deg) scale(${0.8 + 0.2 * k})`, transformOrigin: '50% 100%', opacity: Math.min(1, p * 4), filter: `blur(${blur}px) ${SOFT}`, fontFamily: 'Int', fontWeight: 900, fontSize: size, lineHeight: 0.95, letterSpacing: '-0.055em', color: '#fff', whiteSpace: 'nowrap'}}>
-        {text}
-      </div>
-    </div>
-  );
-};
-
-// ---------------------------------------------------------------- gold condensed hero with a dotted "selection box"
-const Hero: React.FC<{t: number; e: Extract<El, {k: 'hero'}>}> = ({t, e}) => {
-  const at = W(e.w);
-  const size = Math.min(e.size, 900 / emAnton(e.t));
-  const p = appear(t, at, 0.34);
-  const rise = interpolate(t, [at, at + 0.34], [0.55, 1], {...clamp, easing: Easing.out(Easing.back(1.2))});
-  const box = appear(t, at + 0.12, 0.18);
-  const drift = 1 + 0.035 * interpolate(t, [at, at + 2], [0, 1], clamp);
-  const x = e.x ?? 540;
+// dotted design-tool selection box with corner handles
+const SelBox: React.FC<{o: number}> = ({o}) => {
   const hs = 12;
-  const handle = (l: string, tp: string): React.CSSProperties => ({position: 'absolute', left: l, top: tp, width: hs, height: hs, marginLeft: -hs / 2, marginTop: -hs / 2, background: '#fff', borderRadius: 2});
+  const h = (l: string, tp: string): React.CSSProperties => ({position: 'absolute', left: l, top: tp, width: hs, height: hs, marginLeft: -hs / 2, marginTop: -hs / 2, background: '#fff'});
   return (
-    <div style={{position: 'absolute', left: x, top: e.y, transform: `translateX(-50%) scale(${drift})`, transformOrigin: '50% 50%'}}>
-      <div style={{position: 'absolute', inset: '-4px -18px -10px -18px', border: '3px dashed rgba(255,255,255,0.9)', opacity: box, transform: `scale(${1.08 - 0.08 * box})`}}>
-        <div style={handle('0%', '0%')} /><div style={handle('100%', '0%')} /><div style={handle('0%', '100%')} /><div style={handle('100%', '100%')} />
-      </div>
-      <div style={{fontFamily: 'Ant', fontSize: size, lineHeight: 1.0, whiteSpace: 'nowrap', backgroundImage: GOLD, WebkitBackgroundClip: 'text', color: 'transparent', clipPath: `inset(${(1 - p) * 100}% 0 0 0)`, transform: `scaleY(${rise})`, transformOrigin: '50% 100%', filter: 'drop-shadow(0 10px 24px rgba(0,0,0,0.35))', paddingTop: 4}}>
-        {e.t}
-      </div>
+    <div style={{position: 'absolute', inset: '-6px -16px -4px -16px', border: '2px dashed rgba(255,255,255,0.85)', opacity: o}}>
+      <div style={h('0%', '0%')} /><div style={h('100%', '0%')} /><div style={h('0%', '100%')} /><div style={h('100%', '100%')} />
     </div>
   );
 };
 
-// ---------------------------------------------------------------- text on a circular arc around the head
+// gold condensed word that starts tiny under the first small word and grows into place (EYES)
+const Grow: React.FC<{t: number; e: Extract<El, {k: 'grow'}>}> = ({t, e}) => {
+  const at = W(e.w);
+  const size = Math.min(e.size, 940 / emAnton(e.t));
+  const p = lin(t, at + 0.06, at + 0.4, 0, 1, Easing.inOut(Easing.cubic));
+  const sc = 0.14 + 0.86 * p;
+  const x = e.fromX + (e.x - e.fromX) * p, y = e.fromY + (e.y - e.fromY) * p;
+  const drift = 1 + 0.03 * lin(t, at + 0.4, at + 2, 0, 1, Easing.linear);
+  return (
+    <div style={{position: 'absolute', left: x, top: y, transform: `translateX(-50%) scale(${sc * drift})`, transformOrigin: '50% 0%'}}>
+      <SelBox o={lin(t, at + 0.3, at + 0.42)} />
+      <div style={{fontFamily: 'Ant', fontSize: size, lineHeight: 0.98, whiteSpace: 'nowrap', backgroundImage: GOLD, WebkitBackgroundClip: 'text', color: 'transparent', filter: 'drop-shadow(0 10px 22px rgba(0,0,0,0.35))', paddingTop: 6}}>{e.t}</div>
+    </div>
+  );
+};
+
+// gold letters that drop / tumble in one after another (RECOGNITION, BUSINESS, DM US, BRAND)
+const Drop: React.FC<{t: number; e: Extract<El, {k: 'drop'}>}> = ({t, e}) => {
+  const at = W(e.w);
+  const size = Math.min(e.size, 960 / emAnton(e.t));
+  const ch = [...e.t];
+  const ax = (e.align ?? 'center') === 'center' ? '-50%' : '0%';
+  const drift = 1 + 0.03 * lin(t, at + 0.5, at + 2.2, 0, 1, Easing.linear);
+  return (
+    <div style={{position: 'absolute', left: e.x, top: e.y, transform: `translateX(${ax}) scale(${drift})`, transformOrigin: '50% 50%', whiteSpace: 'nowrap', filter: 'drop-shadow(0 10px 22px rgba(0,0,0,0.35))'}}>
+      {ch.map((c, i) => {
+        const a = at + i * 0.045;
+        const p = lin(t, a, a + 0.26, 0, 1, Easing.out(Easing.back(1.5)));
+        const q = lin(t, a, a + 0.26);
+        const rot = ((i * 37) % 70) - 35;
+        return (
+          <span key={i} style={{display: 'inline-block', fontFamily: 'Ant', fontSize: size, lineHeight: 1, backgroundImage: GOLD, WebkitBackgroundClip: 'text', color: 'transparent', transform: `translateY(${(1 - p) * -size * 0.9}px) rotate(${(1 - p) * rot}deg) scale(${0.6 + 0.4 * p})`, opacity: Math.min(1, q * 3), filter: `blur(${(1 - q) * 8}px)`, paddingTop: 4}}>
+            {c}
+          </span>
+        );
+      })}
+    </div>
+  );
+};
+
+// curved text on a circle, swinging into place
 const Arc: React.FC<{t: number; e: Extract<El, {k: 'arc'}>}> = ({t, e}) => {
-  const id = useId('arc');
-  const ws = e.t ?? words(e.w[0], e.w[1]);
-  const {cx, cy, r} = e;
-  const span = 85;
+  const id = useUid('arc');
+  const ws = e.t ?? Array.from({length: e.w[1] - e.w[0] + 1}, (_, k) => wtext(e.w[0] + k).toLowerCase());
+  const {cx, cy, r, a0, a1} = e;
   const rad = (d: number) => (d * Math.PI) / 180;
   const pt = (d: number) => `${cx + r * Math.cos(rad(d))} ${cy + r * Math.sin(rad(d))}`;
-  // over the head: left -> top -> right (clockwise); under: left -> bottom -> right (counter-clockwise, a smile)
-  const d = e.under ? `M ${pt(90 + span)} A ${r} ${r} 0 0 0 ${pt(90 - span)}` : `M ${pt(-90 - span)} A ${r} ${r} 0 0 1 ${pt(-90 + span)}`;
-  const at0 = W(e.w[0]);
-  const spin = interpolate(t, [at0, at0 + 0.45], [e.under ? -10 : 10, 0], {...clamp, easing: outQ});
+  const d = `M ${pt(a0)} A ${r} ${r} 0 ${Math.abs(a1 - a0) > 180 ? 1 : 0} 1 ${pt(a1)}`;
+  const at = W(e.w[0]);
+  const p = lin(t, at - 0.04, at + 0.36);
+  const swing = (1 - p) * (e.swing ?? 20);
+  const blur = (1 - p) * 10;
+  const streak = e.streak ? lin(t, at - 0.05, at + 0.3) : 0;
+  const streakOut = e.streak ? 1 - lin(t, at + 0.3, at + 0.6) : 0;
+  const R = r + 50;
+  const ps = (dd: number) => `${cx + R * Math.cos(rad(dd))} ${cy + R * Math.sin(rad(dd))}`;
   return (
     <svg width={1080} height={1920} style={{position: 'absolute', inset: 0, overflow: 'visible'}}>
-      <defs><path id={id} d={d} /></defs>
-      <g transform={`rotate(${spin} ${cx} ${cy})`} style={{filter: SOFT}}>
-        <text fontFamily={e.gold?.length && ws.length === 1 ? 'Ant' : 'Int'} fontWeight={e.gold?.length && ws.length === 1 ? 400 : 700} fontSize={e.size} letterSpacing={ws.length === 1 ? '0.04em' : '-0.02em'}>
+      <defs>
+        <path id={id} d={d} />
+        <filter id={`${id}b`} x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation={blur} /></filter>
+      </defs>
+      {e.streak && streakOut > 0 && (
+        <path d={`M ${ps(a0 - 8)} A ${R} ${R} 0 0 1 ${ps(a1 + 8)}`} fill="none" stroke={ORANGE} strokeWidth={14} strokeLinecap="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - streak} opacity={streakOut} style={{filter: 'drop-shadow(0 0 10px rgba(255,150,30,0.9))'}} />
+      )}
+      <g transform={`rotate(${swing} ${cx} ${cy})`} filter={blur > 0.3 ? `url(#${id}b)` : undefined} opacity={Math.min(1, p * 3)} style={{filter: blur > 0.3 ? undefined : SOFT}}>
+        <text fontFamily={e.gold ? 'Ant' : 'Int'} fontWeight={e.gold ? 400 : 900} fontSize={e.size} letterSpacing={e.gold ? '0.05em' : '-0.05em'}>
           <textPath href={`#${id}`} startOffset="50%" textAnchor="middle">
             {ws.map((w, i) => {
               const wi = e.w[0] + Math.min(i, e.w[1] - e.w[0]);
-              const p = appear(t, W(wi), 0.14);
-              const g = e.gold?.includes(wi);
               return (
-                <tspan key={i} fill={g ? GOLD_SOLID : '#fff'} fillOpacity={p}>
-                  {(ws.length === 1 ? w : w.toLowerCase()) + (i < ws.length - 1 ? ' ' : '')}
+                <tspan key={i} fill={e.gold ? ORANGE : '#fff'} fillOpacity={t >= W(wi) - 0.04 ? 1 : 0}>
+                  {w + (i < ws.length - 1 ? ' ' : '')}
                 </tspan>
               );
             })}
@@ -189,111 +259,198 @@ const Arc: React.FC<{t: number; e: Extract<El, {k: 'arc'}>}> = ({t, e}) => {
   );
 };
 
-// ---------------------------------------------------------------- orange swoosh line with the word riding on it
-const Swoosh: React.FC<{t: number; e: Extract<El, {k: 'swoosh'}>}> = ({t, e}) => {
-  const id = useId('sw');
-  const at = W(e.w[0]);
-  const text = (e.t ?? words(e.w[0], e.w[1]).join(' ')).toLowerCase();
-  const rise = e.rise ?? 280;
+// condensed white slab word sliding in from the left with a horizontal blur ("about", "your")
+const Slab: React.FC<{t: number; e: Extract<El, {k: 'slab'}>}> = ({t, e}) => {
+  const id = useUid('sl');
+  const at = W(e.w);
+  const p = lin(t, at - 0.02, at + 0.22, 0, 1, Easing.out(Easing.poly(4)));
+  const v = (1 - p) * (1 - p);
+  const size = Math.min(e.size, 900 / emAnton(e.t));
+  return (
+    <>
+      <svg width={0} height={0} style={{position: 'absolute'}}><filter id={id} x="-50%" y="-10%" width="200%" height="120%"><feGaussianBlur stdDeviation={`${v * 30} 0`} /></filter></svg>
+      <div style={{position: 'absolute', left: e.x, top: e.y, transform: `translateX(${-(1 - p) * 700}px)`, fontFamily: 'Ant', fontSize: size, lineHeight: 0.92, color: '#fff', whiteSpace: 'nowrap', opacity: Math.min(1, p * 4), filter: v > 0.01 ? `url(#${id}) ${SOFT}` : SOFT}}>{e.t}</div>
+    </>
+  );
+};
+
+// glowing orange wavy line drawn left-to-right with a word riding on it ("until it actually stands out")
+const Wave: React.FC<{t: number; e: Extract<El, {k: 'wave'}>}> = ({t, e}) => {
+  const id = useUid('wv');
+  const at = W(e.w);
   const y = e.y;
-  const line = `M -120 ${y + rise} C 260 ${y + rise * 0.55}, 640 ${y + rise * 0.05}, 1220 ${y - rise * 0.55}`;
-  const ride = `M -120 ${y + rise - 26} C 260 ${y + rise * 0.55 - 26}, 640 ${y + rise * 0.05 - 26}, 1220 ${y - rise * 0.55 - 26}`;
-  const draw = interpolate(t, [at - 0.08, at + 0.32], [1, 0], {...clamp, easing: outQ});
-  const slide = interpolate(t, [at, at + 0.42], [0, 1], {...clamp, easing: outQ});
-  const size = Math.min(e.size, 1000 / Math.max(1, emInter(text)));
-  const blur = (1 - slide) * 10;
+  const d = `M -80 ${y + 60} C 200 ${y + 140}, 380 ${y - 60}, 560 ${y + 10} S 900 ${y - 120}, 1160 ${y - 40}`;
+  const dr = lin(t, at - 0.15, at + 0.45, 1, 0);
+  const ride = lin(t, at - 0.05, at + 0.6, 0, 1, Easing.out(Easing.poly(4)));
+  const flow = Math.sin((t - at) * 2) * 1.5;
+  const size = Math.min(e.size, 760 / emInter(e.t));
   return (
     <svg width={1080} height={1920} style={{position: 'absolute', inset: 0, overflow: 'visible'}}>
-      <defs>
-        <path id={id} d={ride} />
-        <linearGradient id={`${id}g`} x1="0" x2="1"><stop offset="0" stopColor="#FF7A00" /><stop offset="0.6" stopColor="#FFA31A" /><stop offset="1" stopColor="#FFD05A" /></linearGradient>
-        <filter id={`${id}b`} x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation={`${blur} ${blur * 0.2}`} /></filter>
-      </defs>
-      <path d={line} fill="none" stroke={`url(#${id}g)`} strokeWidth={13} strokeLinecap="round" pathLength={1} strokeDasharray={1} strokeDashoffset={draw} style={{filter: 'drop-shadow(0 4px 10px rgba(0,0,0,0.3))'}} />
-      <g filter={blur > 0.3 ? `url(#${id}b)` : undefined} style={{filter: blur > 0.3 ? undefined : SOFT}}>
-        <text fontFamily="Int" fontWeight={900} fontSize={size} letterSpacing="-0.05em" fill="#fff" opacity={Math.min(1, slide * 3)}>
-          <textPath href={`#${id}`} startOffset={`${12 + 38 * slide}%`} textAnchor="middle">{text}</textPath>
-        </text>
-      </g>
+      <defs><path id={id} d={d} /></defs>
+      <path d={d} fill="none" stroke="#FF8A00" strokeWidth={16} strokeLinecap="round" pathLength={1} strokeDasharray={1} strokeDashoffset={dr} style={{filter: 'drop-shadow(0 0 14px rgba(255,140,20,1)) drop-shadow(0 0 30px rgba(255,120,0,0.7))'}} />
+      <text fontFamily="Int" fontWeight={900} fontSize={size} letterSpacing="-0.05em" fill="#fff" opacity={Math.min(1, ride * 3)} style={{filter: SOFT}} dy={-22}>
+        <textPath href={`#${id}`} startOffset={`${8 + 44 * ride + flow}%`} textAnchor="middle">{e.t}</textPath>
+      </text>
     </svg>
   );
 };
 
-// ---------------------------------------------------------------- orange tag box (+ optional star badge)
-const Star: React.FC<{size: number}> = ({size}) => {
-  const pts = Array.from({length: 20}, (_, i) => {
-    const a = (i / 20) * Math.PI * 2 - Math.PI / 2;
-    const rr = i % 2 ? size * 0.36 : size * 0.5;
-    return `${size / 2 + rr * Math.cos(a)},${size / 2 + rr * Math.sin(a)}`;
+// orange box that drops in, then rotates and turns into a star badge while sliding across ("Brand")
+const starPts = (s: number) =>
+  Array.from({length: 10}, (_, i) => {
+    const a = (i / 10) * Math.PI * 2 - Math.PI / 2;
+    const rr = i % 2 ? s * 0.25 : s * 0.5;
+    return `${s / 2 + rr * Math.cos(a)},${s / 2 + rr * Math.sin(a)}`;
   }).join(' ');
-  return <svg width={size} height={size}><polygon points={pts} fill="#FFB21F" stroke="#fff" strokeWidth={4} strokeLinejoin="round" /></svg>;
-};
-const Tag: React.FC<{t: number; e: Extract<El, {k: 'tag'}>}> = ({t, e}) => {
-  const {fps} = useVideoConfig();
+const BoxStar: React.FC<{t: number; e: Extract<El, {k: 'boxstar'}>}> = ({t, e}) => {
   const at = W(e.w);
-  const sp = spring({frame: Math.round((t - at) * fps), fps, config: {damping: 13, stiffness: 190, mass: 0.7}});
-  if (t < at) return null;
-  const size = Math.min(e.size, 760 / emAnton(e.t));
-  const sp2 = spring({frame: Math.round((t - at - 0.18) * fps), fps, config: {damping: 10, stiffness: 160, mass: 0.6}});
-  const float = Math.sin((t - at) * 1.4) * 5;
+  const sp = spring({frame: Math.round((t - at) * FPS), fps: FPS, config: {damping: 12, stiffness: 170, mass: 0.7}});
+  const m = lin(t, e.starAt, e.starAt + 0.32, 0, 1, Easing.inOut(Easing.cubic));
+  const x = e.x + (e.sx - e.x) * m, y = e.y + (e.sy - e.y) * m;
+  const size = Math.min(e.size, 620 / emAnton(e.t));
+  const S = size * 3.4;
+  const spin = m * 360 + (1 - sp) * -20 + (t > e.starAt + 0.32 ? (t - e.starAt - 0.32) * 18 : 0);
   return (
-    <div style={{position: 'absolute', left: e.x, top: e.y + float, transform: `translateX(-50%) rotate(${e.rot + (1 - sp) * -14}deg) scale(${sp})`, transformOrigin: '50% 50%'}}>
-      <div style={{background: 'linear-gradient(160deg,#FFC23A,#FF9A0D 60%,#FF8400)', borderRadius: 18, padding: `${size * 0.1}px ${size * 0.22}px ${size * 0.06}px`, boxShadow: '0 18px 40px rgba(0,0,0,0.35), inset 0 2px 0 rgba(255,255,255,0.35)', fontFamily: 'Ant', fontSize: size, lineHeight: 1.05, color: '#fff', whiteSpace: 'nowrap'}}>
-        {e.t}
+    <div style={{position: 'absolute', left: x, top: y + (1 - sp) * -160, transform: `translate(-50%,-50%) scale(${(0.2 + 0.8 * sp) * (1 - 0.25 * m)})`}}>
+      <div style={{position: 'relative', transform: `rotate(${-6 + spin}deg)`}}>
+        <div style={{opacity: 1 - m, background: 'linear-gradient(160deg,#FFC23A,#FF9A0D 60%,#FF8400)', padding: `${size * 0.16}px ${size * 0.28}px ${size * 0.1}px`, fontFamily: 'Ant', fontSize: size, lineHeight: 1.05, color: '#fff', whiteSpace: 'nowrap', boxShadow: '0 0 40px rgba(255,150,30,0.6), 0 18px 40px rgba(0,0,0,0.3)'}}>{e.t}</div>
+        {m > 0 && (
+          <svg width={S} height={S} style={{position: 'absolute', left: '50%', top: '50%', marginLeft: -S / 2, marginTop: -S / 2, opacity: m, overflow: 'visible', filter: 'drop-shadow(0 0 24px rgba(255,150,30,0.8))'}}>
+            <polygon points={starPts(S)} fill="#FFA41A" stroke="#FFD27A" strokeWidth={4} strokeLinejoin="round" />
+            <text x={S / 2} y={S / 2 + size * 0.18} textAnchor="middle" fontFamily="Ant" fontSize={size * 0.5} fill="#fff" transform={`rotate(${-spin + 6 - 14} ${S / 2} ${S / 2})`}>{e.t}</text>
+          </svg>
+        )}
       </div>
-      {e.star && (
-        <div style={{position: 'absolute', right: -size * 0.55, top: -size * 0.75, transform: `scale(${sp2}) rotate(${(t - at) * 30}deg)`}}>
-          <Star size={size * 1.1} />
-        </div>
-      )}
     </div>
   );
 };
 
-// ---------------------------------------------------------------- a group: back layer (behind him) or front layer
-const GroupLayer: React.FC<{t: number; g: Group; layer: 'back' | 'front'}> = ({t, g, layer}) => {
-  if (t < g.on - 0.05 || t > g.off + 0.02) return null;
-  const ex = exitOf(t, g);
-  const shown = g.els.filter((e) => (e.k === 'hero' && e.back ? 'back' : 'front') === layer);
-  if (!shown.length) return null;
+// word sliding in from one side with blur, then holding (PRODUCTS / best / SERVICES)
+const Slide: React.FC<{t: number; e: Extract<El, {k: 'slide'}>}> = ({t, e}) => {
+  const at = W(e.w);
+  const p = lin(t, at - 0.02, at + 0.28, 0, 1, Easing.out(Easing.poly(4)));
+  const ant = (e.font ?? 'Ant') === 'Ant';
+  const size = Math.min(e.size, 760 / (ant ? emAnton(e.t) : emInter(e.t)));
+  const from = e.from ?? -1;
+  const right = from > 0;
   return (
-    <AbsoluteFill style={{transform: `translateX(${ex * 1250 * g.dir}px) scaleX(${1 + ex * 0.3})`, filter: ex > 0.01 ? `blur(${ex * 18}px)` : undefined}}>
-      {shown.map((e, i) => {
-        const first = Array.isArray(e.w) ? e.w[0] : e.w;
-        if (t < W(first) - 0.03) return null;
-        if (e.k === 'small') return <Small key={i} t={t} e={e} />;
-        if (e.k === 'flip') return <Flip key={i} t={t} e={e} />;
-        if (e.k === 'hero') return <Hero key={i} t={t} e={e} />;
-        if (e.k === 'arc') return <Arc key={i} t={t} e={e} />;
-        if (e.k === 'swoosh') return <Swoosh key={i} t={t} e={e} />;
-        return <Tag key={i} t={t} e={e} />;
-      })}
-    </AbsoluteFill>
+    <div style={{position: 'absolute', left: e.x, top: e.y, transform: `translateX(${right ? '-100%' : '0%'}) translateX(${(1 - p) * 500 * from}px)`, opacity: Math.min(1, p * 3), filter: `blur(${(1 - p) * 10}px) ${SOFT}`, fontFamily: ant ? 'Ant' : 'Int', fontWeight: ant ? 400 : 900, letterSpacing: ant ? '0' : '-0.05em', fontSize: size, lineHeight: 1, whiteSpace: 'nowrap', ...(e.color ? {color: e.color} : {backgroundImage: GOLD, WebkitBackgroundClip: 'text', color: 'transparent'})}}>
+      {e.t}
+    </div>
   );
 };
 
-// ---------------------------------------------------------------- end card: logo glow reveal on black
+// huge white word that blasts in from the bottom-left and later drops out ("make sure")
+const Big: React.FC<{t: number; e: Extract<El, {k: 'big'}>}> = ({t, e}) => {
+  const id = useUid('bg');
+  const at = W(e.w);
+  const p = lin(t, at - 0.02, at + 0.3, 0, 1, Easing.out(Easing.poly(4)));
+  const o = lin(t, e.outAt - 0.04, e.outAt + 0.14, 0, 1, Easing.in(Easing.cubic));
+  const size = Math.min(e.size, 1000 / emInter(e.t));
+  const bx = (1 - p) * 28;
+  if (t > e.outAt + 0.16) return null;
+  return (
+    <>
+      <svg width={0} height={0} style={{position: 'absolute'}}><filter id={id} x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation={`${bx} ${o * 24}`} /></filter></svg>
+      <div style={{position: 'absolute', left: e.x, top: e.y, transform: `translate(${-(1 - p) * 650}px, ${(1 - p) * 120 + o * 500}px) scale(${1.15 - 0.15 * p})`, transformOrigin: '0% 50%', opacity: Math.min(1, p * 3) * (1 - o * 0.6), filter: bx > 0.3 || o > 0.01 ? `url(#${id}) ${SOFT}` : SOFT, fontFamily: 'Int', fontWeight: 900, fontSize: size, letterSpacing: '-0.06em', lineHeight: 1, color: '#fff', whiteSpace: 'nowrap'}}>{e.t}</div>
+    </>
+  );
+};
+
+// halftone spotlight beam from the top-right corner onto the gold word
+const Beam: React.FC<{t: number; e: Extract<El, {k: 'beam'}>}> = ({t, e}) => {
+  const id = useUid('bm');
+  const at = W(e.w) + 0.12;
+  const p = lin(t, at, at + 0.35, 0, 1, Easing.out(Easing.poly(4)));
+  if (p <= 0) return null;
+  const sx = 1180, sy = -60;
+  const tx = sx + (e.x - sx) * p, ty = sy + (e.y - sy) * p;
+  const w0 = 260 * p, w1 = 40 * p;
+  const ang = Math.atan2(ty - sy, tx - sx);
+  const nx = -Math.sin(ang), ny = Math.cos(ang);
+  const pts = `${sx + nx * w0},${sy + ny * w0} ${sx - nx * w0},${sy - ny * w0} ${tx - nx * w1},${ty - ny * w1} ${tx + nx * w1},${ty + ny * w1}`;
+  return (
+    <svg width={1080} height={1920} style={{position: 'absolute', inset: 0}}>
+      <defs>
+        <pattern id={id} width={56} height={56} patternUnits="userSpaceOnUse" patternTransform={`rotate(${(ang * 180) / Math.PI})`}>
+          <rect width={56} height={56} fill="#FFA21A" />
+          <circle cx={28} cy={28} r={19} fill="#FFFFFF" />
+        </pattern>
+      </defs>
+      <polygon points={pts} fill={`url(#${id})`} opacity={0.96} style={{filter: 'drop-shadow(0 10px 20px rgba(0,0,0,0.3))'}} />
+    </svg>
+  );
+};
+
+// frosted light-blue band that wipes across before the cut
+const Band: React.FC<{t: number; e: Extract<El, {k: 'band'}>}> = ({t, e}) => {
+  const p = lin(t, e.at, e.at + 0.22, 0, 1, Easing.out(Easing.poly(4)));
+  if (p <= 0) return null;
+  return (
+    <div style={{position: 'absolute', left: 0, top: e.y, width: 1080 * p, height: e.h, backdropFilter: 'blur(14px) brightness(1.25) saturate(0.6)', background: 'linear-gradient(180deg, rgba(220,240,255,0.65), rgba(170,215,245,0.45) 50%, rgba(230,245,255,0.7))', boxShadow: '0 0 0 2px rgba(255,255,255,0.35)'}} />
+  );
+};
+
+// white heavy stack that builds line by line, each line sliding in from the right ("let's get your brand rolling")
+const Stack: React.FC<{t: number; e: Extract<El, {k: 'stack'}>}> = ({t, e}) => {
+  const lh = e.size * 0.86;
+  return (
+    <>
+      {e.t.map((txt, i) => {
+        const at = W(e.w[i]);
+        if (t < at - 0.02) return null;
+        const p = lin(t, at - 0.02, at + 0.24, 0, 1, Easing.out(Easing.poly(4)));
+        const size = Math.min(e.size, 960 / emInter(txt));
+        return (
+          <div key={i} style={{position: 'absolute', left: e.right, top: e.top + i * lh, transform: `translateX(-100%) translateX(${(1 - p) * 520}px)`, opacity: Math.min(1, p * 3), filter: `blur(${(1 - p) * 12}px) ${SOFT}`, fontFamily: 'Int', fontWeight: 900, fontSize: size, letterSpacing: '-0.065em', lineHeight: 0.86, color: '#fff', whiteSpace: 'nowrap'}}>
+            {txt}
+          </div>
+        );
+      })}
+    </>
+  );
+};
+
+const render = (t: number, e: El, i: number, exitAt: number) => {
+  switch (e.k) {
+    case 'type': return <Typed key={i} t={t} e={e} />;
+    case 'tower': return <Tower key={i} t={t} e={e} exitAt={exitAt} />;
+    case 'grow': return <Grow key={i} t={t} e={e} />;
+    case 'drop': return <Drop key={i} t={t} e={e} />;
+    case 'arc': return <Arc key={i} t={t} e={e} />;
+    case 'slab': return <Slab key={i} t={t} e={e} />;
+    case 'wave': return <Wave key={i} t={t} e={e} />;
+    case 'boxstar': return <BoxStar key={i} t={t} e={e} />;
+    case 'slide': return <Slide key={i} t={t} e={e} />;
+    case 'big': return <Big key={i} t={t} e={e} />;
+    case 'beam': return <Beam key={i} t={t} e={e} />;
+    case 'band': return <Band key={i} t={t} e={e} />;
+    case 'stack': return <Stack key={i} t={t} e={e} />;
+  }
+};
+const firstAt = (e: El) => (e.k === 'band' ? e.at : W(Array.isArray(e.w) ? e.w[0] : e.w)) - 0.12;
+
+// ---------------------------------------------------------------- end card: logo glow reveal
 const EndCard: React.FC<{t: number}> = ({t}) => {
   const a = VIDEO_END;
-  if (t < a - 0.3) return null;
-  const dark = interpolate(t, [a - 0.3, a + 0.25], [0, 1], {...clamp, easing: Easing.inOut(Easing.sin)});
-  const l = appear(t, a + 0.15, 0.6);
-  const glow = interpolate(t, [a + 0.15, a + 0.5, a + 1.4], [0, 1, 0.35], clamp);
-  const n = appear(t, a + 0.45, 0.4);
-  const tg = appear(t, a + 0.75, 0.35);
-  const cta = appear(t, a + 1.05, 0.35);
+  if (t < a - 0.12) return null;
+  const black = lin(t, a - 0.12, a + 0.05, 0, 1, Easing.linear);
+  const p = lin(t, a + 0.05, a + 0.9, 0, 1, Easing.out(Easing.cubic));
+  const glow = interpolate(t, [a + 0.05, a + 0.35, a + 1.3], [1, 1, 0.25], clamp);
+  const warm = lin(t, a + 0.4, a + 1.0);
+  const l1 = lin(t, a + 0.75, a + 1.05), l2 = lin(t, a + 1.0, a + 1.3), cta = lin(t, a + 1.35, a + 1.7);
+  const nm = lin(t, a + 0.55, a + 0.85);
   return (
-    <AbsoluteFill style={{background: `rgba(0,0,0,${dark})`, alignItems: 'center', justifyContent: 'center'}}>
-      <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', marginTop: -80}}>
-        <Img src={staticFile('brand/nc-logo.png')} style={{width: 300, height: 300, opacity: l, transform: `scale(${0.82 + 0.18 * l})`, filter: `blur(${(1 - l) * 18}px) drop-shadow(0 0 ${40 * glow}px rgba(255,190,90,${0.9 * glow})) brightness(${1 + glow * 0.5})`}} />
-        <div style={{marginTop: 10, fontFamily: 'Ant', fontSize: 150, letterSpacing: '0.04em', lineHeight: 1, color: '#fff', opacity: n, transform: `translateY(${(1 - n) * 30}px)`, filter: `blur(${(1 - n) * 10}px) drop-shadow(0 0 ${30 * glow}px rgba(255,170,60,0.6))`}}>NEURAXINE</div>
-        <div style={{marginTop: 26, fontFamily: 'Int', fontWeight: 700, fontSize: 46, letterSpacing: '0.08em', color: '#fff', opacity: tg, transform: `translateY(${(1 - tg) * 20}px)`}}>
-          AUTOMATE. <span style={{color: GOLD_SOLID}}>CONNECT.</span> GROW.
-        </div>
-        <div style={{marginTop: 70, padding: '24px 52px', borderRadius: 999, background: 'linear-gradient(160deg,#FFC23A,#FF8A00)', fontFamily: 'Int', fontWeight: 900, fontSize: 54, letterSpacing: '-0.03em', color: '#1A0E00', opacity: cta, transform: `scale(${0.85 + 0.15 * cta})`, boxShadow: '0 16px 40px rgba(255,150,30,0.35)'}}>
-          Comment “DEMO”
-        </div>
+    <AbsoluteFill style={{background: `rgba(0,0,0,${black})`}}>
+      <div style={{position: 'absolute', left: 540, top: 820, transform: `translate(-50%,-50%) scale(${2.6 - 1.6 * p})`, opacity: Math.min(1, p * 3)}}>
+        <Img src={staticFile('brand/nc-logo.png')} style={{width: 280, height: 280, filter: `blur(${(1 - p) * 14}px) brightness(${1 + glow * 1.6}) drop-shadow(0 0 ${50 * glow}px rgba(255,${Math.round(200 - 60 * warm)},${Math.round(200 - 140 * warm)},${glow}))`}} />
       </div>
+      <div style={{position: 'absolute', left: 0, width: 1080, top: 990, textAlign: 'center', fontFamily: 'Ant', fontSize: 120, letterSpacing: '0.05em', color: '#fff', opacity: nm, filter: `blur(${(1 - nm) * 8}px) drop-shadow(0 0 ${24 * glow}px rgba(255,170,60,0.7))`}}>NEURAXINE</div>
+      <div style={{position: 'absolute', left: 0, width: 1080, top: 1150, textAlign: 'center', fontFamily: 'Int', fontWeight: 700, fontSize: 40, letterSpacing: '0.04em', lineHeight: 1.3, color: '#fff'}}>
+        <div style={{opacity: l1}}>AUTOMATE. <span style={{color: ORANGE}}>CONNECT.</span></div>
+        <div style={{opacity: l2}}>GROW <span style={{color: ORANGE}}>WITH AI.</span></div>
+      </div>
+      <div style={{position: 'absolute', left: 540, top: 1330, transform: `translateX(-50%) scale(${0.85 + 0.15 * cta})`, opacity: cta, padding: '20px 46px', borderRadius: 999, background: 'linear-gradient(160deg,#FFC23A,#FF8A00)', fontFamily: 'Int', fontWeight: 900, fontSize: 46, letterSpacing: '-0.03em', color: '#1A0E00', whiteSpace: 'nowrap'}}>Comment “DEMO”</div>
     </AbsoluteFill>
   );
 };
@@ -306,29 +463,35 @@ export const Film: React.FC = () => {
   const lastFrame = Math.round(VIDEO_END * fps) - 1;
   const vf = Math.min(frame, lastFrame);
 
-  // camera: punch-in reframes per group centred on his face (like the reference's jump zooms) + a slow push
-  let gi = 0;
-  while (gi < G.length - 1 && t >= G[gi + 1].on) gi++;
-  const g = G[gi];
-  const prev = gi > 0 ? G[gi - 1].zoom : g.zoom;
-  const z0 = interpolate(t, [g.on, g.on + 0.1], [prev, g.zoom], {...clamp, easing: outQ});
-  const zoom = z0 * (1 + 0.025 * interpolate(t, [g.on, Math.min(g.off, VIDEO_END)], [0, 1], clamp));
-  const h = (heads as number[][])[Math.min(vf, heads.length - 1)] ?? [500, 540];
-  const hg = (heads as number[][])[Math.min(Math.round((g.on + 0.3) * fps), heads.length - 1)] ?? h;
-  const ox = hg[1], oy = hg[0] + 140;
-  const cam: React.CSSProperties = {transform: `scale(${zoom})`, transformOrigin: `${ox}px ${oy}px`};
+  const si = segAt(t);
+  const s = SEGS[si];
+  const z = zoomAt(s, t);
+  const zb = s.keys[0][1];
+  const [ox, oy] = originOf(s);
+  // flash cut: white pop + zoom blur on the first frames of the new shot
+  const fl = s.flash ? 1 - lin(t, s.on, s.on + 0.2, 0, 1, Easing.out(Easing.quad)) : 0;
+  const bgBlur = s.blurBg ? Math.min(lin(t, s.blurBg[0], s.blurBg[0] + 0.12), 1 - lin(t, s.blurBg[1] - 0.12, s.blurBg[1])) * 12 : 0;
+  const blurF = bgBlur + fl * 18;
+  const cam: React.CSSProperties = {transform: `scale(${z * (1 + fl * 0.12)})`, transformOrigin: `${ox}px ${oy}px`, filter: blurF > 0.3 ? `blur(${blurF}px)` : undefined};
+  // text lives in camera space: it was laid out at the segment's first zoom and follows every zoom after that
+  const textCam: React.CSSProperties = {transform: `scale(${z / zb})`, transformOrigin: `${ox}px ${oy}px`};
 
-  const grade = 'contrast(1.06) saturate(1.05) brightness(1.0)';
+  const grade = 'contrast(1.06) saturate(1.06)';
   const fg = staticFile(`clips/fg/f${String(vf).padStart(4, '0')}.webp`);
-  const video = <OffthreadVideo src={staticFile('clips/main.mp4')} muted style={{width: 1080, height: 1920, filter: grade}} />;
+  const video = <OffthreadVideo src={staticFile('clips/main_hi.mp4')} muted style={{width: 1080, height: 1920, filter: grade}} />;
+  const mine = ELS.filter((e) => e.seg === si && t >= firstAt(e) && t < (e.until ?? s.off));
+
   return (
     <AbsoluteFill style={{backgroundColor: '#000'}}>
       <style>{FONTS}</style>
       <AbsoluteFill style={cam}>{frame > lastFrame ? <Freeze frame={lastFrame}>{video}</Freeze> : video}</AbsoluteFill>
-      {G.map((gg, i) => <GroupLayer key={i} t={t} g={gg} layer="back" />)}
-      <AbsoluteFill style={cam}><Img src={fg} style={{position: 'absolute', inset: 0, width: 1080, height: 1920, filter: grade}} /></AbsoluteFill>
-      {G.map((gg, i) => <GroupLayer key={i} t={t} g={gg} layer="front" />)}
-      <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 45%, transparent 60%, rgba(0,0,0,0.3) 100%)'}} />
+      <AbsoluteFill style={textCam}>{mine.filter((e) => e.back).map((e, i) => render(t, e, i, s.off))}</AbsoluteFill>
+      <AbsoluteFill style={cam}>
+        <Img src={fg} style={{position: 'absolute', inset: 0, width: 1080, height: 1920, filter: grade}} />
+      </AbsoluteFill>
+      <AbsoluteFill style={textCam}>{mine.filter((e) => !e.back).map((e, i) => render(t, e, 100 + i, s.off))}</AbsoluteFill>
+      <AbsoluteFill style={{backgroundColor: '#fff', opacity: fl * 0.85}} />
+      <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 45%, transparent 60%, rgba(0,0,0,0.28) 100%)'}} />
       <EndCard t={t} />
       <Audio src={staticFile('audio/voice.wav')} />
       <Audio src={staticFile('audio/score.wav')} volume={0.5} />
