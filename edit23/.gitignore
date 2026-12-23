@@ -4,3 +4,5 @@ out/
 public/audio/
 public/clips/
 work/
+# final render is >100 MB (GitHub limit); delivered directly
+renders/*.mp4
