@@ -11,7 +11,9 @@ import {AbsoluteFill, Audio, Easing, interpolate, OffthreadVideo, spring, static
 export const FRAMES = 260;
 const FPS = 30;
 const W = 1920, H = 1080;
-const INK = '#14161c', MUTED = '#6b7080', BLUE = '#2f62ff', BLUE2 = '#5b8cff', ORANGE = '#ff6a3d', GREEN = '#1fbf75', BG = '#f5f3ee';
+// Minimal palette: Claude ivory / ink / clay orange, plus a muted sage for 'done' and a warm sand for quiet surfaces.
+const INK = '#141413', MUTED = '#73726c', CLAY = '#d97757', CLAY2 = '#e8a48a', SAGE = '#788c5d', SAND = '#e8e6dc', BG = '#faf9f5';
+const BLUE = CLAY, BLUE2 = CLAY2, ORANGE = CLAY, GREEN = SAGE;
 const CUTS = [70, 144, 180, 210];
 
 const fontCss = `
@@ -50,7 +52,7 @@ const Person: React.FC<{f: number; cx: number; h: number; top: number; enter: nu
 const Halo: React.FC<{f: number; cx: number; cy: number; r: number; enter: number; color?: string}> = ({f, cx, cy, r, enter, color = BLUE}) => {
   const p = sp(f, enter, 18);
   return <div style={{position: 'absolute', left: cx - r, top: cy - r, width: r * 2, height: r * 2, borderRadius: '50%', transform: `scale(${p})`,
-    background: `radial-gradient(circle at 35% 30%, ${BLUE2}, ${color} 70%)`, boxShadow: '0 40px 90px rgba(47,98,255,0.35)'}} />;
+    background: `radial-gradient(circle at 35% 30%, ${BLUE2}, ${color} 70%)`, boxShadow: '0 40px 90px rgba(217,119,87,0.28)'}} />;
 };
 
 const Word: React.FC<{f: number; at: number; children: React.ReactNode; size: number; color?: string; italic?: boolean; weight?: number; style?: React.CSSProperties}> = ({f, at, children, size, color = INK, italic, weight = 800, style}) => {
@@ -59,7 +61,7 @@ const Word: React.FC<{f: number; at: number; children: React.ReactNode; size: nu
     lineHeight: 1.02, opacity: Math.min(1, p * 1.5), transform: `translateY(${(1 - p) * size * 0.5}px)`, marginRight: size * 0.24, ...style}}>{children}</span>;
 };
 
-const Marker: React.FC<{f: number; at: number; children: React.ReactNode; color?: string}> = ({f, at, children, color = 'rgba(47,98,255,0.18)'}) => {
+const Marker: React.FC<{f: number; at: number; children: React.ReactNode; color?: string}> = ({f, at, children, color = 'rgba(217,119,87,0.22)'}) => {
   const p = ease(f, at, at + 10);
   return <span style={{position: 'relative', display: 'inline-block'}}>
     <span style={{position: 'absolute', left: -8, right: -8, bottom: '8%', height: '42%', background: color, borderRadius: 8, transform: `scaleX(${p})`, transformOrigin: 'left'}} />
@@ -88,7 +90,7 @@ const Icon: React.FC<{k: string; s: number; c: string}> = ({k, s, c}) => {
   return <svg width={s} height={s} viewBox="0 0 24 24">{d[k]}</svg>;
 };
 
-const TASKS: [string, string, string][] = [['Client calls', 'phone', ORANGE], ['Editing', 'cut', BLUE], ['Posting', 'send', '#9b5cff'], ['Replies', 'chat', GREEN], ['Reports', 'chart', '#e0a100'], ['Meetings', 'cal', '#ff4d8d']];
+const TASKS: [string, string, string][] = [['Client calls', 'phone', INK], ['Editing', 'cut', INK], ['Posting', 'send', INK], ['Replies', 'chat', INK], ['Reports', 'chart', INK], ['Meetings', 'cal', INK]];
 const TaskChip: React.FC<{label: string; icon: string; color: string; done?: number}> = ({label, icon, color, done = 0}) => (
   <div style={{display: 'flex', alignItems: 'center', gap: 16, padding: '16px 26px 16px 16px', background: '#fff', borderRadius: 20, boxShadow: shadow, whiteSpace: 'nowrap'}}>
     <div style={{width: 52, height: 52, borderRadius: 14, background: done > 0.5 ? GREEN : color + '1f', display: 'grid', placeItems: 'center'}}>
@@ -116,8 +118,8 @@ const S1: React.FC<{f: number}> = ({f}) => {
       {f >= 30 && (
         <div style={{position: 'absolute', left: 1010, top: 175, opacity: Math.min(1, c * 1.4), transform: `translateY(${(1 - c) * 80}px) rotate(${(1 - c) * 3}deg)`}}>
           <div style={{fontFamily: 'Pop', fontWeight: 700, fontSize: 36, color: MUTED, marginBottom: 18}}>I wanted to make <span style={{color: INK}}>this video</span></div>
-          <Card x={0} y={70} w={720} h={405} style={{position: 'relative', left: 0, top: 0, background: 'linear-gradient(135deg,#1b2030,#2b3550)'}}>
-            <div style={{position: 'absolute', inset: 0, background: 'radial-gradient(circle at 70% 30%, rgba(91,140,255,0.45), transparent 60%)'}} />
+          <Card x={0} y={70} w={720} h={405} style={{position: 'relative', left: 0, top: 0, background: 'linear-gradient(135deg,#141413,#2a2924)'}}>
+            <div style={{position: 'absolute', inset: 0, background: 'radial-gradient(circle at 70% 30%, rgba(217,119,87,0.35), transparent 60%)'}} />
             <div style={{position: 'absolute', left: 310, top: 150, width: 100, height: 100, borderRadius: '50%', background: '#fff', display: 'grid', placeItems: 'center', transform: `scale(${1 + 0.06 * Math.sin(f / 4)})`}}><Icon k="play" s={48} c={INK} /></div>
             <div style={{position: 'absolute', left: 28, top: 24, padding: '6px 16px', borderRadius: 10, background: ORANGE, color: '#fff', fontFamily: 'Pop', fontWeight: 800, fontSize: 24, letterSpacing: 1}}>DRAFT</div>
             <div style={{position: 'absolute', left: 28, right: 28, bottom: 30, height: 10, borderRadius: 5, background: 'rgba(255,255,255,0.18)'}}>
@@ -130,7 +132,7 @@ const S1: React.FC<{f: number}> = ({f}) => {
               <div style={{fontFamily: 'Pop', fontWeight: 800, fontSize: 40, color: INK, marginTop: 14}}>{f < 40 ? MONTHS[0] : MONTHS[m]}</div>
             </div>
             <div style={{fontFamily: 'Pop', fontWeight: 800, fontSize: 64, color: INK, letterSpacing: -2, opacity: ease(f, 40, 48)}}>
-              for a <Marker f={f} at={46} color="rgba(255,106,61,0.25)">long time</Marker>
+              for a <Marker f={f} at={46} color="rgba(217,119,87,0.22)">long time</Marker>
             </div>
           </div>
         </div>
@@ -150,7 +152,7 @@ const S2: React.FC<{f: number}> = ({f}) => {
   const pos: [number, number][] = [[260, 200], [1660, 190], [230, 540], [1690, 520], [330, 930], [1590, 920]];
   return (
     <AbsoluteFill style={{transform: `translate(${shake}px, ${shake * 0.4}px)`}}>
-      <Canvas tint="rgba(255,106,61,0.04)" />
+      <Canvas tint="rgba(217,119,87,0.04)" />
       {TASKS.map(([label, icon, color], i) => {
         const p = sp(f, 74 + i * 5, 12);
         const [x, y] = pos[i];
@@ -161,7 +163,7 @@ const S2: React.FC<{f: number}> = ({f}) => {
       })}
       <div style={{position: 'absolute', left: 960 - 230, top: 470 - 230, width: 460, height: 460, borderRadius: '50%', background: '#fff', boxShadow: '0 30px 80px rgba(20,22,28,0.16)', transform: `scale(${clock})`}}>
         <svg width={460} height={460} viewBox="-230 -230 460 460">
-          <circle r={200} fill="none" stroke="#eceae4" strokeWidth={14} />
+          <circle r={200} fill="none" stroke="#e8e6dc" strokeWidth={14} />
           <circle r={200} fill="none" stroke={ORANGE} strokeWidth={14} strokeLinecap="round" strokeDasharray={`${2 * Math.PI * 200 * ease(f, 72, 140)} 9999`} transform="rotate(-90)" />
           {Array.from({length: 12}).map((_, i) => <line key={i} x1={0} y1={-170} x2={0} y2={i % 3 ? -158 : -148} stroke={INK} strokeWidth={i % 3 ? 4 : 7} strokeLinecap="round" transform={`rotate(${i * 30})`} />)}
           <line x1={0} y1={18} x2={0} y2={-105} stroke={INK} strokeWidth={12} strokeLinecap="round" transform={`rotate(${ang / 12})`} />
@@ -175,7 +177,7 @@ const S2: React.FC<{f: number}> = ({f}) => {
       </div>
       {f >= 101 && (
         <div style={{position: 'absolute', left: 960, top: 470, transform: `translate(-50%,-50%) rotate(-9deg) scale(${2.2 - 1.2 * stamp})`, opacity: Math.min(1, stamp * 2)}}>
-          <div style={{border: `10px solid ${ORANGE}`, borderRadius: 24, padding: '6px 34px', background: 'rgba(255,255,255,0.92)', fontFamily: 'Pop', fontWeight: 800, fontSize: 130, color: ORANGE, letterSpacing: 2, boxShadow: '0 20px 60px rgba(255,106,61,0.35)'}}>NO TIME</div>
+          <div style={{border: `10px solid ${ORANGE}`, borderRadius: 24, padding: '6px 34px', background: 'rgba(255,255,255,0.92)', fontFamily: 'Pop', fontWeight: 800, fontSize: 130, color: ORANGE, letterSpacing: 2, boxShadow: '0 20px 60px rgba(217,119,87,0.3)'}}>NO TIME</div>
         </div>
       )}
     </AbsoluteFill>
@@ -190,7 +192,7 @@ const S3: React.FC<{f: number}> = ({f}) => {
   const dot = ((f - 160) % 24) / 24;
   return (
     <AbsoluteFill>
-      <Canvas tint="rgba(47,98,255,0.03)" />
+      <Canvas tint="rgba(232,230,220,0.35)" />
       <Halo f={f} cx={1430} cy={560} r={330} enter={144} />
       <Person f={f} cx={1430} h={1260} top={150} enter={144} />
       <div style={{position: 'absolute', left: 120, top: 200}}>
@@ -222,13 +224,13 @@ const S4: React.FC<{f: number}> = ({f}) => {
   const panel = sp(f, 180, 15);
   return (
     <AbsoluteFill>
-      <Canvas tint={`rgba(31,191,117,${0.05 * on})`} />
+      <Canvas tint={`rgba(120,140,93,${0.05 * on})`} />
       <div style={{position: 'absolute', left: 200, top: 300, transform: `scale(${panel})`, transformOrigin: 'left center'}}>
         <div style={{fontFamily: 'Pop', fontWeight: 700, fontSize: 46, color: MUTED, marginBottom: 26}}>Automation</div>
-        <div style={{width: 380, height: 190, borderRadius: 95, background: on > 0.5 ? GREEN : '#d9d6cf', boxShadow: `inset 0 6px 16px rgba(0,0,0,0.12), 0 20px 60px rgba(31,191,117,${0.4 * on})`, position: 'relative'}}>
+        <div style={{width: 380, height: 190, borderRadius: 95, background: on > 0.5 ? GREEN : SAND, boxShadow: `inset 0 6px 16px rgba(0,0,0,0.12), 0 20px 60px rgba(120,140,93,${0.4 * on})`, position: 'relative'}}>
           <div style={{position: 'absolute', top: 15, left: 15 + 190 * on, width: 160, height: 160, borderRadius: '50%', background: '#fff', boxShadow: '0 8px 20px rgba(0,0,0,0.18)'}} />
         </div>
-        <div style={{fontFamily: 'Pop', fontWeight: 800, fontSize: 150, color: on > 0.5 ? GREEN : '#c8c4bb', letterSpacing: -4, marginTop: 20}}>{on > 0.5 ? 'ON' : 'OFF'}</div>
+        <div style={{fontFamily: 'Pop', fontWeight: 800, fontSize: 150, color: on > 0.5 ? GREEN : '#c9c6ba', letterSpacing: -4, marginTop: 20}}>{on > 0.5 ? 'ON' : 'OFF'}</div>
       </div>
       <div style={{position: 'absolute', left: 1000, top: 170, display: 'flex', flexDirection: 'column', gap: 22}}>
         {TASKS.map(([label, icon, color], i) => {
@@ -251,12 +253,12 @@ const S5: React.FC<{f: number}> = ({f}) => {
   const inset = 70 + (1 - vf) * 60;
   return (
     <AbsoluteFill>
-      <Canvas tint="rgba(47,98,255,0.03)" />
+      <Canvas tint="rgba(232,230,220,0.35)" />
       <Halo f={f} cx={960} cy={600} r={380} enter={208} />
       <Person f={f} cx={960} h={1380} top={110} enter={208} />
       {corner(0, inset, inset)}{corner(90, W - inset - 90, inset)}{corner(270, inset, H - inset - 90)}{corner(180, W - inset - 90, H - inset - 90)}
       <div style={{position: 'absolute', left: inset + 40, top: inset + 30, display: 'flex', alignItems: 'center', gap: 14, opacity: vf, padding: '8px 18px', borderRadius: 12, background: 'rgba(20,22,28,0.55)'}}>
-        <div style={{width: 22, height: 22, borderRadius: '50%', background: '#ff3b3b', opacity: Math.floor(f / 12) % 2 ? 0.35 : 1}} />
+        <div style={{width: 22, height: 22, borderRadius: '50%', background: '#d97757', opacity: Math.floor(f / 12) % 2 ? 0.35 : 1}} />
         <span style={{fontFamily: 'Pop', fontWeight: 800, fontSize: 30, color: '#fff', letterSpacing: 2}}>REC</span>
       </div>
       <div style={{position: 'absolute', right: inset + 40, top: inset + 30, opacity: vf, padding: '8px 18px', borderRadius: 12, background: 'rgba(20,22,28,0.55)', fontFamily: 'Pop', fontWeight: 700, fontSize: 28, color: '#fff', letterSpacing: 1}}>
@@ -281,7 +283,7 @@ const Wipe: React.FC<{f: number}> = ({f}) => {
     const x = -W * 1.4 + p * W * 2.8;
     return <div key={c} style={{position: 'absolute', top: -200, left: x, width: W * 1.1, height: H + 400, transform: 'skewX(-14deg)'}}>
       <div style={{position: 'absolute', inset: 0, background: BLUE}} />
-      <div style={{position: 'absolute', top: 0, bottom: 0, left: -70, width: 70, background: ORANGE}} />
+      <div style={{position: 'absolute', top: 0, bottom: 0, left: -70, width: 70, background: INK}} />
     </div>;
   })}</>;
 };
