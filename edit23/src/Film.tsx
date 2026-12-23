@@ -620,16 +620,16 @@ const S_cta: React.FC<{t: number}> = ({t}) => {
   const typed = 'Which work will you automate?';
   const n = Math.floor(typed.length * ease(t, 304.8, 306.6));
   return <>
-    <Abs x={110} y={300} w={620}>
+    <Abs x={70} y={300} w={520}>
       <In t={t} at={304.2} dy={60}><Card style={{padding: 30, boxShadow: shadowHi}}>
         <div style={{display: 'flex', alignItems: 'center', gap: 14}}><Tile k="comment" s={60} tone="clay" /><Txt size={28} color={INK} weight={800}>Comments</Txt></div>
         <div style={{marginTop: 20, padding: '18px 22px', borderRadius: 18, background: SAND}}><Txt size={30} color={INK} weight={700}>{typed.slice(0, n)}<span style={{color: CLAY, opacity: Math.floor(t * 3) % 2}}>|</span></Txt></div>
         <Sheen t={t} at={306.8} />
       </Card></In>
       <div style={{height: 24}} />
-      <In t={t} at={307.8}><Txt size={32} color={INK} weight={800}>I read every comment. <span style={{color: CLAY}}>Not my AI.</span></Txt></In>
+      <In t={t} at={307.8}><Txt size={32} color={INK} weight={800}>I read every comment.<br /><span style={{color: CLAY}}>Not my AI.</span></Txt></In>
     </Abs>
-    <Abs x={1190} y={360} w={620}>
+    <Abs x={1350} y={360} w={500}>
       <In t={t} at={310.2} dx={60}><Card dark style={{padding: 32}}>
         <Tile k="video" s={70} tone="clay" />
         <Txt size={34} color={BG} weight={800} style={{marginTop: 18}}>Want a deep-dive on one model?</Txt>
@@ -706,12 +706,13 @@ const Backdrop: React.FC<{t: number}> = ({t}) => (
 );
 
 const Person: React.FC<{t: number}> = ({t}) => {
-  const {cx, v, sc} = personState(t);
+  const {cx, v, sc, i} = personState(t);
   if (v <= 0.001) return null;
+  const hs = SCENES[i].lay === 'C' ? 0.84 : 1;
   const breathe = 1 + 0.012 * Math.sin(t * 0.35);
   return <>
     <div style={{position: 'absolute', left: cx - 400, top: 230, width: 800, height: 800, borderRadius: '50%', opacity: v,
-      background: `radial-gradient(circle at 35% 30%, ${CLAY2}, ${CLAY} 72%)`, transform: `scale(${(0.7 + 0.3 * v) * breathe})`, boxShadow: '0 50px 120px rgba(217,119,87,0.30)'}} />
+      background: `radial-gradient(circle at 35% 30%, ${CLAY2}, ${CLAY} 72%)`, transform: `scale(${(0.7 + 0.3 * v) * breathe * hs})`, boxShadow: '0 50px 120px rgba(217,119,87,0.30)'}} />
     <div style={{position: 'absolute', left: cx - PW * 0.5, top: PTOP + (1 - v) * 60, width: PW, height: PH, opacity: Math.min(1, v * 1.5), transform: `scale(${sc * breathe})`, transformOrigin: '50% 45%'}}>
       <OffthreadVideo src={staticFile('clips/person.webm')} transparent muted style={{width: PW, height: PH, filter: 'drop-shadow(0 30px 40px rgba(20,20,19,0.20))'}} />
     </div>
