@@ -7,78 +7,203 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Cap,Inter,70,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,5,3,2,80,80,470,1
+Style: Cap,Inter Black,78,&H00FFFFFF,&H00FFFFFF,&H00000000,&H78000000,0,0,0,0,100,100,1,0,1,7,4,2,70,70,470,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 
-Dialogue: 0,0:00:00.62,0:00:01.17,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}Real estate
-Dialogue: 0,0:00:01.18,0:00:01.89,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}business owners
-Dialogue: 0,0:00:01.90,0:00:02.69,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}stay attention
-Dialogue: 0,0:00:02.70,0:00:03.35,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}Agar aap apne
-Dialogue: 0,0:00:03.36,0:00:04.17,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}business ko leke
-Dialogue: 0,0:00:04.18,0:00:04.57,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}serious ho
-Dialogue: 0,0:00:04.58,0:00:05.11,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}toh ye video
-Dialogue: 0,0:00:05.12,0:00:06.23,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}last tak zaroor dekhna
-Dialogue: 0,0:00:06.24,0:00:06.85,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}Humne ye poora
-Dialogue: 0,0:00:06.86,0:00:07.31,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}flow banaya
-Dialogue: 0,0:00:07.32,0:00:07.71,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}poora funnel
-Dialogue: 0,0:00:07.72,0:00:08.31,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}banaya, real estate
-Dialogue: 0,0:00:08.32,0:00:09.59,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}business ke liye
-Dialogue: 0,0:00:09.60,0:00:10.35,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}Sabse pehle aapko
-Dialogue: 0,0:00:10.36,0:00:10.71,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}kya karna hai?
-Dialogue: 0,0:00:10.72,0:00:11.25,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}Click to WhatsApp
-Dialogue: 0,0:00:11.26,0:00:12.08,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}ad run karni hai
-Dialogue: 0,0:00:12.30,0:00:12.65,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}Aapki leads
-Dialogue: 0,0:00:12.66,0:00:13.05,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}WhatsApp pe
-Dialogue: 0,0:00:13.06,0:00:13.93,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}aayengi, jisko ye
-Dialogue: 0,0:00:13.94,0:00:15.17,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}AI handle karega
-Dialogue: 0,0:00:15.18,0:00:16.11,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}NeuraChat ke features
-Dialogue: 0,0:00:16.12,0:00:16.73,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}automatically
-Dialogue: 0,0:00:16.74,0:00:17.33,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}broadcast bhejega
-Dialogue: 0,0:00:17.34,0:00:17.65,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}appointment book
-Dialogue: 0,0:00:17.66,0:00:18.81,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}karega, matlab aapki
-Dialogue: 0,0:00:18.82,0:00:20.39,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}site visit book
-Dialogue: 0,0:00:20.40,0:00:20.77,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}kar dega
-Dialogue: 0,0:00:20.78,0:00:21.21,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}follow-ups bhejega
-Dialogue: 0,0:00:21.22,0:00:22.27,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}reminders bhejega
-Dialogue: 0,0:00:22.28,0:00:22.79,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}payment bhi collect
-Dialogue: 0,0:00:22.80,0:00:23.33,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}kar lega aur
-Dialogue: 0,0:00:23.34,0:00:24.57,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}data bhi save
-Dialogue: 0,0:00:24.58,0:00:25.29,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}kar lega
-Dialogue: 0,0:00:25.30,0:00:25.75,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}Jo bhi aapke
-Dialogue: 0,0:00:25.76,0:00:26.29,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}customer ka data
-Dialogue: 0,0:00:26.30,0:00:26.93,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}ek proper system
-Dialogue: 0,0:00:26.94,0:00:27.49,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}mein save ho
-Dialogue: 0,0:00:27.50,0:00:29.03,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}jayega, aur jab tak
-Dialogue: 0,0:00:29.04,0:00:29.37,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}site visit book
-Dialogue: 0,0:00:29.38,0:00:30.97,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}nahi hoti
-Dialogue: 0,0:00:30.98,0:00:31.33,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}customer pay nahi
-Dialogue: 0,0:00:31.34,0:00:31.45,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}karta, tab tak
-Dialogue: 0,0:00:31.46,0:00:32.45,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}automated follow-up
-Dialogue: 0,0:00:32.46,0:00:33.87,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}messages bhejta
-Dialogue: 0,0:00:33.88,0:00:34.35,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}jayega, aur ye
-Dialogue: 0,0:00:34.36,0:00:34.89,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}aapke leads ko
-Dialogue: 0,0:00:34.90,0:00:35.81,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}bhi qualify kar dega
-Dialogue: 0,0:00:35.82,0:00:36.31,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}Isse aapko pata
-Dialogue: 0,0:00:36.32,0:00:36.99,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}chalega kisko zyada
-Dialogue: 0,0:00:37.00,0:00:37.63,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}importance deni hai
-Dialogue: 0,0:00:37.64,0:00:38.95,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}aur kisko nahi
-Dialogue: 0,0:00:38.96,0:00:39.35,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}Aur aapka client
-Dialogue: 0,0:00:39.36,0:00:39.89,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}close ho jayega
-Dialogue: 0,0:00:39.90,0:00:40.31,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}kyunki real estate
-Dialogue: 0,0:00:40.32,0:00:40.99,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}mein game leads
-Dialogue: 0,0:00:41.00,0:00:42.39,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}ka nahi hai
-Dialogue: 0,0:00:42.40,0:00:43.93,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}follow-ups ka hai
-Dialogue: 0,0:00:43.94,0:00:44.59,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}Toh agar aapko
-Dialogue: 0,0:00:44.60,0:00:45.09,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}ye poora system
-Dialogue: 0,0:00:45.10,0:00:45.87,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}poora funnel
-Dialogue: 0,0:00:45.88,0:00:46.83,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}aapke real estate
-Dialogue: 0,0:00:46.84,0:00:47.53,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}business ke liye
-Dialogue: 0,0:00:47.54,0:00:48.35,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}banana hai
-Dialogue: 0,0:00:48.36,0:00:49.15,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}toh mujhe abhi
-Dialogue: 0,0:00:49.16,0:00:49.79,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}neeche diye gaye
-Dialogue: 0,0:00:49.80,0:00:51.11,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}number pe WhatsApp kijiye
-Dialogue: 0,0:00:51.12,0:00:51.73,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}ya aap directly
-Dialogue: 0,0:00:51.74,0:00:52.35,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}Instagram pe DM
-Dialogue: 0,0:00:52.36,0:00:53.38,Cap,,0,0,0,,{\fscx92\fscy92\t(0,90,\fscx100\fscy100)}bhi kar sakte ho
+Dialogue: 0,0:00:00.62,0:00:00.76,Cap,,0,0,0,,{\fscx88\fscy88\t(0,100,\fscx100\fscy100)}{\c&H0000D4FF&}REAL{\c&HFFFFFF&} ESTATE
+Dialogue: 0,0:00:00.76,0:00:01.18,Cap,,0,0,0,,REAL {\c&H0000D4FF&}ESTATE{\c&HFFFFFF&}
+Dialogue: 0,0:00:01.18,0:00:01.62,Cap,,0,0,0,,{\fscx88\fscy88\t(0,100,\fscx100\fscy100)}{\c&H0000D4FF&}BUSINESS{\c&HFFFFFF&} OWNERS
+Dialogue: 0,0:00:01.62,0:00:01.90,Cap,,0,0,0,,BUSINESS {\c&H0000D4FF&}OWNERS{\c&HFFFFFF&}
+Dialogue: 0,0:00:01.90,0:00:02.04,Cap,,0,0,0,,{\fscx88\fscy88\t(0,100,\fscx100\fscy100)}{\c&H0000D4FF&}STAY{\c&HFFFFFF&} ATTENTION
+Dialogue: 0,0:00:02.04,0:00:02.70,Cap,,0,0,0,,STAY {\c&H0000D4FF&}ATTENTION{\c&HFFFFFF&}
+Dialogue: 0,0:00:02.70,0:00:02.96,Cap,,0,0,0,,{\fscx88\fscy88\t(0,100,\fscx100\fscy100)}{\c&H0000D4FF&}AGAR{\c&HFFFFFF&} AAP APNE
+Dialogue: 0,0:00:02.96,0:00:03.10,Cap,,0,0,0,,AGAR {\c&H0000D4FF&}AAP{\c&HFFFFFF&} APNE
+Dialogue: 0,0:00:03.10,0:00:03.36,Cap,,0,0,0,,AGAR AAP {\c&H0000D4FF&}APNE{\c&HFFFFFF&}
+Dialogue: 0,0:00:03.36,0:00:03.78,Cap,,0,0,0,,{\fscx88\fscy88\t(0,100,\fscx100\fscy100)}{\c&H0000D4FF&}BUSINESS{\c&HFFFFFF&} KO LEKE
+Dialogue: 0,0:00:03.78,0:00:03.90,Cap,,0,0,0,,BUSINESS {\c&H0000D4FF&}KO{\c&HFFFFFF&} LEKE
+Dialogue: 0,0:00:03.90,0:00:04.17,Cap,,0,0,0,,BUSINESS KO {\c&H0000D4FF&}LEKE{\c&HFFFFFF&}
+Dialogue: 0,0:00:04.18,0:00:04.44,Cap,,0,0,0,,{\fscx88\fscy88\t(0,100,\fscx100\fscy100)}{\c&H0000D4FF&}SERIOUS{\c&HFFFFFF&} HO
+Dialogue: 0,0:00:04.44,0:00:04.58,Cap,,0,0,0,,SERIOUS {\c&H0000D4FF&}HO{\c&HFFFFFF&}
+Dialogue: 0,0:00:04.58,0:00:04.72,Cap,,0,0,0,,{\fscx88\fscy88\t(0,100,\fscx100\fscy100)}{\c&H0000D4FF&}TOH{\c&HFFFFFF&} YE VIDEO
+Dialogue: 0,0:00:04.72,0:00:04.86,Cap,,0,0,0,,TOH {\c&H0000D4FF&}YE{\c&HFFFFFF&} VIDEO
+Dialogue: 0,0:00:04.86,0:00:05.12,Cap,,0,0,0,,TOH YE {\c&H0000D4FF&}VIDEO{\c&HFFFFFF&}
+Dialogue: 0,0:00:05.12,0:00:05.25,Cap,,0,0,0,,{\fscx88\fscy88\t(0,100,\fscx100\fscy100)}{\c&H0000D4FF&}LAST{\c&HFFFFFF&} TAK ZAROOR DEKHNA
+Dialogue: 0,0:00:05.26,0:00:05.40,Cap,,0,0,0,,LAST {\c&H0000D4FF&}TAK{\c&HFFFFFF&} ZAROOR DEKHNA
+Dialogue: 0,0:00:05.40,0:00:05.66,Cap,,0,0,0,,LAST TAK {\c&H0000D4FF&}ZAROOR{\c&HFFFFFF&} DEKHNA
+Dialogue: 0,0:00:05.66,0:00:06.24,Cap,,0,0,0,,LAST TAK ZAROOR {\c&H0000D4FF&}DEKHNA{\c&HFFFFFF&}
+Dialogue: 0,0:00:06.24,0:00:06.44,Cap,,0,0,0,,{\fscx88\fscy88\t(0,100,\fscx100\fscy100)}{\c&H0000D4FF&}HUMNE{\c&HFFFFFF&} YE POORA
+Dialogue: 0,0:00:06.44,0:00:06.54,Cap,,0,0,0,,HUMNE {\c&H0000D4FF&}YE{\c&HFFFFFF&} POORA
+Dialogue: 0,0:00:06.54,0:00:06.86,Cap,,0,0,0,,HUMNE YE {\c&H0000D4FF&}POORA{\c&HFFFFFF&}
+Dialogue: 0,0:00:06.86,0:00:07.12,Cap,,0,0,0,,{\fscx88\fscy88\t(0,100,\fscx100\fscy100)}{\c&H0000D4FF&}FLOW{\c&HFFFFFF&} BANAYA
+Dialogue: 0,0:00:07.12,0:00:07.32,Cap,,0,0,0,,FLOW {\c&H0000D4FF&}BANAYA{\c&HFFFFFF&}
+Dialogue: 0,0:00:07.32,0:00:07.52,Cap,,0,0,0,,{\fscx88\fscy88\t(0,100,\fscx100\fscy100)}{\c&H0000D4FF&}POORA{\c&HFFFFFF&} FUNNEL
+Dialogue: 0,0:00:07.52,0:00:07.72,Cap,,0,0,0,,POORA {\c&H0000D4FF&}FUNNEL{\c&HFFFFFF&}
+Dialogue: 0,0:00:07.72,0:00:07.92,Cap,,0,0,0,,{\fscx88\fscy88\t(0,100,\fscx100\fscy100)}{\c&H0000D4FF&}BANAYA,{\c&HFFFFFF&} REAL ESTATE
+Dialogue: 0,0:00:07.92,0:00:08.01,Cap,,0,0,0,,BANAYA, {\c&H0000D4FF&}REAL{\c&HFFFFFF&} ESTATE
+Dialogue: 0,0:00:08.02,0:00:08.31,Cap,,0,0,0,,BANAYA, REAL {\c&H0000D4FF&}ESTATE{\c&HFFFFFF&}
+Dialogue: 0,0:00:08.32,0:00:08.62,Cap,,0,0,0,,{\fscx88\fscy88\t(0,100,\fscx100\fscy100)}{\c&H0000D4FF&}BUSINESS{\c&HFFFFFF&} KE LIYE
+Dialogue: 0,0:00:08.62,0:00:09.09,Cap,,0,0,0,,BUSINESS {\c&H0000D4FF&}KE{\c&HFFFFFF&} LIYE
+Dialogue: 0,0:00:09.10,0:00:09.59,Cap,,0,0,0,,BUSINESS KE {\c&H0000D4FF&}LIYE{\c&HFFFFFF&}
+Dialogue: 0,0:00:09.60,0:00:09.87,Cap,,0,0,0,,{\fscx88\fscy88\t(0,100,\fscx100\fscy100)}{\c&H0000D4FF&}SABSE{\c&HFFFFFF&} PEHLE AAPKO
+Dialogue: 0,0:00:09.88,0:00:10.05,Cap,,0,0,0,,SABSE {\c&H0000D4FF&}PEHLE{\c&HFFFFFF&} AAPKO
+Dialogue: 0,0:00:10.06,0:00:10.35,Cap,,0,0,0,,SABSE PEHLE {\c&H0000D4FF&}AAPKO{\c&HFFFFFF&}
+Dialogue: 0,0:00:10.36,0:00:10.43,Cap,,0,0,0,,{\fscx88\fscy88\t(0,100,\fscx100\fscy100)}{\c&H0000D4FF&}KYA{\c&HFFFFFF&} KARNA HAI?
+Dialogue: 0,0:00:10.44,0:00:10.61,Cap,,0,0,0,,KYA {\c&H0000D4FF&}KARNA{\c&HFFFFFF&} HAI?
+Dialogue: 0,0:00:10.62,0:00:10.71,Cap,,0,0,0,,KYA KARNA {\c&H0000D4FF&}HAI?{\c&HFFFFFF&}
+Dialogue: 0,0:00:10.72,0:00:10.79,Cap,,0,0,0,,{\fscx88\fscy88\t(0,100,\fscx100\fscy100)}{\c&H0000D4FF&}CLICK{\c&HFFFFFF&} TO WHATSAPP
+Dialogue: 0,0:00:10.80,0:00:11.09,Cap,,0,0,0,,CLICK {\c&H0000D4FF&}TO{\c&HFFFFFF&} WHATSAPP
+Dialogue: 0,0:00:11.10,0:00:11.25,Cap,,0,0,0,,CLICK TO {\c&H0000D4FF&}WHATSAPP{\c&HFFFFFF&}
+Dialogue: 0,0:00:11.26,0:00:11.35,Cap,,0,0,0,,{\fscx88\fscy88\t(0,100,\fscx100\fscy100)}{\c&H0000D4FF&}AD{\c&HFFFFFF&} RUN KARNI HAI
+Dialogue: 0,0:00:11.36,0:00:11.43,Cap,,0,0,0,,AD {\c&H0000D4FF&}RUN{\c&HFFFFFF&} KARNI HAI
+Dialogue: 0,0:00:11.44,0:00:11.73,Cap,,0,0,0,,AD RUN {\c&H0000D4FF&}KARNI{\c&HFFFFFF&} HAI
+Dialogue: 0,0:00:11.74,0:00:12.08,Cap,,0,0,0,,AD RUN KARNI {\c&H0000D4FF&}HAI{\c&HFFFFFF&}
+Dialogue: 0,0:00:12.30,0:00:12.57,Cap,,0,0,0,,{\fscx88\fscy88\t(0,100,\fscx100\fscy100)}{\c&H0000D4FF&}AAPKI{\c&HFFFFFF&} LEADS
+Dialogue: 0,0:00:12.58,0:00:12.65,Cap,,0,0,0,,AAPKI {\c&H0000D4FF&}LEADS{\c&HFFFFFF&}
+Dialogue: 0,0:00:12.66,0:00:12.97,Cap,,0,0,0,,{\fscx88\fscy88\t(0,100,\fscx100\fscy100)}{\c&H0000D4FF&}WHATSAPP{\c&HFFFFFF&} PE
+Dialogue: 0,0:00:12.98,0:00:13.05,Cap,,0,0,0,,WHATSAPP {\c&H0000D4FF&}PE{\c&HFFFFFF&}
+Dialogue: 0,0:00:13.06,0:00:13.21,Cap,,0,0,0,,{\fscx88\fscy88\t(0,100,\fscx100\fscy100)}{\c&H0000D4FF&}AAYENGI,{\c&HFFFFFF&} JISKO YE
+Dialogue: 0,0:00:13.22,0:00:13.86,Cap,,0,0,0,,AAYENGI, {\c&H0000D4FF&}JISKO{\c&HFFFFFF&} YE
+Dialogue: 0,0:00:13.86,0:00:13.94,Cap,,0,0,0,,AAYENGI, JISKO {\c&H0000D4FF&}YE{\c&HFFFFFF&}
+Dialogue: 0,0:00:13.94,0:00:14.02,Cap,,0,0,0,,{\fscx88\fscy88\t(0,100,\fscx100\fscy100)}{\c&H0000D4FF&}AI{\c&HFFFFFF&} HANDLE KAREGA
+Dialogue: 0,0:00:14.02,0:00:14.33,Cap,,0,0,0,,AI {\c&H0000D4FF&}HANDLE{\c&HFFFFFF&} KAREGA
+Dialogue: 0,0:00:14.34,0:00:15.17,Cap,,0,0,0,,AI HANDLE {\c&H0000D4FF&}KAREGA{\c&HFFFFFF&}
+Dialogue: 0,0:00:15.18,0:00:15.41,Cap,,0,0,0,,{\fscx88\fscy88\t(0,100,\fscx100\fscy100)}{\c&H0000D4FF&}NEURACHAT{\c&HFFFFFF&} KE FEATURES
+Dialogue: 0,0:00:15.42,0:00:15.73,Cap,,0,0,0,,NEURACHAT {\c&H0000D4FF&}KE{\c&HFFFFFF&} FEATURES
+Dialogue: 0,0:00:15.74,0:00:16.12,Cap,,0,0,0,,NEURACHAT KE {\c&H0000D4FF&}FEATURES{\c&HFFFFFF&}
+Dialogue: 0,0:00:16.12,0:00:16.73,Cap,,0,0,0,,{\fscx88\fscy88\t(0,100,\fscx100\fscy100)}{\c&H0000D4FF&}AUTOMATICALLY{\c&HFFFFFF&}
+Dialogue: 0,0:00:16.74,0:00:16.89,Cap,,0,0,0,,{\fscx88\fscy88\t(0,100,\fscx100\fscy100)}{\c&H0000D4FF&}BROADCAST{\c&HFFFFFF&} BHEJEGA
+Dialogue: 0,0:00:16.90,0:00:17.34,Cap,,0,0,0,,BROADCAST {\c&H0000D4FF&}BHEJEGA{\c&HFFFFFF&}
+Dialogue: 0,0:00:17.34,0:00:17.57,Cap,,0,0,0,,{\fscx88\fscy88\t(0,100,\fscx100\fscy100)}{\c&H0000D4FF&}APPOINTMENT{\c&HFFFFFF&} BOOK
+Dialogue: 0,0:00:17.58,0:00:17.66,Cap,,0,0,0,,APPOINTMENT {\c&H0000D4FF&}BOOK{\c&HFFFFFF&}
+Dialogue: 0,0:00:17.66,0:00:18.18,Cap,,0,0,0,,{\fscx88\fscy88\t(0,100,\fscx100\fscy100)}{\c&H0000D4FF&}KAREGA,{\c&HFFFFFF&} MATLAB AAPKI
+Dialogue: 0,0:00:18.18,0:00:18.34,Cap,,0,0,0,,KAREGA, {\c&H0000D4FF&}MATLAB{\c&HFFFFFF&} AAPKI
+Dialogue: 0,0:00:18.34,0:00:18.82,Cap,,0,0,0,,KAREGA, MATLAB {\c&H0000D4FF&}AAPKI{\c&HFFFFFF&}
+Dialogue: 0,0:00:18.82,0:00:19.68,Cap,,0,0,0,,{\fscx88\fscy88\t(0,100,\fscx100\fscy100)}{\c&H0000D4FF&}SITE{\c&HFFFFFF&} VISIT BOOK
+Dialogue: 0,0:00:19.68,0:00:20.32,Cap,,0,0,0,,SITE {\c&H0000D4FF&}VISIT{\c&HFFFFFF&} BOOK
+Dialogue: 0,0:00:20.32,0:00:20.39,Cap,,0,0,0,,SITE VISIT {\c&H0000D4FF&}BOOK{\c&HFFFFFF&}
+Dialogue: 0,0:00:20.40,0:00:20.46,Cap,,0,0,0,,{\fscx88\fscy88\t(0,100,\fscx100\fscy100)}{\c&H0000D4FF&}KAR{\c&HFFFFFF&} DEGA
+Dialogue: 0,0:00:20.46,0:00:20.78,Cap,,0,0,0,,KAR {\c&H0000D4FF&}DEGA{\c&HFFFFFF&}
+Dialogue: 0,0:00:20.78,0:00:21.00,Cap,,0,0,0,,{\fscx88\fscy88\t(0,100,\fscx100\fscy100)}{\c&H0000D4FF&}FOLLOW-UPS{\c&HFFFFFF&} BHEJEGA
+Dialogue: 0,0:00:21.00,0:00:21.21,Cap,,0,0,0,,FOLLOW-UPS {\c&H0000D4FF&}BHEJEGA{\c&HFFFFFF&}
+Dialogue: 0,0:00:21.22,0:00:21.44,Cap,,0,0,0,,{\fscx88\fscy88\t(0,100,\fscx100\fscy100)}{\c&H0000D4FF&}REMINDERS{\c&HFFFFFF&} BHEJEGA
+Dialogue: 0,0:00:21.44,0:00:22.28,Cap,,0,0,0,,REMINDERS {\c&H0000D4FF&}BHEJEGA{\c&HFFFFFF&}
+Dialogue: 0,0:00:22.28,0:00:22.48,Cap,,0,0,0,,{\fscx88\fscy88\t(0,100,\fscx100\fscy100)}{\c&H0000D4FF&}PAYMENT{\c&HFFFFFF&} BHI COLLECT
+Dialogue: 0,0:00:22.48,0:00:22.58,Cap,,0,0,0,,PAYMENT {\c&H0000D4FF&}BHI{\c&HFFFFFF&} COLLECT
+Dialogue: 0,0:00:22.58,0:00:22.80,Cap,,0,0,0,,PAYMENT BHI {\c&H0000D4FF&}COLLECT{\c&HFFFFFF&}
+Dialogue: 0,0:00:22.80,0:00:23.02,Cap,,0,0,0,,{\fscx88\fscy88\t(0,100,\fscx100\fscy100)}{\c&H0000D4FF&}KAR{\c&HFFFFFF&} LEGA AUR
+Dialogue: 0,0:00:23.02,0:00:23.24,Cap,,0,0,0,,KAR {\c&H0000D4FF&}LEGA{\c&HFFFFFF&} AUR
+Dialogue: 0,0:00:23.24,0:00:23.34,Cap,,0,0,0,,KAR LEGA {\c&H0000D4FF&}AUR{\c&HFFFFFF&}
+Dialogue: 0,0:00:23.34,0:00:24.04,Cap,,0,0,0,,{\fscx88\fscy88\t(0,100,\fscx100\fscy100)}{\c&H0000D4FF&}DATA{\c&HFFFFFF&} BHI SAVE
+Dialogue: 0,0:00:24.04,0:00:24.14,Cap,,0,0,0,,DATA {\c&H0000D4FF&}BHI{\c&HFFFFFF&} SAVE
+Dialogue: 0,0:00:24.14,0:00:24.58,Cap,,0,0,0,,DATA BHI {\c&H0000D4FF&}SAVE{\c&HFFFFFF&}
+Dialogue: 0,0:00:24.58,0:00:24.68,Cap,,0,0,0,,{\fscx88\fscy88\t(0,100,\fscx100\fscy100)}{\c&H0000D4FF&}KAR{\c&HFFFFFF&} LEGA
+Dialogue: 0,0:00:24.68,0:00:25.30,Cap,,0,0,0,,KAR {\c&H0000D4FF&}LEGA{\c&HFFFFFF&}
+Dialogue: 0,0:00:25.30,0:00:25.38,Cap,,0,0,0,,{\fscx88\fscy88\t(0,100,\fscx100\fscy100)}{\c&H0000D4FF&}JO{\c&HFFFFFF&} BHI AAPKE
+Dialogue: 0,0:00:25.38,0:00:25.46,Cap,,0,0,0,,JO {\c&H0000D4FF&}BHI{\c&HFFFFFF&} AAPKE
+Dialogue: 0,0:00:25.46,0:00:25.76,Cap,,0,0,0,,JO BHI {\c&H0000D4FF&}AAPKE{\c&HFFFFFF&}
+Dialogue: 0,0:00:25.76,0:00:26.04,Cap,,0,0,0,,{\fscx88\fscy88\t(0,100,\fscx100\fscy100)}{\c&H0000D4FF&}CUSTOMER{\c&HFFFFFF&} KA DATA
+Dialogue: 0,0:00:26.04,0:00:26.12,Cap,,0,0,0,,CUSTOMER {\c&H0000D4FF&}KA{\c&HFFFFFF&} DATA
+Dialogue: 0,0:00:26.12,0:00:26.30,Cap,,0,0,0,,CUSTOMER KA {\c&H0000D4FF&}DATA{\c&HFFFFFF&}
+Dialogue: 0,0:00:26.30,0:00:26.40,Cap,,0,0,0,,{\fscx88\fscy88\t(0,100,\fscx100\fscy100)}{\c&H0000D4FF&}EK{\c&HFFFFFF&} PROPER SYSTEM
+Dialogue: 0,0:00:26.40,0:00:26.56,Cap,,0,0,0,,EK {\c&H0000D4FF&}PROPER{\c&HFFFFFF&} SYSTEM
+Dialogue: 0,0:00:26.56,0:00:26.94,Cap,,0,0,0,,EK PROPER {\c&H0000D4FF&}SYSTEM{\c&HFFFFFF&}
+Dialogue: 0,0:00:26.94,0:00:27.04,Cap,,0,0,0,,{\fscx88\fscy88\t(0,100,\fscx100\fscy100)}{\c&H0000D4FF&}MEIN{\c&HFFFFFF&} SAVE HO
+Dialogue: 0,0:00:27.04,0:00:27.42,Cap,,0,0,0,,MEIN {\c&H0000D4FF&}SAVE{\c&HFFFFFF&} HO
+Dialogue: 0,0:00:27.42,0:00:27.50,Cap,,0,0,0,,MEIN SAVE {\c&H0000D4FF&}HO{\c&HFFFFFF&}
+Dialogue: 0,0:00:27.50,0:00:27.96,Cap,,0,0,0,,{\fscx88\fscy88\t(0,100,\fscx100\fscy100)}{\c&H0000D4FF&}JAYEGA,{\c&HFFFFFF&} AUR JAB TAK
+Dialogue: 0,0:00:27.96,0:00:28.06,Cap,,0,0,0,,JAYEGA, {\c&H0000D4FF&}AUR{\c&HFFFFFF&} JAB TAK
+Dialogue: 0,0:00:28.06,0:00:28.62,Cap,,0,0,0,,JAYEGA, AUR {\c&H0000D4FF&}JAB{\c&HFFFFFF&} TAK
+Dialogue: 0,0:00:28.62,0:00:29.04,Cap,,0,0,0,,JAYEGA, AUR JAB {\c&H0000D4FF&}TAK{\c&HFFFFFF&}
+Dialogue: 0,0:00:29.04,0:00:29.07,Cap,,0,0,0,,{\fscx88\fscy88\t(0,100,\fscx100\fscy100)}{\c&H0000D4FF&}SITE{\c&HFFFFFF&} VISIT BOOK
+Dialogue: 0,0:00:29.08,0:00:29.34,Cap,,0,0,0,,SITE {\c&H0000D4FF&}VISIT{\c&HFFFFFF&} BOOK
+Dialogue: 0,0:00:29.34,0:00:29.38,Cap,,0,0,0,,SITE VISIT {\c&H0000D4FF&}BOOK{\c&HFFFFFF&}
+Dialogue: 0,0:00:29.38,0:00:30.50,Cap,,0,0,0,,{\fscx88\fscy88\t(0,100,\fscx100\fscy100)}{\c&H0000D4FF&}NAHI{\c&HFFFFFF&} HOTI
+Dialogue: 0,0:00:30.50,0:00:30.98,Cap,,0,0,0,,NAHI {\c&H0000D4FF&}HOTI{\c&HFFFFFF&}
+Dialogue: 0,0:00:30.98,0:00:31.25,Cap,,0,0,0,,{\fscx88\fscy88\t(0,100,\fscx100\fscy100)}{\c&H0000D4FF&}CUSTOMER{\c&HFFFFFF&} PAY NAHI
+Dialogue: 0,0:00:31.26,0:00:31.30,Cap,,0,0,0,,CUSTOMER {\c&H0000D4FF&}PAY{\c&HFFFFFF&} NAHI
+Dialogue: 0,0:00:31.30,0:00:31.34,Cap,,0,0,0,,CUSTOMER PAY {\c&H0000D4FF&}NAHI{\c&HFFFFFF&}
+Dialogue: 0,0:00:31.34,0:00:31.39,Cap,,0,0,0,,{\fscx88\fscy88\t(0,100,\fscx100\fscy100)}{\c&H0000D4FF&}KARTA,{\c&HFFFFFF&} TAB TAK
+Dialogue: 0,0:00:31.40,0:00:31.43,Cap,,0,0,0,,KARTA, {\c&H0000D4FF&}TAB{\c&HFFFFFF&} TAK
+Dialogue: 0,0:00:31.44,0:00:31.46,Cap,,0,0,0,,KARTA, TAB {\c&H0000D4FF&}TAK{\c&HFFFFFF&}
+Dialogue: 0,0:00:31.46,0:00:31.70,Cap,,0,0,0,,{\fscx88\fscy88\t(0,100,\fscx100\fscy100)}{\c&H0000D4FF&}AUTOMATED{\c&HFFFFFF&} FOLLOW-UP
+Dialogue: 0,0:00:31.70,0:00:32.45,Cap,,0,0,0,,AUTOMATED {\c&H0000D4FF&}FOLLOW-UP{\c&HFFFFFF&}
+Dialogue: 0,0:00:32.46,0:00:33.38,Cap,,0,0,0,,{\fscx88\fscy88\t(0,100,\fscx100\fscy100)}{\c&H0000D4FF&}MESSAGES{\c&HFFFFFF&} BHEJTA
+Dialogue: 0,0:00:33.38,0:00:33.88,Cap,,0,0,0,,MESSAGES {\c&H0000D4FF&}BHEJTA{\c&HFFFFFF&}
+Dialogue: 0,0:00:33.88,0:00:34.05,Cap,,0,0,0,,{\fscx88\fscy88\t(0,100,\fscx100\fscy100)}{\c&H0000D4FF&}JAYEGA,{\c&HFFFFFF&} AUR YE
+Dialogue: 0,0:00:34.06,0:00:34.27,Cap,,0,0,0,,JAYEGA, {\c&H0000D4FF&}AUR{\c&HFFFFFF&} YE
+Dialogue: 0,0:00:34.28,0:00:34.35,Cap,,0,0,0,,JAYEGA, AUR {\c&H0000D4FF&}YE{\c&HFFFFFF&}
+Dialogue: 0,0:00:34.36,0:00:34.71,Cap,,0,0,0,,{\fscx88\fscy88\t(0,100,\fscx100\fscy100)}{\c&H0000D4FF&}AAPKE{\c&HFFFFFF&} LEADS KO
+Dialogue: 0,0:00:34.72,0:00:34.79,Cap,,0,0,0,,AAPKE {\c&H0000D4FF&}LEADS{\c&HFFFFFF&} KO
+Dialogue: 0,0:00:34.80,0:00:34.89,Cap,,0,0,0,,AAPKE LEADS {\c&H0000D4FF&}KO{\c&HFFFFFF&}
+Dialogue: 0,0:00:34.90,0:00:34.99,Cap,,0,0,0,,{\fscx88\fscy88\t(0,100,\fscx100\fscy100)}{\c&H0000D4FF&}BHI{\c&HFFFFFF&} QUALIFY KAR DEGA
+Dialogue: 0,0:00:35.00,0:00:35.27,Cap,,0,0,0,,BHI {\c&H0000D4FF&}QUALIFY{\c&HFFFFFF&} KAR DEGA
+Dialogue: 0,0:00:35.28,0:00:35.35,Cap,,0,0,0,,BHI QUALIFY {\c&H0000D4FF&}KAR{\c&HFFFFFF&} DEGA
+Dialogue: 0,0:00:35.36,0:00:35.81,Cap,,0,0,0,,BHI QUALIFY KAR {\c&H0000D4FF&}DEGA{\c&HFFFFFF&}
+Dialogue: 0,0:00:35.82,0:00:36.05,Cap,,0,0,0,,{\fscx88\fscy88\t(0,100,\fscx100\fscy100)}{\c&H0000D4FF&}ISSE{\c&HFFFFFF&} AAPKO PATA
+Dialogue: 0,0:00:36.06,0:00:36.17,Cap,,0,0,0,,ISSE {\c&H0000D4FF&}AAPKO{\c&HFFFFFF&} PATA
+Dialogue: 0,0:00:36.18,0:00:36.31,Cap,,0,0,0,,ISSE AAPKO {\c&H0000D4FF&}PATA{\c&HFFFFFF&}
+Dialogue: 0,0:00:36.32,0:00:36.49,Cap,,0,0,0,,{\fscx88\fscy88\t(0,100,\fscx100\fscy100)}{\c&H0000D4FF&}CHALEGA{\c&HFFFFFF&} KISKO ZYADA
+Dialogue: 0,0:00:36.50,0:00:36.63,Cap,,0,0,0,,CHALEGA {\c&H0000D4FF&}KISKO{\c&HFFFFFF&} ZYADA
+Dialogue: 0,0:00:36.64,0:00:36.99,Cap,,0,0,0,,CHALEGA KISKO {\c&H0000D4FF&}ZYADA{\c&HFFFFFF&}
+Dialogue: 0,0:00:37.00,0:00:37.25,Cap,,0,0,0,,{\fscx88\fscy88\t(0,100,\fscx100\fscy100)}{\c&H0000D4FF&}IMPORTANCE{\c&HFFFFFF&} DENI HAI
+Dialogue: 0,0:00:37.26,0:00:37.55,Cap,,0,0,0,,IMPORTANCE {\c&H0000D4FF&}DENI{\c&HFFFFFF&} HAI
+Dialogue: 0,0:00:37.56,0:00:37.63,Cap,,0,0,0,,IMPORTANCE DENI {\c&H0000D4FF&}HAI{\c&HFFFFFF&}
+Dialogue: 0,0:00:37.64,0:00:37.69,Cap,,0,0,0,,{\fscx88\fscy88\t(0,100,\fscx100\fscy100)}{\c&H0000D4FF&}AUR{\c&HFFFFFF&} KISKO NAHI
+Dialogue: 0,0:00:37.70,0:00:37.97,Cap,,0,0,0,,AUR {\c&H0000D4FF&}KISKO{\c&HFFFFFF&} NAHI
+Dialogue: 0,0:00:37.98,0:00:38.95,Cap,,0,0,0,,AUR KISKO {\c&H0000D4FF&}NAHI{\c&HFFFFFF&}
+Dialogue: 0,0:00:38.96,0:00:39.01,Cap,,0,0,0,,{\fscx88\fscy88\t(0,100,\fscx100\fscy100)}{\c&H0000D4FF&}AUR{\c&HFFFFFF&} AAPKA CLIENT
+Dialogue: 0,0:00:39.02,0:00:39.15,Cap,,0,0,0,,AUR {\c&H0000D4FF&}AAPKA{\c&HFFFFFF&} CLIENT
+Dialogue: 0,0:00:39.16,0:00:39.35,Cap,,0,0,0,,AUR AAPKA {\c&H0000D4FF&}CLIENT{\c&HFFFFFF&}
+Dialogue: 0,0:00:39.36,0:00:39.49,Cap,,0,0,0,,{\fscx88\fscy88\t(0,100,\fscx100\fscy100)}{\c&H0000D4FF&}CLOSE{\c&HFFFFFF&} HO JAYEGA
+Dialogue: 0,0:00:39.50,0:00:39.55,Cap,,0,0,0,,CLOSE {\c&H0000D4FF&}HO{\c&HFFFFFF&} JAYEGA
+Dialogue: 0,0:00:39.56,0:00:39.89,Cap,,0,0,0,,CLOSE HO {\c&H0000D4FF&}JAYEGA{\c&HFFFFFF&}
+Dialogue: 0,0:00:39.90,0:00:40.03,Cap,,0,0,0,,{\fscx88\fscy88\t(0,100,\fscx100\fscy100)}{\c&H0000D4FF&}KYUNKI{\c&HFFFFFF&} REAL ESTATE
+Dialogue: 0,0:00:40.04,0:00:40.09,Cap,,0,0,0,,KYUNKI {\c&H0000D4FF&}REAL{\c&HFFFFFF&} ESTATE
+Dialogue: 0,0:00:40.10,0:00:40.31,Cap,,0,0,0,,KYUNKI REAL {\c&H0000D4FF&}ESTATE{\c&HFFFFFF&}
+Dialogue: 0,0:00:40.32,0:00:40.39,Cap,,0,0,0,,{\fscx88\fscy88\t(0,100,\fscx100\fscy100)}{\c&H0000D4FF&}MEIN{\c&HFFFFFF&} GAME LEADS
+Dialogue: 0,0:00:40.40,0:00:40.93,Cap,,0,0,0,,MEIN {\c&H0000D4FF&}GAME{\c&HFFFFFF&} LEADS
+Dialogue: 0,0:00:40.94,0:00:40.99,Cap,,0,0,0,,MEIN GAME {\c&H0000D4FF&}LEADS{\c&HFFFFFF&}
+Dialogue: 0,0:00:41.00,0:00:41.35,Cap,,0,0,0,,{\fscx88\fscy88\t(0,100,\fscx100\fscy100)}{\c&H0000D4FF&}KA{\c&HFFFFFF&} NAHI HAI
+Dialogue: 0,0:00:41.36,0:00:41.99,Cap,,0,0,0,,KA {\c&H0000D4FF&}NAHI{\c&HFFFFFF&} HAI
+Dialogue: 0,0:00:42.00,0:00:42.39,Cap,,0,0,0,,KA NAHI {\c&H0000D4FF&}HAI{\c&HFFFFFF&}
+Dialogue: 0,0:00:42.40,0:00:43.73,Cap,,0,0,0,,{\fscx88\fscy88\t(0,100,\fscx100\fscy100)}{\c&H0000D4FF&}FOLLOW-UPS{\c&HFFFFFF&} KA HAI
+Dialogue: 0,0:00:43.74,0:00:43.83,Cap,,0,0,0,,FOLLOW-UPS {\c&H0000D4FF&}KA{\c&HFFFFFF&} HAI
+Dialogue: 0,0:00:43.84,0:00:43.93,Cap,,0,0,0,,FOLLOW-UPS KA {\c&H0000D4FF&}HAI{\c&HFFFFFF&}
+Dialogue: 0,0:00:43.94,0:00:44.03,Cap,,0,0,0,,{\fscx88\fscy88\t(0,100,\fscx100\fscy100)}{\c&H0000D4FF&}TOH{\c&HFFFFFF&} AGAR AAPKO
+Dialogue: 0,0:00:44.04,0:00:44.23,Cap,,0,0,0,,TOH {\c&H0000D4FF&}AGAR{\c&HFFFFFF&} AAPKO
+Dialogue: 0,0:00:44.24,0:00:44.59,Cap,,0,0,0,,TOH AGAR {\c&H0000D4FF&}AAPKO{\c&HFFFFFF&}
+Dialogue: 0,0:00:44.60,0:00:44.69,Cap,,0,0,0,,{\fscx88\fscy88\t(0,100,\fscx100\fscy100)}{\c&H0000D4FF&}YE{\c&HFFFFFF&} POORA SYSTEM
+Dialogue: 0,0:00:44.70,0:00:44.89,Cap,,0,0,0,,YE {\c&H0000D4FF&}POORA{\c&HFFFFFF&} SYSTEM
+Dialogue: 0,0:00:44.90,0:00:45.09,Cap,,0,0,0,,YE POORA {\c&H0000D4FF&}SYSTEM{\c&HFFFFFF&}
+Dialogue: 0,0:00:45.10,0:00:45.29,Cap,,0,0,0,,{\fscx88\fscy88\t(0,100,\fscx100\fscy100)}{\c&H0000D4FF&}POORA{\c&HFFFFFF&} FUNNEL
+Dialogue: 0,0:00:45.30,0:00:45.88,Cap,,0,0,0,,POORA {\c&H0000D4FF&}FUNNEL{\c&HFFFFFF&}
+Dialogue: 0,0:00:45.88,0:00:46.13,Cap,,0,0,0,,{\fscx88\fscy88\t(0,100,\fscx100\fscy100)}{\c&H0000D4FF&}AAPKE{\c&HFFFFFF&} REAL ESTATE
+Dialogue: 0,0:00:46.14,0:00:46.41,Cap,,0,0,0,,AAPKE {\c&H0000D4FF&}REAL{\c&HFFFFFF&} ESTATE
+Dialogue: 0,0:00:46.42,0:00:46.84,Cap,,0,0,0,,AAPKE REAL {\c&H0000D4FF&}ESTATE{\c&HFFFFFF&}
+Dialogue: 0,0:00:46.84,0:00:47.26,Cap,,0,0,0,,{\fscx88\fscy88\t(0,100,\fscx100\fscy100)}{\c&H0000D4FF&}BUSINESS{\c&HFFFFFF&} KE LIYE
+Dialogue: 0,0:00:47.26,0:00:47.40,Cap,,0,0,0,,BUSINESS {\c&H0000D4FF&}KE{\c&HFFFFFF&} LIYE
+Dialogue: 0,0:00:47.40,0:00:47.54,Cap,,0,0,0,,BUSINESS KE {\c&H0000D4FF&}LIYE{\c&HFFFFFF&}
+Dialogue: 0,0:00:47.54,0:00:47.95,Cap,,0,0,0,,{\fscx88\fscy88\t(0,100,\fscx100\fscy100)}{\c&H0000D4FF&}BANANA{\c&HFFFFFF&} HAI
+Dialogue: 0,0:00:47.96,0:00:48.35,Cap,,0,0,0,,BANANA {\c&H0000D4FF&}HAI{\c&HFFFFFF&}
+Dialogue: 0,0:00:48.36,0:00:48.51,Cap,,0,0,0,,{\fscx88\fscy88\t(0,100,\fscx100\fscy100)}{\c&H0000D4FF&}TOH{\c&HFFFFFF&} MUJHE ABHI
+Dialogue: 0,0:00:48.52,0:00:48.83,Cap,,0,0,0,,TOH {\c&H0000D4FF&}MUJHE{\c&HFFFFFF&} ABHI
+Dialogue: 0,0:00:48.84,0:00:49.15,Cap,,0,0,0,,TOH MUJHE {\c&H0000D4FF&}ABHI{\c&HFFFFFF&}
+Dialogue: 0,0:00:49.16,0:00:49.47,Cap,,0,0,0,,{\fscx88\fscy88\t(0,100,\fscx100\fscy100)}{\c&H0000D4FF&}NEECHE{\c&HFFFFFF&} DIYE GAYE
+Dialogue: 0,0:00:49.48,0:00:49.63,Cap,,0,0,0,,NEECHE {\c&H0000D4FF&}DIYE{\c&HFFFFFF&} GAYE
+Dialogue: 0,0:00:49.64,0:00:49.79,Cap,,0,0,0,,NEECHE DIYE {\c&H0000D4FF&}GAYE{\c&HFFFFFF&}
+Dialogue: 0,0:00:49.80,0:00:50.11,Cap,,0,0,0,,{\fscx88\fscy88\t(0,100,\fscx100\fscy100)}{\c&H0000D4FF&}NUMBER{\c&HFFFFFF&} PE WHATSAPP KIJIYE
+Dialogue: 0,0:00:50.12,0:00:50.27,Cap,,0,0,0,,NUMBER {\c&H0000D4FF&}PE{\c&HFFFFFF&} WHATSAPP KIJIYE
+Dialogue: 0,0:00:50.28,0:00:50.59,Cap,,0,0,0,,NUMBER PE {\c&H0000D4FF&}WHATSAPP{\c&HFFFFFF&} KIJIYE
+Dialogue: 0,0:00:50.60,0:00:51.11,Cap,,0,0,0,,NUMBER PE WHATSAPP {\c&H0000D4FF&}KIJIYE{\c&HFFFFFF&}
+Dialogue: 0,0:00:51.12,0:00:51.23,Cap,,0,0,0,,{\fscx88\fscy88\t(0,100,\fscx100\fscy100)}{\c&H0000D4FF&}YA{\c&HFFFFFF&} AAP DIRECTLY
+Dialogue: 0,0:00:51.24,0:00:51.35,Cap,,0,0,0,,YA {\c&H0000D4FF&}AAP{\c&HFFFFFF&} DIRECTLY
+Dialogue: 0,0:00:51.36,0:00:51.73,Cap,,0,0,0,,YA AAP {\c&H0000D4FF&}DIRECTLY{\c&HFFFFFF&}
+Dialogue: 0,0:00:51.74,0:00:52.11,Cap,,0,0,0,,{\fscx88\fscy88\t(0,100,\fscx100\fscy100)}{\c&H0000D4FF&}INSTAGRAM{\c&HFFFFFF&} PE DM
+Dialogue: 0,0:00:52.12,0:00:52.23,Cap,,0,0,0,,INSTAGRAM {\c&H0000D4FF&}PE{\c&HFFFFFF&} DM
+Dialogue: 0,0:00:52.24,0:00:52.35,Cap,,0,0,0,,INSTAGRAM PE {\c&H0000D4FF&}DM{\c&HFFFFFF&}
+Dialogue: 0,0:00:52.36,0:00:52.47,Cap,,0,0,0,,{\fscx88\fscy88\t(0,100,\fscx100\fscy100)}{\c&H0000D4FF&}BHI{\c&HFFFFFF&} KAR SAKTE HO
+Dialogue: 0,0:00:52.48,0:00:52.61,Cap,,0,0,0,,BHI {\c&H0000D4FF&}KAR{\c&HFFFFFF&} SAKTE HO
+Dialogue: 0,0:00:52.62,0:00:52.85,Cap,,0,0,0,,BHI KAR {\c&H0000D4FF&}SAKTE{\c&HFFFFFF&} HO
+Dialogue: 0,0:00:52.86,0:00:53.38,Cap,,0,0,0,,BHI KAR SAKTE {\c&H0000D4FF&}HO{\c&HFFFFFF&}

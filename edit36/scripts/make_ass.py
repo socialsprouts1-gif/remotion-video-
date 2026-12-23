@@ -63,18 +63,24 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Cap,Inter,70,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,5,3,2,80,80,%d,1
+Style: Cap,Inter Black,78,&H00FFFFFF,&H00FFFFFF,&H00000000,&H78000000,0,0,0,0,100,100,1,0,1,7,4,2,70,70,%d,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
 MARGIN = int(sys.argv[1]) if len(sys.argv) > 1 else 470
 out = [head % MARGIN]
+HL = '&H0000D4FF&'   # yellow (BGR)
 for k, g in enumerate(groups):
     st = g[0][1]
     en = groups[k + 1][0][1] if k + 1 < len(groups) and groups[k + 1][0][1] - g[-1][2] < 0.45 else g[-1][2] + 0.25
-    txt = ' '.join(x[0] for x in g).rstrip(',.')
-    # quick pop-in like standard reel captions
-    out.append('Dialogue: 0,%s,%s,Cap,,0,0,0,,{\\fscx92\\fscy92\\t(0,90,\\fscx100\\fscy100)}%s' % (ts(st), ts(en - 0.01), txt))
+    ws = [x[0].rstrip(',.').upper() if j == len(g) - 1 else x[0].upper() for j, x in enumerate(g)]
+    for j in range(len(g)):
+        t0 = st if j == 0 else g[j][1]
+        t1 = g[j + 1][1] if j + 1 < len(g) else en
+        if t1 - t0 < 0.02: continue
+        txt = ' '.join(('{\\c%s}%s{\\c&HFFFFFF&}' % (HL, w)) if i == j else w for i, w in enumerate(ws))
+        pop = '{\\fscx88\\fscy88\\t(0,100,\\fscx100\\fscy100)}' if j == 0 else ''
+        out.append('Dialogue: 0,%s,%s,Cap,,0,0,0,,%s%s' % (ts(t0), ts(t1 - 0.005), pop, txt))
 open('captions.ass', 'w', encoding='utf-8').write('\n'.join(out) + '\n')
 for g in groups: print('%.2f-%.2f  %s' % (g[0][1], g[-1][2], ' '.join(x[0] for x in g)))
