@@ -98,7 +98,7 @@ const ELS: El[] = [
   // S6 "let's make your BUSINESS communication SMARTER" — vertical small words, gold arc, big white word, gold drop + beam
   {seg: 5, k: 'type', w: [20, 22], x: 330, y: 640, size: 46, dir: 'vert'},
   {seg: 5, k: 'arc', w: [23, 23], t: ['BUSINESS'], gold: true, cx: 530, cy: 920, r: 300, a0: -145, a1: -35, size: 86, swing: 20},
-  {seg: 5, k: 'big', w: 24, t: 'communication', x: 40, y: 1330, size: 150, outAt: 10.78},
+  {seg: 5, k: 'big', w: 24, t: 'communication', x: 60, y: 1330, size: 150, outAt: 10.78},
   {seg: 5, k: 'drop', w: 25, t: 'SMARTER', x: 70, y: 230, size: 230, align: 'left', back: true},
   {seg: 5, k: 'beam', w: 25, x: 905, y: 330},
   // S7 "and I am FOUNDER of" — typed column, gold letters tumble in
@@ -346,7 +346,7 @@ const Big: React.FC<{t: number; e: Extract<El, {k: 'big'}>}> = ({t, e}) => {
   const at = W(e.w);
   const p = lin(t, at - 0.02, at + 0.3, 0, 1, Easing.out(Easing.poly(4)));
   const o = lin(t, e.outAt - 0.04, e.outAt + 0.14, 0, 1, Easing.in(Easing.cubic));
-  const size = Math.min(e.size, 1000 / emInter(e.t));
+  const size = Math.min(e.size, 840 / emInter(e.t));
   const bx = (1 - p) * 28;
   if (t > e.outAt + 0.16) return null;
   return (
