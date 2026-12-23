@@ -213,15 +213,7 @@ while t0 < VEND - 0.2:
         place(pluck([57, 60, 64, 67, 64, 60, 62, 64][b % 8], 0.18, 0.4), t0, gain=0.03, pan=-0.3, verb=0.45)
     t0 += BEAT; b += 1
 
-# ---- sound effects like the reference: only a soft whoosh on each streak transition
-for gi, g in enumerate(G):
-    on = Wt[g["s"]] - 0.06
-    nxt = G[gi + 1] if gi + 1 < len(G) else None
-    off = Wt[nxt["s"]] - 0.1 if nxt else None
-    if off is not None and g["exit"] != "none":
-        d = 1 if g["exit"] == "zoom" else -1
-        place(whoosh(0.6, 250, 5000, 0.55), off - 0.38, gain=0.22, pan=-0.4 * d, verb=0.35)
-place(bell(81, 1.0), VEND + 0.55, gain=0.08, verb=0.5)
+# (no sound effects — music bed only)
 place(pad([57, 64, 69, 72, 76], DUR - VEND, attack=0.05, release=0.8, harm=4), VEND, gain=0.08, verb=0.7)
 
 # ------------------------------------------------------------------ room + master
