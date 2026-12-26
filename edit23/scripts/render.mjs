@@ -1,4 +1,4 @@
-// Renders renders/muse-ai-employee-16x9.mp4 (voice only, loudness-normalised).
+// Renders renders/muse-ai-employee-v2-16x9.mp4 (voice only, loudness-normalised).
 import fs from 'node:fs';
 import path from 'node:path';
 import {execFileSync} from 'node:child_process';
@@ -15,7 +15,7 @@ let last = -1;
 await renderMedia({composition, serveUrl, codec: 'h264', outputLocation: raw, browserExecutable, crf: 14,
   concurrency: Number(process.env.CONCURRENCY || 4), chromiumOptions: {gl: 'swangle'},
   onProgress: ({progress}) => { const p = Math.floor(progress * 20); if (p !== last) { last = p; console.log(`${p * 5}%`); } }});
-const out = path.join(root, 'renders/muse-ai-employee-16x9.mp4');
+const out = path.join(root, 'renders/muse-ai-employee-v2-16x9.mp4');
 execFileSync('ffmpeg', ['-y', '-v', 'error', '-i', raw, '-c:v', 'libx264', '-preset', 'slow', '-crf', '18', '-pix_fmt', 'yuv420p',
   '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709',
   '-af', 'loudnorm=I=-14:TP=-1.5:LRA=7', '-ar', '48000', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', out], {stdio: 'inherit'});
