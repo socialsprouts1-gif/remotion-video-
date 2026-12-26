@@ -4,6 +4,7 @@
 // the other side), C (person centre, graphics around), G (graphics only, person slides out).
 import React from 'react';
 import {AbsoluteFill, Audio, interpolate, OffthreadVideo, staticFile, useCurrentFrame, Easing} from 'remotion';
+import * as V2 from './scenes2';
 import {BG, Bar, Bubble, CLAY, CLAY2, Card, Dots, FPS, H, Head, In, INK, Icon, Kicker, MUTED, MuseMark, PAPER, Pill, Row, SAGE, SAND, Sheen, Tile, W, ease, fontCss, shadow, shadowHi, sp} from './ui';
 
 export const FRAMES = 9450;
@@ -643,37 +644,38 @@ const S_cta: React.FC<{t: number}> = ({t}) => {
 const SCENES: Scene[] = [
   {a: 0.0, lay: 'L', ch: 'Intro', C: S_intro},
   {a: 4.1, lay: 'R', ch: 'Intro', C: S_automated},
-  {a: 8.1, lay: 'G', ch: 'Intro', C: S_tasks},
-  {a: 13.8, lay: 'L', ch: 'Intro', C: S_oneLine},
-  {a: 19.8, lay: 'G', ch: 'Intro', C: S_name},
+  {a: 8.1, lay: 'G', ch: 'Intro', C: V2.S_tasks},
+  {a: 13.8, lay: 'L', ch: 'Intro', C: V2.S_oneLine},
+  {a: 19.8, lay: 'G', ch: 'Intro', C: V2.S_name},
   {a: 21.85, lay: 'R', ch: 'Intro', C: S_agenda},
-  {a: 36.5, lay: 'G', ch: 'The problem', C: S_who},
-  {a: 42.15, lay: 'L', ch: 'The problem', C: S_grind},
-  {a: 50.3, lay: 'G', ch: 'The problem', C: S_team},
+  {a: 36.5, lay: 'G', ch: 'The problem', C: V2.S_who},
+  {a: 42.15, lay: 'L', ch: 'The problem', C: V2.S_grind},
+  {a: 50.3, lay: 'G', ch: 'The problem', C: V2.S_team},
   {a: 59.3, lay: 'C', ch: 'The problem', C: S_question},
-  {a: 63.8, lay: 'R', ch: 'What is Muse', C: S_yes},
-  {a: 68.8, lay: 'G', ch: 'What is Muse', C: S_demo},
-  {a: 80.35, lay: 'G', ch: 'What is Muse', C: S_connectors},
-  {a: 83.9, lay: 'L', ch: 'What is Muse', C: S_doesnt},
-  {a: 99.9, lay: 'G', ch: 'What is Muse', C: S_vs},
-  {a: 102.95, lay: 'C', ch: 'Real examples', C: S_examples},
-  {a: 107.0, lay: 'R', ch: 'Real examples', C: S_meeting},
-  {a: 123.1, lay: 'G', ch: 'Real examples', C: S_email},
-  {a: 133.8, lay: 'L', ch: 'Real examples', C: S_insta},
-  {a: 147.6, lay: 'G', ch: 'Real examples', C: S_food},
-  {a: 155.2, lay: 'R', ch: 'Real examples', C: S_audit},
-  {a: 166.3, lay: 'G', ch: 'Real examples', C: S_many},
-  {a: 171.8, lay: 'L', ch: 'How it really works', C: S_clear},
+  {a: 63.8, lay: 'R', ch: 'What is Muse', C: V2.S_yes},
+  {a: 68.8, lay: 'G', ch: 'What is Muse', C: V2.S_chatgpt},
+  {a: 73.9, lay: 'G', ch: 'What is Muse', C: V2.S_zomato},
+  {a: 80.35, lay: 'G', ch: 'What is Muse', C: V2.S_connectors},
+  {a: 83.9, lay: 'L', ch: 'What is Muse', C: V2.S_doesnt},
+  {a: 99.9, lay: 'G', ch: 'What is Muse', C: V2.S_vs},
+  {a: 102.95, lay: 'C', ch: 'Real examples', C: V2.S_examples},
+  {a: 107.0, lay: 'R', ch: 'Real examples', C: V2.S_meeting},
+  {a: 123.1, lay: 'G', ch: 'Real examples', C: V2.S_email},
+  {a: 133.8, lay: 'L', ch: 'Real examples', C: V2.S_insta},
+  {a: 147.6, lay: 'G', ch: 'Real examples', C: V2.S_food},
+  {a: 155.2, lay: 'R', ch: 'Real examples', C: V2.S_audit},
+  {a: 166.3, lay: 'G', ch: 'Real examples', C: V2.S_many},
+  {a: 171.8, lay: 'L', ch: 'How it really works', C: V2.S_clear},
   {a: 190.0, lay: 'G', ch: 'How it really works', C: S_outcomes},
   {a: 196.9, lay: 'R', ch: 'How to earn', C: S_results},
-  {a: 209.5, lay: 'G', ch: '3 earning models', C: S_model1},
-  {a: 226.0, lay: 'L', ch: '3 earning models', C: S_model2},
-  {a: 239.2, lay: 'G', ch: '3 earning models', C: S_model3},
+  {a: 209.5, lay: 'G', ch: '3 earning models', C: V2.S_model1},
+  {a: 226.0, lay: 'L', ch: '3 earning models', C: V2.S_model2},
+  {a: 239.2, lay: 'G', ch: '3 earning models', C: V2.S_model3},
   {a: 256.7, lay: 'C', ch: '3 earning models', C: S_sellResults},
-  {a: 264.1, lay: 'R', ch: 'Reality check', C: S_truth},
-  {a: 283.4, lay: 'G', ch: 'Reality check', C: S_patience},
-  {a: 287.7, lay: 'L', ch: 'Summary', C: S_summary},
-  {a: 304.0, lay: 'C', ch: 'Your turn', C: S_cta},
+  {a: 264.1, lay: 'R', ch: 'Reality check', C: V2.S_truth},
+  {a: 283.4, lay: 'G', ch: 'Reality check', C: V2.S_patience},
+  {a: 287.7, lay: 'L', ch: 'Summary', C: V2.S_summary},
+  {a: 304.0, lay: 'C', ch: 'Your turn', C: V2.S_cta},
 ];
 const END = FRAMES / FPS;
 
@@ -705,15 +707,17 @@ const Backdrop: React.FC<{t: number}> = ({t}) => (
   </AbsoluteFill>
 );
 
+const PUNCH = [21.55, 64.25, 67.3, 105.3, 176.9, 201.4, 259.8, 296.7, 307.8];
 const Person: React.FC<{t: number}> = ({t}) => {
   const {cx, v, sc, i} = personState(t);
   if (v <= 0.001) return null;
   const hs = SCENES[i].lay === 'C' ? 0.84 : 1;
   const breathe = 1 + 0.012 * Math.sin(t * 0.35);
+  const punch = PUNCH.reduce((z, at) => z + 0.065 * ease(t, at, at + 0.22) * (1 - ease(t, at + 2.4, at + 3.0)), 0);
   return <>
     <div style={{position: 'absolute', left: cx - 400, top: 230, width: 800, height: 800, borderRadius: '50%', opacity: v,
       background: `radial-gradient(circle at 35% 30%, ${CLAY2}, ${CLAY} 72%)`, transform: `scale(${(0.7 + 0.3 * v) * breathe * hs})`, boxShadow: '0 50px 120px rgba(217,119,87,0.30)'}} />
-    <div style={{position: 'absolute', left: cx - PW * 0.5, top: PTOP + (1 - v) * 60, width: PW, height: PH, opacity: Math.min(1, v * 1.5), transform: `scale(${sc * breathe})`, transformOrigin: '50% 45%'}}>
+    <div style={{position: 'absolute', left: cx - PW * 0.5, top: PTOP + (1 - v) * 60, width: PW, height: PH, opacity: Math.min(1, v * 1.5), transform: `scale(${sc * breathe * (1 + punch)})`, transformOrigin: '50% 28%'}}>
       <OffthreadVideo src={staticFile('clips/person.webm')} transparent muted style={{width: PW, height: PH, filter: 'drop-shadow(0 30px 40px rgba(20,20,19,0.20))'}} />
     </div>
   </>;
@@ -726,7 +730,8 @@ const Graphics: React.FC<{t: number}> = ({t}) => {
     if (t < s.a - 0.05 || t > b + 0.45) return;
     const o = 1 - ease(t, b - 0.05, b + 0.4);
     const C = s.C;
-    out.push(<AbsoluteFill key={i} style={{opacity: o, filter: o < 1 ? `blur(${(1 - o) * 10}px)` : undefined, transform: o < 1 ? `translateY(${(1 - o) * -30}px)` : undefined}}><C t={t} /></AbsoluteFill>);
+    const push = 1 + 0.025 * Math.min(1, Math.max(0, (t - s.a) / Math.max(1, b - s.a)));
+    out.push(<AbsoluteFill key={i} style={{opacity: o, filter: o < 1 ? `blur(${(1 - o) * 10}px)` : undefined, transform: `translateY(${(1 - o) * -30}px) scale(${push})`}}><C t={t} /></AbsoluteFill>);
   });
   return <>{out}</>;
 };
