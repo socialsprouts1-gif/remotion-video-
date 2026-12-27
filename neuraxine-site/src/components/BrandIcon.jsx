@@ -11,7 +11,6 @@ import {
   siInstagram,
   siMake,
   siMeta,
-  siN8n,
   siNotion,
   siRazorpay,
   siShopify,
@@ -22,7 +21,7 @@ import {
   siZoho,
 } from 'simple-icons'
 
-const icons = { siAirtable, siCalendly, siClaude, siGmail, siGooglecalendar, siGooglesheets, siHubspot, siInstagram, siMake, siMeta, siN8n, siNotion, siRazorpay, siShopify, siStripe, siSupabase, siWhatsapp, siZapier, siZoho }
+const icons = { siAirtable, siCalendly, siClaude, siGmail, siGooglecalendar, siGooglesheets, siHubspot, siInstagram, siMake, siMeta, siNotion, siRazorpay, siShopify, siStripe, siSupabase, siWhatsapp, siZapier, siZoho }
 
 export default function BrandIcon({ name, size = 20, color, title }) {
   const icon = icons[name]

@@ -111,7 +111,7 @@ export default function Journey() {
               transition={{ duration: 0.6, ease }}
             >
               <span className="journey__no">
-                <span className="journey__icon"><BrandIcon name={step.icon} size={18} color={step.icon === 'siN8n' || step.icon === 'siClaude' ? '#fff' : undefined} /></span>
+                <span className="journey__icon"><BrandIcon name={step.icon} size={18} color={step.step.icon === 'siClaude' ? '#fff' : undefined} /></span>
                 Step {index + 1} of {journey.length} · {step.label}
               </span>
               <h3 className="h3">{step.title}</h3>

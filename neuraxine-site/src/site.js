@@ -111,7 +111,7 @@ export const process = [
 
 // [label, simple-icons export name]
 export const stack = [
-  ['WhatsApp', 'siWhatsapp'], ['n8n', 'siN8n'], ['Claude', 'siClaude'], ['Google Sheets', 'siGooglesheets'],
+  ['WhatsApp', 'siWhatsapp'], ['Claude', 'siClaude'], ['Google Sheets', 'siGooglesheets'],
   ['Gmail', 'siGmail'], ['Google Calendar', 'siGooglecalendar'], ['Razorpay', 'siRazorpay'], ['Shopify', 'siShopify'],
   ['HubSpot', 'siHubspot'], ['Zoho', 'siZoho'], ['Calendly', 'siCalendly'], ['Notion', 'siNotion'],
   ['Supabase', 'siSupabase'], ['Make', 'siMake'], ['Zapier', 'siZapier'], ['Airtable', 'siAirtable'],

@@ -47,7 +47,7 @@ function iconTexture(icon, label) {
     g.save()
     g.translate(128 - 48, 52)
     g.scale(4, 4)
-    g.fillStyle = icon === 'siN8n' || icon === 'siClaude' ? '#ffffff' : brandHex(icon)
+    g.fillStyle = icon === 'siClaude' ? '#ffffff' : brandHex(icon)
     g.fill(new Path2D(brandPath(icon)))
     g.restore()
     g.fillStyle = '#f2f4f2'

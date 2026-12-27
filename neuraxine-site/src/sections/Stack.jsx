@@ -23,7 +23,7 @@ export default function Stack() {
           <div key={r} className={`orbit__ring r${r}`} style={{ '--n': ring.length }}>
             {ring.map(([label, icon], i) => (
               <span key={label} className="orbit__item" style={{ '--i': i }}>
-                <span title={label}><BrandIcon name={icon} size={26} color={icon === 'siN8n' || icon === 'siClaude' || icon === 'siNotion' ? '#fff' : undefined} /></span>
+                <span title={label}><BrandIcon name={icon} size={26} color={icon === 'siClaude' || icon === 'siNotion' ? '#fff' : undefined} /></span>
               </span>
             ))}
           </div>
