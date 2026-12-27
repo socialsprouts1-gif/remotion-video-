@@ -33,7 +33,7 @@ export default function MoreServices() {
       <div className="more__head">
         <span className="eyebrow">More services</span>
         <SplitWords as="h2" className="h2" text={['Everything that repeats,', 'we automate.']} />
-        <p className="lead">The same approach, applied to calls, documents, content and sales. Each system is built around how your team already works.</p>
+        <p className="lead">The same approach, applied to workflows, documents, content, reviews, payments and sales. Each system is built around how your team already works.</p>
       </div>
       <div className="bento">
         {moreServices.map((s, n) => {

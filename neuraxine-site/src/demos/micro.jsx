@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Check, FileText, MousePointer2 } from 'lucide-react'
+import { Check, FileText, MousePointer2, Star, Send, Bell, Tag, PenLine } from 'lucide-react'
 import BrandIcon from '../components/BrandIcon'
 
 // Small looping demos for the services bento. Each one only animates while
@@ -35,9 +35,9 @@ function useLoop(ref, steps, ms, rest = 2200) {
   return i
 }
 
-// ── n8n workflow: nodes light up in order, like an execution ──
+// ── Custom workflow: nodes light up in order, like an execution ──
 const FLOW = [
-  ['siN8n', 'Form webhook', 'Rahul · 3 BHK'],
+  ['siGmail', 'Enquiry received', 'Rahul · 3 BHK'],
   ['siClaude', 'AI qualifies', 'score 86 · hot'],
   ['siGooglesheets', 'Sheet + CRM', 'row added'],
   ['siWhatsapp', 'WhatsApp sent', 'brochure + slot'],
@@ -182,4 +182,104 @@ export function WebMicro() {
   )
 }
 
-export const micro = { workflow: WorkflowMicro, chatbot: ChatbotMicro, docs: DocsMicro, content: ContentMicro, crm: CrmMicro, web: WebMicro }
+// ── Instagram comment to DM ──
+export function DmMicro() {
+  const ref = useRef(null)
+  const i = useLoop(ref, 4, 1200)
+  return (
+    <div className="micro micro-dm" ref={ref}>
+      <div className="ig-post">
+        <span className="ig-thumb"><BrandIcon name="siInstagram" size={14} color="#fff" /></span>
+        <div><b>@glowstudio</b><small>Reel · 12.4k views</small></div>
+      </div>
+      <p className="ig-comment"><b>priya.k</b> AUTOMATION</p>
+      {i >= 1 && <p className="ig-dm">Hi Priya! Here’s the price list and free offer 👇<u>glowstudio.in/offer</u></p>}
+      {i >= 2 && <p className="ig-dm">Want me to book a slot? Share your number.</p>}
+      {i >= 3 && <span className="mc-lead"><Check size={12} strokeWidth={3} /> Lead saved · replied in 4 s</span>}
+    </div>
+  )
+}
+
+// ── Google reviews ──
+const REVIEWS = [['Ananya S.', 'Super quick service, staff was lovely.'], ['Rohit M.', 'Booked on WhatsApp, zero waiting.']]
+export function ReviewsMicro() {
+  const ref = useRef(null)
+  const i = useLoop(ref, 4, 1200)
+  const rating = ['4.2', '4.4', '4.6', '4.8'][i]
+  return (
+    <div className="micro micro-reviews" ref={ref}>
+      <div className="rv-head">
+        <b>{rating}</b>
+        <span className="rv-stars">{[0, 1, 2, 3, 4].map((n) => <Star key={n} size={13} fill="currentColor" strokeWidth={0} />)}</span>
+        <small>{126 + i * 3} reviews</small>
+      </div>
+      <span className="rv-sent"><Send size={12} /> Review request sent on WhatsApp</span>
+      {REVIEWS.slice(0, Math.min(i, 2)).map(([n, t]) => (
+        <div key={n} className="rv-item"><b>{n}</b><p>{t}</p><em>Replied by AI · in your tone</em></div>
+      ))}
+    </div>
+  )
+}
+
+// ── Payment reminders ──
+const PAY = ['Invoice sent', 'Reminder sent', 'Paid']
+export function PaymentsMicro() {
+  const ref = useRef(null)
+  const i = useLoop(ref, 3, 1300)
+  return (
+    <div className="micro micro-pay" ref={ref}>
+      <div className="inv">
+        <div><small>INV-0418 · Mehta & Co.</small><b>₹12,500</b></div>
+        <span className={`inv-status s${i}`}>{i === 2 ? 'Paid' : i === 1 ? 'Overdue 2d' : 'Due Fri'}</span>
+      </div>
+      <ol className="pay-steps">
+        {PAY.map((p, n) => (
+          <li key={p} className={n <= i ? 'is-in' : ''}>
+            {n === 0 ? <Send size={12} /> : n === 1 ? <Bell size={12} /> : <Check size={12} strokeWidth={3} />}
+            {p}{n === 1 && ' · WhatsApp'}{n === 2 && ' · Razorpay'}
+          </li>
+        ))}
+      </ol>
+    </div>
+  )
+}
+
+// ── Reports ──
+const BARS = [38, 52, 46, 64, 58, 76, 88]
+export function ReportsMicro() {
+  const ref = useRef(null)
+  const i = useLoop(ref, BARS.length + 1, 260, 2600)
+  return (
+    <div className="micro micro-rep" ref={ref}>
+      <div className="kpis">
+        <div><small>Leads</small><b>{Math.round(42 + Math.min(i, 7) * 6)}</b><em>+18%</em></div>
+        <div><small>Bookings</small><b>{Math.round(18 + Math.min(i, 7) * 2.6)}</b><em>+11%</em></div>
+        <div><small>Revenue</small><b>₹{(1.2 + Math.min(i, 7) * 0.08).toFixed(2)}L</b><em>+9%</em></div>
+      </div>
+      <div className="bars">
+        {BARS.map((h, n) => <i key={n} style={{ height: n <= i ? `${h}%` : '6%' }} />)}
+      </div>
+      <span className={`rep-wa ${i >= BARS.length ? 'is-in' : ''}`}><BrandIcon name="siWhatsapp" size={13} /> Monday summary sent: “Leads up 18%, mostly from Instagram.”</span>
+    </div>
+  )
+}
+
+// ── Email inbox ──
+const MAILS = [['Priya Shah', 'Quote for 3 BHK interiors?', 'Lead'], ['Shree Traders', 'Invoice ST/0418 attached', 'Invoice'], ['Aman Gupta', 'Login not working', 'Support']]
+export function EmailMicro() {
+  const ref = useRef(null)
+  const i = useLoop(ref, MAILS.length + 1, 900)
+  return (
+    <div className="micro micro-mail" ref={ref}>
+      {MAILS.map(([f, sub, tag], n) => (
+        <div key={f} className="mail">
+          <div><b>{f}</b><small>{sub}</small></div>
+          {n < i && <span className={`mtag t${n}`}><Tag size={10} /> {tag}</span>}
+        </div>
+      ))}
+      <span className={`mail-draft ${i >= MAILS.length ? 'is-in' : ''}`}><PenLine size={12} /> 3 replies drafted · invoice filed</span>
+    </div>
+  )
+}
+
+export const micro = { dm: DmMicro, reviews: ReviewsMicro, payments: PaymentsMicro, reports: ReportsMicro, email: EmailMicro, workflow: WorkflowMicro, chatbot: ChatbotMicro, docs: DocsMicro, content: ContentMicro, crm: CrmMicro, web: WebMicro }
