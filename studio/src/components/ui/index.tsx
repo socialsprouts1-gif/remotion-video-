@@ -13,7 +13,7 @@ const variants: Record<BtnVariant, string> = {
   outline: "border border-white/10 text-ink-100 hover:border-accent/50 hover:bg-accent/5",
 };
 
-export const Button = React.forwardRef<HTMLButtonElement, React.ButtonHTMLAttributes<HTMLButtonElement> & { variant?: BtnVariant; size?: "xs" | "sm" | "md" | "lg"; loading?: boolean; icon?: React.ReactNode }>(
+export const Button = React.forwardRef<HTMLButtonElement, React.ButtonHTMLAttributes<HTMLButtonElement> & { variant?: BtnVariant; size?: "xs" | "sm" | "md" | "lg" | "xl"; loading?: boolean; icon?: React.ReactNode }>(
   ({ variant = "secondary", size = "md", loading, icon, className, children, disabled, ...rest }, ref) => (
     <button
       ref={ref}
@@ -24,6 +24,7 @@ export const Button = React.forwardRef<HTMLButtonElement, React.ButtonHTMLAttrib
         size === "sm" && "h-8 px-3 text-xs",
         size === "md" && "h-9 px-4 text-sm",
         size === "lg" && "h-11 px-6 text-sm",
+        size === "xl" && "h-14 px-6 text-base rounded-xl",
         variants[variant],
         className,
       )}

@@ -13,8 +13,8 @@ Because the worker runs Chrome + FFmpeg for minutes at a time, it **can't run on
 
 ```
 Supabase Postgres ─┐
-Supabase Storage ──┼── Railway: web service  (Docker image, default command)
-Upstash/Railway    │   Railway: worker service (same image, start command `npm run worker`)
+Supabase Storage ──┼── Railway: web service  (Docker image, LUMORA_ROLE=web)
+Upstash/Railway    │   Railway: worker service (same image, the default on Railway)
   Redis ───────────┘
 ```
 
@@ -35,10 +35,10 @@ Create a free database on **upstash.com** (copy the `rediss://…` URL), or add 
 2. In the service **Settings**:
    - **Root directory:** `studio`
    - Builder: **Dockerfile** (detected automatically)
-3. **Variables:** add every variable from the table below.
+3. **Variables:** add every variable from the table below, plus `LUMORA_ROLE=web`. Without it, a Railway service runs as the worker.
 4. **Networking → Generate Domain.** Set `APP_URL` to that `https://…up.railway.app` address.
 5. Deploy. The web service syncs the database schema on start, then serves the app.
-6. **Add the worker:** in the same project, **New → GitHub repo** (same repo, same root directory `studio`) → Settings → **Custom start command:** `npm run worker`. Give it the **same variables** (Railway's "shared variables" makes this easy). Use at least **2 vCPU / 2 GB RAM** for rendering.
+6. **Add the worker:** in the same project, **New → GitHub repo** (same repo, same root directory `studio`) No start command is needed: on Railway the image runs the worker unless `LUMORA_ROLE=web` is set. Give it the **same variables** (Railway's "shared variables" makes this easy). Use at least **2 vCPU / 2 GB RAM** for rendering.
 
 ## 4. Variables (web and worker)
 
@@ -76,12 +76,11 @@ Only for the **web** part, and only with `STORAGE_DRIVER="s3"`.
 
 On Vercel, set `DATABASE_URL` to Supabase's **Transaction pooler** string (port **6543**) with `?pgbouncer=true&connection_limit=1&sslmode=require` appended. Every serverless function opens its own connections, and the session pooler (port 5432) only allows 15 clients, so uploads fail with `EMAXCONNSESSION`. The Vercel build doesn't change the schema; run `npx prisma db push` with the session-pooler URL (port 5432) from your computer when the schema changes. The worker on Railway keeps the port-5432 URL.
 
-The worker still has to run on Railway or another Docker host. Two limits apply on Vercel:
+The worker still has to run on Railway or another Docker host: AI edits, Quick Tools and exports need it. Uploads and the editor don't:
 
-- **FFmpeg:** upload processing (probe, poster, waveform) needs FFmpeg, which Vercel functions don't include.
-- **Uploads:** chunked uploads assume a single server, because chunks are stored on local disk before assembly.
-
-Hosting the web app on Railway avoids both, so it's the recommended path.
+- **Uploads** go to storage in parts and are ready to use at once (the browser and the file header supply size, length and poster). When the worker is running it adds the waveform and exact metadata.
+- **Large files** stay in 32 MB parts, so Supabase's free-plan limit of 50 MB per file doesn't apply.
+- The sidebar shows whether the worker is running (**Engine on/off**).
 
 ## Costs (rough)
 

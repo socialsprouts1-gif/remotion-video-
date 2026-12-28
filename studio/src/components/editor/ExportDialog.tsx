@@ -6,6 +6,7 @@ import { api, formatBytes } from "@/lib/api";
 import type { ExportSettings } from "@/lib/project/schema";
 import { Badge, Button, Field, Modal, Notice, Progress, Segmented } from "@/components/ui";
 import { toast } from "@/components/ui/toast";
+import { EngineOff } from "@/components/shell/useStatus";
 import { useEditor } from "./store";
 
 export interface ExportJob { id: string; status: string; progress: number; stage: string | null; error: string | null; settings: ExportSettings; outputBytes: number | null; downloadUrl: string | null; createdAt: string; projectName?: string | null; projectId?: string }
@@ -71,9 +72,9 @@ export function ExportDialog({ open, onClose, saveNow }: { open: boolean; onClos
           <div className="text-xs text-ink-400">
             {job.settings.format.toUpperCase()} · {job.settings.resolution} · {job.settings.fps} fps {job.outputBytes ? `· ${formatBytes(job.outputBytes)}` : ""}
           </div>
-          {job.status === "QUEUED" ? <p className="text-xs text-ink-400">Waiting for a render worker. If this doesn&apos;t start, make sure <code className="text-ink-200">npm run worker</code> is running.</p> : null}
+          {job.status === "QUEUED" ? <EngineOff /> : null}
           {job.error ? <Notice tone="danger" title="Render failed">{job.error}</Notice> : null}
-          <p className="text-xs text-ink-400">Rendering runs in the background — you can keep editing or close this dialog. Progress is also in <Link href="/exports" className="text-accent-soft hover:underline">Export history</Link>.</p>
+          <p className="text-xs text-ink-400">Keep working: it&apos;s also in <Link href="/exports" className="text-accent-soft hover:underline">Exports</Link>.</p>
           <div className="flex gap-2">
             {job.downloadUrl ? (
               <a href={job.downloadUrl} className="inline-flex h-9 items-center gap-2 rounded-lg bg-accent px-4 text-sm font-medium text-white shadow-glow hover:bg-accent-soft">
@@ -129,7 +130,6 @@ export function ExportDialog({ open, onClose, saveNow }: { open: boolean; onClos
               Render
             </Button>
           </div>
-          <p className="text-[11px] text-ink-500">The export is rendered on the server from this exact project document — same composition as the preview. Free plans are limited to 1080p and include a watermark.</p>
         </div>
       )}
     </Modal>

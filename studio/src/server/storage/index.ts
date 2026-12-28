@@ -122,10 +122,95 @@ class S3Storage implements Storage {
   }
 }
 
+/**
+ * Large files are kept as fixed-size parts and read back as one object (with ranges).
+ * That makes finishing an upload instant (nothing to join) and avoids the per-file
+ * size limits some stores have (Supabase's free plan: 50 MB per file).
+ * Key format: chunked/<totalBytes>/<partSize>/<part key prefix>
+ */
+export const chunkedKey = (prefix: string, partSize: number, totalBytes: number) => `chunked/${totalBytes}/${partSize}/${prefix}`;
+export function parseChunked(key: string) {
+  const m = key.match(/^chunked\/(\d+)\/(\d+)\/(.+)$/);
+  if (!m) return null;
+  const total = Number(m[1]);
+  const partSize = Number(m[2]);
+  return { total, partSize, prefix: m[3], parts: Math.ceil(total / partSize), part: (i: number) => `${m[3]}/${i}.part` };
+}
+
+const PART_SIZE = 32 * 1024 * 1024;
+const SINGLE_FILE_LIMIT = 45 * 1024 * 1024;
+
+class ChunkedStorage implements Storage {
+  constructor(private base: Storage) {}
+  putFile(key: string, localPath: string, mime: string) {
+    return this.base.putFile(key, localPath, mime);
+  }
+  putBuffer(key: string, data: Buffer, mime: string) {
+    return this.base.putBuffer(key, data, mime);
+  }
+  async size(key: string) {
+    const c = parseChunked(key);
+    if (!c) return this.base.size(key);
+    return (await this.base.size(c.part(c.parts - 1))) === null ? null : c.total;
+  }
+  async read(key: string, range?: { start: number; end: number }) {
+    const c = parseChunked(key);
+    if (!c) return this.base.read(key, range);
+    const { base } = this;
+    const start = range?.start ?? 0;
+    const end = Math.min(range?.end ?? c.total - 1, c.total - 1);
+    return Readable.from(
+      (async function* () {
+        for (let i = Math.floor(start / c.partSize); i <= Math.floor(end / c.partSize); i++) {
+          const from = i * c.partSize;
+          const r = await base.read(c.part(i), { start: Math.max(0, start - from), end: Math.min(c.partSize - 1, end - from) });
+          for await (const b of r) yield b as Buffer;
+        }
+      })(),
+      { objectMode: false },
+    );
+  }
+  async remove(key: string) {
+    const c = parseChunked(key);
+    if (!c) return this.base.remove(key);
+    for (let i = 0; i < c.parts; i++) await this.base.remove(c.part(i));
+  }
+  async toLocalFile(key: string) {
+    if (!parseChunked(key)) return this.base.toLocalFile(key);
+    const dir = await fsp.mkdtemp(path.join(os.tmpdir(), "lumora-"));
+    const file = path.join(dir, "media");
+    await pipeline(await this.read(key), fs.createWriteStream(file));
+    return { path: file, cleanup: () => fsp.rm(dir, { recursive: true, force: true }) };
+  }
+}
+
 const g = globalThis as unknown as { storage?: Storage };
 export function storage(): Storage {
-  g.storage ??= env.storageDriver === "s3" ? new S3Storage() : new LocalStorage();
+  g.storage ??= new ChunkedStorage(env.storageDriver === "s3" ? new S3Storage() : new LocalStorage());
   return g.storage;
+}
+
+/** Store a local file of any size and return the key to read it back with. Removes the local file. */
+export async function storeFile(key: string, localPath: string, mime: string): Promise<string> {
+  const total = (await fsp.stat(localPath)).size;
+  if (env.storageDriver !== "s3" || total <= SINGLE_FILE_LIMIT) {
+    await storage().putFile(key, localPath, mime);
+    return key;
+  }
+  const ck = chunkedKey(key, PART_SIZE, total);
+  const c = parseChunked(ck)!;
+  const f = await fsp.open(localPath);
+  try {
+    for (let i = 0; i < c.parts; i++) {
+      const buf = Buffer.alloc(Math.min(PART_SIZE, total - i * PART_SIZE));
+      await f.read(buf, 0, buf.length, i * PART_SIZE);
+      await storage().putBuffer(c.part(i), buf, "application/octet-stream");
+    }
+  } finally {
+    await f.close();
+  }
+  await fsp.rm(localPath, { force: true });
+  return ck;
 }
 
 /** Turns an S3 error into a message that says which setting to check. */
@@ -135,6 +220,7 @@ export function explainStorageError(e: unknown): string | null {
     SignatureDoesNotMatch: "Storage rejected the upload: the secret key or region is wrong. Re-check S3_SECRET_ACCESS_KEY and S3_REGION.",
     InvalidAccessKeyId: "Storage rejected the upload: S3_ACCESS_KEY_ID is not recognised.",
     NoSuchBucket: "Storage bucket not found. Create a bucket with the exact name in S3_BUCKET.",
+    EntityTooLarge: "This file is bigger than your storage plan allows.",
     AccessDenied: "Storage denied access. Check the S3 access key's permissions.",
   };
   if (hints[code]) return hints[code];

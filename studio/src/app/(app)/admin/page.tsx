@@ -43,7 +43,7 @@ export default async function AdminPage() {
   const stat = (rows: { status: string; _count: number }[], s: string) => rows.find((r) => r.status === s)?._count ?? 0;
   return (
     <Page>
-      <PageHeader eyebrow="Admin" title="Platform dashboard" subtitle="Users, usage, generation analytics, queues and system health (last 30 days)." />
+      <PageHeader title="Platform dashboard" />
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {[
           ["Users", userCount.toLocaleString()],
@@ -61,7 +61,7 @@ export default async function AdminPage() {
           </div>
         ))}
       </div>
-      {rw === 0 ? <p className="mt-3 text-xs text-amber-300">No render worker is connected — exports will wait in the queue. Run <code>npm run worker</code>.</p> : null}
+      {rw === 0 ? <p className="mt-3 text-xs text-amber-300">No render worker is connected — exports will wait in the queue. Start the worker service on Railway.</p> : null}
 
       <div className="mt-8 grid gap-6 lg:grid-cols-2">
         <section className="panel p-5">

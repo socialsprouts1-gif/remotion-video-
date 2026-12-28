@@ -1,12 +1,15 @@
+import { Suspense } from "react";
 import { Page } from "@/components/shell/Page";
 import { AutoEditStudio } from "@/components/ai/AutoEditStudio";
 
-export const metadata = { title: "Auto Edit" };
+export const metadata = { title: "AI Edit" };
 
 export default function AutoEditPage() {
   return (
     <Page>
-      <AutoEditStudio />
+      <Suspense>
+        <AutoEditStudio />
+      </Suspense>
     </Page>
   );
 }

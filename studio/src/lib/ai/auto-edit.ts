@@ -110,6 +110,8 @@ export function buildEditDoc(opts: { plan: EditPlan; style: StyleProfile; source
   const videoTrack = makeTrack("video", "Edit");
   let cursor = 0;
   const transitionFrames = 8;
+  // only slow, filmic styles open from black: everything else needs a strong first frame
+  const slowOpen = style.letterbox > 0 && style.avgShotSec >= 3;
   plan.segments.forEach((s, i) => {
     const src = sources[s.source];
     const dur = Math.max(6, Math.round(lengths[i] * FPS));
@@ -128,7 +130,7 @@ export function buildEditDoc(opts: { plan: EditPlan; style: StyleProfile; source
       fit: "cover",
       fadeIn: i === 0 ? 6 : 0,
       fadeOut: i === plan.segments.length - 1 ? 12 : 0,
-      transitionIn: s.transition && i > 0 ? { type: s.transition, duration: Math.min(transitionFrames, Math.floor(dur / 3)), easing: "easeInOutCubic" } : i === 0 ? { type: "fade", duration: 8, easing: "easeOutCubic" } : null,
+      transitionIn: s.transition && i > 0 ? { type: s.transition, duration: Math.min(transitionFrames, Math.floor(dur / 3)), easing: "easeInOutCubic" } : i === 0 && slowOpen ? { type: "fade", duration: 8, easing: "easeOutCubic" } : null,
       transitionOut: i === plan.segments.length - 1 ? { type: "fade", duration: 12, easing: "easeInCubic" } : null,
     }) as Extract<Clip, { type: "video" }>;
     if (s.zoom === "punch-in") clip.keyframes = { scale: [{ id: nanoid(), frame: 0, value: 1.12, easing: "hold" }] };

@@ -1,5 +1,5 @@
-import { Readable } from "node:stream";
 import { db } from "@/server/db";
+import { streamBody } from "@/server/http";
 import { getUser } from "@/server/auth/session";
 import { storage } from "@/server/storage";
 import { outputInfo } from "@/server/render/export-math";
@@ -21,12 +21,12 @@ export async function GET(req: Request, ctx: { params: Promise<{ id: string }> }
   if (range && range[1]) {
     const start = Number(range[1]);
     const end = range[2] ? Math.min(size - 1, Number(range[2])) : size - 1;
-    return new Response(Readable.toWeb(await storage().read(j.outputKey, { start, end })) as ReadableStream, {
+    return new Response(streamBody(await storage().read(j.outputKey, { start, end })), {
       status: 206,
       headers: { "content-type": info.mime, "content-length": String(end - start + 1), "content-range": `bytes ${start}-${end}/${size}`, "accept-ranges": "bytes", "content-disposition": disposition },
     });
   }
-  return new Response(Readable.toWeb(await storage().read(j.outputKey)) as ReadableStream, {
+  return new Response(streamBody(await storage().read(j.outputKey)), {
     headers: { "content-type": info.mime, "content-length": String(size), "accept-ranges": "bytes", "content-disposition": disposition },
   });
 }

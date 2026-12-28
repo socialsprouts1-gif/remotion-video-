@@ -8,6 +8,7 @@ import { refundCredits } from "../services/credits";
 import { assetDto, ingestFile } from "../services/assets";
 import { findModel } from "./registry";
 import { runAutoEdit } from "./auto-edit-runner";
+import { runTool } from "../media/tools";
 import { GenerationInput, ProviderError, providerFetch, type ProviderOutput } from "./types";
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -43,6 +44,14 @@ export async function runAiJob(aiJobId: string) {
     } catch (e) {
       await db.aiJob.update({ where: { id: job.id }, data: { status: "FAILED", error: (e as Error).message.slice(0, 1000) } });
       await refundCredits(job.ownerId, job.costCredits, "Refund: auto edit failed", job.id);
+      return;
+    }
+  }
+  if (job.capability === "tool") {
+    try {
+      return await runTool(job.id);
+    } catch (e) {
+      await db.aiJob.updateMany({ where: { id: job.id, status: { not: "CANCELED" } }, data: { status: "FAILED", error: (e as Error).message.slice(0, 500) } });
       return;
     }
   }

@@ -67,8 +67,8 @@ export async function detectSilences(file: string, noiseDb = -35, minSec = 0.45)
   const out: { start: number; end: number }[] = [];
   let start: number | null = null;
   for (const line of err.split("\n")) {
-    const s = line.match(/silence_start: ([\d.]+)/);
-    if (s) start = Number(s[1]);
+    const s = line.match(/silence_start: (-?[\d.]+)/);
+    if (s) start = Math.max(0, Number(s[1]));
     const e = line.match(/silence_end: ([\d.]+)/);
     if (e && start !== null) {
       out.push({ start: Math.round(start * 100) / 100, end: Math.round(Number(e[1]) * 100) / 100 });

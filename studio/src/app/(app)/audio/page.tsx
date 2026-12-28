@@ -7,11 +7,7 @@ export const metadata = { title: "Audio Studio" };
 export default function AudioStudio() {
   return (
     <Page>
-      <PageHeader
-        eyebrow="Audio Studio"
-        title="Voice, music and sound"
-        subtitle="Voiceovers, music beds, sound effects and transcription. Mixing, volume automation, fades and per-track mute live in the editor timeline."
-      />
+      <PageHeader title="Voice & music" />
       <GenerationStudio
         tabs={[
           { capability: "text-to-speech", label: "Voiceover", promptLabel: "Script", placeholder: "Introducing Aurora — the scent of first light." },

@@ -92,23 +92,17 @@ export function DirectorStudio() {
 
   return (
     <div>
-      <div className="mb-8">
-        <div className="label mb-2 text-accent-soft">AI Studio · Director mode</div>
-        <h1 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">
-          <span className="text-gradient">Describe it. Direct it. Edit everything.</span>
-        </h1>
-        <p className="mt-2 max-w-2xl text-sm text-ink-300">The AI Director turns your brief into a production plan — creative direction, scene-by-scene storyboard, camera, lighting, typography and pacing — then builds an editable timeline you can refine, generate footage for, and export.</p>
+      <div className="mb-6">
+        <h1 className="font-display text-3xl font-bold">Text to video</h1>
       </div>
 
       {providers && !providers.llm.configured ? (
         <div className="mb-6">
-          <Notice tone="warning" title="Claude isn't connected — using the basic planner">
-            Without ANTHROPIC_API_KEY, plans come from a rule-based planner (no AI) that reads duration, platform and keywords from your brief. The result is clearly labelled and fully editable.
-          </Notice>
+          <Notice tone="warning" title="AI is off: using the basic planner" />
         </div>
       ) : null}
 
-      <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_340px]">
+      <div className="grid gap-6">
         <div className="panel p-5">
           <div className="mb-4">
             <Segmented
@@ -165,18 +159,6 @@ export function DirectorStudio() {
               Generate storyboard
             </Button>
           </div>
-        </div>
-
-        <div className="panel p-5 text-sm">
-          <div className="label mb-3">How it works</div>
-          <ol className="space-y-3 text-ink-300">
-            {["Brief → production plan (category, creative direction, palette, typography, music, pacing)", "Plan → editable storyboard: tweak any scene, prompt, camera or transition", "Build → timeline with scene slots, animated titles, transitions and style overlays", "Generate footage per scene with a connected video model, or drop in your own", "Refine with the editing assistant, then export"].map((s, i) => (
-              <li key={i} className="flex gap-3">
-                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent/15 text-[11px] font-semibold text-accent-soft">{i + 1}</span>
-                <span className="text-xs leading-relaxed">{s}</span>
-              </li>
-            ))}
-          </ol>
         </div>
       </div>
 

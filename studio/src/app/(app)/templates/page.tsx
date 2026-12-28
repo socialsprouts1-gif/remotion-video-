@@ -7,7 +7,7 @@ export const metadata = { title: "Templates" };
 export default function TemplatesPage() {
   return (
     <Page>
-      <PageHeader eyebrow="Template marketplace" title="Templates" subtitle="Every template is a fully editable project — replace text, media, colors, fonts and animations. Hover to preview." />
+      <PageHeader title="Templates" />
       <TemplatesBrowser />
     </Page>
   );

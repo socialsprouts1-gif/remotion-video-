@@ -8,7 +8,7 @@ export const metadata = { title: "My Projects" };
 export default function ProjectsPage() {
   return (
     <Page>
-      <PageHeader title="My Projects" subtitle="Every project is an editable document with autosave, version history and instant duplicate." actions={<NewProjectButton />} />
+      <PageHeader title="My Projects" actions={<NewProjectButton />} />
       <ProjectsGrid />
     </Page>
   );

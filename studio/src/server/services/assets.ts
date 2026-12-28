@@ -3,7 +3,8 @@ import fsp from "node:fs/promises";
 import path from "node:path";
 import type { AssetKind } from "@prisma/client";
 import { db } from "../db";
-import { storage, scratchDir } from "../storage";
+import { chunkedKey, storage, storeFile, scratchDir } from "../storage";
+import { readMp4Meta } from "../media/mp4meta";
 import { makePoster, probe, waveform } from "../media/probe";
 
 export const MAX_UPLOAD_BYTES = 4 * 1024 ** 3;
@@ -57,7 +58,7 @@ export async function ingestFile(opts: { ownerId: string; file: string; name: st
   const asset = opts.assetId
     ? await db.asset.update({ where: { id: opts.assetId }, data: { ...fields, storageKey: undefined, status: "processing" } })
     : await db.asset.create({ data: fields });
-  const key = `users/${opts.ownerId}/assets/${asset.id}${extFor(opts.name, opts.mime)}`;
+  let key = `users/${opts.ownerId}/assets/${asset.id}${extFor(opts.name, opts.mime)}`;
   let posterKey: string | null = null;
   const tmpDir = scratchDir("ingest", asset.id);
   try {
@@ -78,7 +79,7 @@ export async function ingestFile(opts: { ownerId: string; file: string; name: st
         /* waveform is optional */
       }
     }
-    await storage().putFile(key, opts.file, opts.mime);
+    key = await storeFile(key, opts.file, opts.mime);
   } finally {
     await fsp.rm(tmpDir, { recursive: true, force: true });
   }
@@ -137,10 +138,78 @@ export function ingestMode(): "inline" | "worker" {
   return process.env.VERCEL ? "worker" : "inline";
 }
 
-/** Worker side: assemble an upload and process it into the pre-created asset. */
+export interface ClientMediaInfo { durationSec?: number | null; width?: number | null; height?: number | null; poster?: string | null }
+
+type UploadRow = { id: string; ownerId: string; fileName: string; mimeType: string; totalBytes: bigint; chunkSize: number };
+
+/**
+ * Finish an upload without FFmpeg: the parts already in storage become the asset.
+ * Metadata comes from the MP4/MOV header, else from what the browser measured.
+ * Returns null when neither knows the duration (the worker then has to process it).
+ */
+export async function quickIngest(s: UploadRow, client: ClientMediaInfo = {}, assetId?: string) {
+  const kind = kindForMime(s.mimeType) ?? "OTHER";
+  const total = Number(s.totalBytes);
+  const storageKey = chunkedKey(`uploads/${s.id}`, s.chunkSize, total);
+  const head = kind === "VIDEO" || kind === "AUDIO" ? await readMp4Meta((start, end) => readRange(storageKey, start, end), total).catch(() => null) : null;
+  const durationSec = head?.durationSec ?? client.durationSec ?? null;
+  if ((kind === "VIDEO" || kind === "AUDIO") && !durationSec) return null;
+  let posterKey: string | null = null;
+  const m = client.poster?.match(/^data:image\/jpeg;base64,([A-Za-z0-9+/=]+)$/);
+  if (m) {
+    posterKey = `users/${s.ownerId}/posters/${s.id}.jpg`;
+    await storage().putBuffer(posterKey, Buffer.from(m[1], "base64"), "image/jpeg");
+  }
+  const data = {
+    ownerId: s.ownerId,
+    kind,
+    name: s.fileName.slice(0, 200),
+    mimeType: s.mimeType,
+    sizeBytes: s.totalBytes,
+    storageKey,
+    width: head?.width ?? client.width ?? null,
+    height: head?.height ?? client.height ?? null,
+    durationSec: kind === "IMAGE" ? null : durationSec,
+    fps: head?.fps ?? null,
+    hasAudio: kind === "AUDIO" ? true : kind === "VIDEO" ? (head?.hasAudio ?? true) : null,
+    ...(posterKey ? { posterKey } : {}),
+    status: "ready",
+    error: null,
+  };
+  const asset = assetId ? await db.asset.update({ where: { id: assetId }, data }) : await db.asset.create({ data });
+  await db.user.update({ where: { id: s.ownerId }, data: { storageBytes: { increment: s.totalBytes } } });
+  return asset;
+}
+
+async function readRange(key: string, start: number, end: number) {
+  const out: Buffer[] = [];
+  for await (const b of await storage().read(key, { start, end })) out.push(b as Buffer);
+  return Buffer.concat(out);
+}
+
+/** Uploads that finished but were left waiting (worker offline, queue down): make them usable now. */
+export async function recoverStuckUploads(ownerId: string) {
+  const stuck = await db.asset.findMany({ where: { ownerId, storageKey: { startsWith: "pending/" }, status: { in: ["processing", "failed"] }, createdAt: { lt: new Date(Date.now() - 60_000) } }, take: 5 });
+  let fixed = 0;
+  for (const a of stuck) {
+    const s = await db.uploadSession.findFirst({ where: { assetId: a.id } });
+    if (!s || s.receivedChunks.length < s.totalChunks) continue;
+    try {
+      if (await quickIngest(s, {}, a.id)) fixed++;
+    } catch {
+      /* parts are gone: leave it as is */
+    }
+  }
+  return fixed;
+}
+
+/** Worker side: fill in what the web server couldn't (poster, waveform, exact metadata), or do the whole job. */
 export async function processUpload(uploadId: string) {
   const s = await db.uploadSession.findUniqueOrThrow({ where: { id: uploadId } });
   if (!s.assetId) throw new Error("upload has no asset");
+  const asset = await db.asset.findUnique({ where: { id: s.assetId } });
+  if (!asset) return; // deleted meanwhile
+  if (asset.status === "ready") return enrichAsset(asset.id);
   const dir = scratchDir("uploads", uploadId);
   const assembled = path.join(dir, "assembled");
   try {
@@ -151,6 +220,32 @@ export async function processUpload(uploadId: string) {
     await db.asset.update({ where: { id: s.assetId }, data: { status: "failed", error: (e as Error).message.slice(0, 500) } });
     throw e;
   } finally {
+    await fsp.rm(dir, { recursive: true, force: true });
+  }
+}
+
+async function enrichAsset(assetId: string) {
+  const a = await db.asset.findUniqueOrThrow({ where: { id: assetId } });
+  if (a.kind !== "VIDEO" && a.kind !== "AUDIO") return;
+  const local = await storage().toLocalFile(a.storageKey);
+  const dir = scratchDir("ingest", a.id);
+  try {
+    const p = await probe(local.path);
+    let posterKey = a.posterKey;
+    if (a.kind === "VIDEO" && !posterKey) {
+      const poster = path.join(dir, "poster.jpg");
+      await makePoster(local.path, poster, Math.min(0.5, (p.durationSec ?? 1) / 2)).then(async () => {
+        posterKey = `users/${a.ownerId}/assets/${a.id}.poster.jpg`;
+        await storage().putFile(posterKey, poster, "image/jpeg");
+      }).catch(() => undefined);
+    }
+    const peaks = p.hasAudio && (p.durationSec ?? 0) < 3 * 3600 ? await waveform(local.path).catch(() => null) : null;
+    await db.asset.update({
+      where: { id: a.id },
+      data: { durationSec: p.durationSec ?? a.durationSec, width: p.width ?? a.width, height: p.height ?? a.height, fps: p.fps ?? a.fps, hasAudio: p.hasAudio, posterKey, meta: { ...((a.meta as object) ?? {}), ...(peaks ? { waveform: peaks } : {}) } },
+    });
+  } finally {
+    await local.cleanup();
     await fsp.rm(dir, { recursive: true, force: true });
   }
 }
