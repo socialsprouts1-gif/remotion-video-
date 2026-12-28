@@ -33,26 +33,26 @@ const useUid = (p: string) => React.useMemo(() => `${p}${uid++}`, []);
 // ---------------------------------------------------------------- camera segments (zoom keys are absolute zoom values)
 type Seg = {on: number; off: number; keys: [number, number][]; flash?: boolean; blurBg?: [number, number]};
 const SEGS: Seg[] = [
-  {on: 0, off: 2.6, keys: [[0, 1.0], [2.6, 1.03]], blurBg: [0.1, 1.3]},
-  {on: 2.6, off: 4.1, keys: [[2.6, 1.28], [4.1, 1.31]]},
-  {on: 4.1, off: 5.68, keys: [[4.1, 1.0], [5.68, 1.03]], flash: true},
-  {on: 5.68, off: 8.6, keys: [[5.68, 1.0], [8.6, 1.04]]},
-  {on: 8.6, off: 10.5, keys: [[8.6, 1.3], [10.5, 1.34]]},
-  {on: 10.5, off: 13.0, keys: [[10.5, 1.0], [13.0, 1.04]], flash: true},
-  {on: 13.0, off: 14.0, keys: [[13.0, 1.4], [14.0, 1.44]]},
-  {on: 14.0, off: 15.75, keys: [[14.0, 1.2], [15.75, 1.24]]},
-  {on: 15.75, off: 18.2, keys: [[15.75, 1.0], [18.2, 1.05]], flash: true},
-  {on: 18.2, off: 21.25, keys: [[18.2, 1.3], [21.25, 1.35]]},
-  {on: 21.25, off: 23.25, keys: [[21.25, 1.0], [23.25, 1.04]], flash: true},
-  {on: 23.25, off: 25.0, keys: [[23.25, 1.3], [25.0, 1.34]]},
-  {on: 25.0, off: 26.0, keys: [[25.0, 1.0], [26.0, 1.03]], flash: true},
-  {on: 26.0, off: 28.6, keys: [[26.0, 1.3], [27.2, 1.32], [27.6, 1.05], [28.6, 1.06]]},
-  {on: 28.6, off: 30.4, keys: [[28.6, 1.4], [30.4, 1.45]], flash: true},
-  {on: 30.4, off: 32.8, keys: [[30.4, 1.0], [32.8, 1.04]], flash: true},
-  {on: 32.8, off: 34.7, keys: [[32.8, 1.3], [34.7, 1.34]]},
-  {on: 34.7, off: 36.0, keys: [[34.7, 1.0], [36.0, 1.03]], flash: true},
-  {on: 36.0, off: 36.75, keys: [[36.0, 1.45], [36.75, 1.5]]},
-  {on: 36.75, off: 99, keys: [[36.75, 1.0], [40.1, 1.05]], flash: true},
+  {on: 0, off: 2.6, keys: [[0, 1.0], [1.2, 1.0], [2.6, 1.12]], blurBg: [0.1, 1.3]},
+  {on: 2.6, off: 4.1, keys: [[2.6, 1.3], [3.25, 1.4], [4.1, 1.24]]},
+  {on: 4.1, off: 5.68, keys: [[4.1, 1.0], [4.6, 1.0], [5.68, 1.18]], flash: true},
+  {on: 5.68, off: 8.6, keys: [[5.68, 1.16], [6.3, 1.0], [7.6, 1.0], [8.6, 1.13]]},
+  {on: 8.6, off: 10.5, keys: [[8.6, 1.3], [9.5, 1.42], [10.5, 1.45]]},
+  {on: 10.5, off: 13.0, keys: [[10.5, 1.0], [11.8, 1.12], [12.4, 1.02], [13.0, 1.06]], flash: true},
+  {on: 13.0, off: 14.0, keys: [[13.0, 1.4], [13.5, 1.52], [14.0, 1.5]]},
+  {on: 14.0, off: 15.75, keys: [[14.0, 1.26], [14.8, 1.06], [15.75, 1.13]]},
+  {on: 15.75, off: 18.2, keys: [[15.75, 1.0], [16.9, 1.15], [17.6, 1.15], [18.2, 1.25]], flash: true},
+  {on: 18.2, off: 21.25, keys: [[18.2, 1.36], [19.5, 1.2], [20.3, 1.2], [21.25, 1.38]]},
+  {on: 21.25, off: 23.25, keys: [[21.25, 1.0], [22.3, 1.13], [23.25, 1.02]], flash: true},
+  {on: 23.25, off: 25.0, keys: [[23.25, 1.3], [24.1, 1.42], [25.0, 1.3]]},
+  {on: 25.0, off: 26.0, keys: [[25.0, 1.0], [26.0, 1.13]], flash: true},
+  {on: 26.0, off: 28.6, keys: [[26.0, 1.3], [27.2, 1.37], [27.6, 1.04], [28.6, 1.09]]},
+  {on: 28.6, off: 30.4, keys: [[28.6, 1.45], [29.4, 1.56], [30.4, 1.42]], flash: true},
+  {on: 30.4, off: 32.8, keys: [[30.4, 1.0], [31.8, 1.18], [32.8, 1.05]], flash: true},
+  {on: 32.8, off: 34.7, keys: [[32.8, 1.3], [33.8, 1.43], [34.7, 1.3]]},
+  {on: 34.7, off: 36.0, keys: [[34.7, 1.0], [36.0, 1.16]], flash: true},
+  {on: 36.0, off: 36.75, keys: [[36.0, 1.5], [36.75, 1.6]]},
+  {on: 36.75, off: 99, keys: [[36.75, 1.0], [38.0, 1.13], [39.0, 1.13], [40.1, 1.0]], flash: true},
 ];
 const segAt = (t: number) => {
   let i = 0;
@@ -115,7 +115,7 @@ const ELS: El[] = [
   {seg: 5, k: 'type', w: [37, 40], x: 90, y: 1350, size: 46},
   {seg: 5, k: 'band', at: 12.7, y: 1150, h: 150},
   // "FOLLOW-UP karna bahut"
-  {seg: 6, k: 'drop', w: 41, t: 'FOLLOW-UP', x: 540, y: 390, size: 210, back: true},
+  {seg: 6, k: 'drop', w: 41, t: 'FOLLOW-UP', x: 560, y: 390, size: 210, back: true},
   {seg: 6, k: 'beam', w: 41, x: 360, y: 300},
   {seg: 6, k: 'type', w: [42, 43], x: 110, y: 1420, size: 46},
   // "time CONSUMING ho jaata hai"
@@ -157,14 +157,14 @@ const ELS: El[] = [
   {seg: 16, k: 'type', w: [96, 98], x: 110, y: 1400, size: 46},
   // "by SMART SYSTEMS"
   {seg: 17, k: 'type', w: [99, 99], x: 110, y: 150, size: 46},
-  {seg: 17, k: 'stack', w: [100, 101], t: ['smart', 'systems'], right: 1035, top: 1250, size: 170},
+  {seg: 17, k: 'stack', w: [100, 101], t: ['smart', 'systems'], right: 970, top: 1250, size: 170},
   // "not just more HARD WORK"
   {seg: 18, k: 'type', w: [102, 104], x: 110, y: 140, size: 46},
   {seg: 18, k: 'drop', w: 105, t: 'HARD WORK', x: 540, y: 310, size: 200, back: true},
   // "and follow NEURAXINE for more such content"
   {seg: 19, k: 'type', w: [107, 108], x: 110, y: 150, size: 46},
   {seg: 19, k: 'drop', w: 109, t: 'NEURAXINE', x: 540, y: 470, size: 205, back: true},
-  {seg: 19, k: 'stack', w: [110, 111, 112, 113], t: ['for', 'more', 'such', 'content'], right: 1035, top: 1000, size: 150},
+  {seg: 19, k: 'stack', w: [110, 111, 112, 113], t: ['for', 'more', 'such', 'content'], right: 960, top: 980, size: 150},
 ];
 
 // ---------------------------------------------------------------- primitives
@@ -522,16 +522,20 @@ export const Film: React.FC = () => {
 
   const si = segAt(t);
   const s = SEGS[si];
-  const z = zoomAt(s, t);
+  const z0 = zoomAt(s, t);
+  // punch-in on every cut that settles over ~0.3 s, and a slight tilt that follows the zoom
+  const punch = si === 0 ? 1 : 1 + 0.07 * (1 - lin(t, s.on, s.on + 0.3, 0, 1, Easing.out(Easing.quad)));
+  const z = z0 * punch;
+  const tilt = (z0 - s.keys[0][1]) * 5 * (si % 2 ? 1 : -1) + (punch - 1) * (si % 2 ? -14 : 14);
   const zb = s.keys[0][1];
   const [ox, oy] = originOf(s);
   // flash cut: white pop + zoom blur on the first frames of the new shot
   const fl = s.flash ? 1 - lin(t, s.on, s.on + 0.2, 0, 1, Easing.out(Easing.quad)) : 0;
   const bgBlur = s.blurBg ? Math.min(lin(t, s.blurBg[0], s.blurBg[0] + 0.12), 1 - lin(t, s.blurBg[1] - 0.12, s.blurBg[1])) * 12 : 0;
   const blurF = bgBlur + fl * 18;
-  const cam: React.CSSProperties = {transform: `scale(${z * (1 + fl * 0.12)})`, transformOrigin: `${ox}px ${oy}px`, filter: blurF > 0.3 ? `blur(${blurF}px)` : undefined};
+  const cam: React.CSSProperties = {transform: `rotate(${tilt}deg) scale(${z * (1 + fl * 0.12) * (1 + 0.035 * Math.abs(tilt))})`, transformOrigin: `${ox}px ${oy}px`, filter: blurF > 0.3 ? `blur(${blurF}px)` : undefined};
   // text lives in camera space: it was laid out at the segment's first zoom and follows every zoom after that
-  const textCam: React.CSSProperties = {transform: `scale(${z / zb})`, transformOrigin: `${ox}px ${oy}px`};
+  const textCam: React.CSSProperties = {transform: `rotate(${tilt}deg) scale(${1 + (z / zb - 1) * 0.6})`, transformOrigin: `${ox}px ${oy}px`};
 
   const grade = 'contrast(1.03)';
   const fg = staticFile(`clips/fg/f${String(vf).padStart(4, '0')}.webp`);
