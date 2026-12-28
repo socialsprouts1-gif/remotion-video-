@@ -114,7 +114,6 @@ const ELS: El[] = [
   {seg: 5, k: 'slide', w: 34, t: 'ENQUIRIES', x: 50, y: 470, size: 200, from: -1, back: true},
   {seg: 5, k: 'slide', w: 35, t: 'manage', x: 1010, y: 1180, size: 80, font: 'Int', color: '#fff', from: 1},
   {seg: 5, k: 'type', w: [37, 40], x: 90, y: 1350, size: 46},
-  {seg: 5, k: 'band', at: 12.7, y: 1150, h: 150},
   // "FOLLOW-UP karna bahut"
   {seg: 6, k: 'drop', w: 41, t: 'FOLLOW-UP', x: 560, y: 390, size: 210, back: true},
   {seg: 6, k: 'beam', w: 41, x: 360, y: 300},
@@ -151,7 +150,7 @@ const ELS: El[] = [
   // "smarter technology ke saath businesses ko GROW karna"
   {seg: 15, k: 'slab', w: 84, t: 'smarter', x: 80, y: 140, size: 200},
   {seg: 15, k: 'slab', w: 85, t: 'technology', x: 80, y: 330, size: 170},
-  {seg: 15, k: 'arc', w: [90, 91], t: ['GROW KARNA'], gold: true, cx: 1300, cy: 2600, r: 1550, a0: 212, a1: 250, size: 150, swing: -14},
+  {seg: 15, k: 'arc', w: [90, 91], t: ['GROW KARNA'], gold: true, cx: 1300, cy: 2600, r: 1550, a0: 216, a1: 250, size: 112, swing: -14},
   // "we believe business GROWTH should be driven"
   {seg: 16, k: 'type', w: [92, 94], x: 110, y: 150, size: 46},
   {seg: 16, k: 'grow', w: 95, t: 'GROWTH', x: 540, y: 355, size: 260, fromX: 170, fromY: 355, back: true},
@@ -609,19 +608,19 @@ const CHAT: [boolean, string][] = [
   [false, 'Price kya hai?'], [true, 'Hi! Yeh rahe hamare plans'], [false, 'Site visit kab?'], [true, 'Kal 5 baje slot booked'],
   [false, 'Payment link?'], [true, 'Link bhej diya hai'], [false, 'Thank you!'], [true, 'Reminder set ho gaya'],
 ];
-const ChatBg: React.FC<{t: number; on: number}> = ({t, on}) => (
-  <AbsoluteFill style={{background: 'radial-gradient(90% 60% at 50% 40%, #12332a 0%, #0b1a16 55%, #050b09 100%)'}}>
-    {CHAT.map(([out, m], i) => {
+const ChatBg: React.FC<{t: number; on: number; front?: boolean}> = ({t, on, front}) => (
+  <AbsoluteFill style={front ? {} : {background: 'radial-gradient(90% 60% at 50% 40%, #12332a 0%, #0b1a16 55%, #050b09 100%)'}}>
+    {front && CHAT.map(([out, m], i) => {
       const a = on + 0.15 + i * 0.36;
       if (t < a) return null;
       const p = spring({frame: (t - a) * FPS, fps: FPS, config: {damping: 14, stiffness: 190, mass: 0.6}});
-      const y = 1560 - (t - a) * 330;
-      const fade = lin(y, 380, 520, 0, 1, Easing.linear);
+      const y = 1800 - (t - a) * 240;
+      const fade = lin(y, 1540, 1620, 0, 1, Easing.linear);
       return (
         <div key={i} style={{position: 'absolute', top: y, ...(out ? {right: 50} : {left: 50}), opacity: Math.min(1, p * 1.6) * fade,
           transform: `scale(${0.6 + 0.4 * p})`, transformOrigin: out ? '100% 100%' : '0% 100%',
           padding: '20px 28px', borderRadius: out ? '30px 30px 8px 30px' : '30px 30px 30px 8px', background: out ? '#005C4B' : '#202C33',
-          fontFamily: 'Int', fontWeight: 700, fontSize: 36, color: '#E9EDEF', boxShadow: '0 16px 40px rgba(0,0,0,0.45)', whiteSpace: 'nowrap', display: 'flex', alignItems: 'flex-end'}}>
+          fontFamily: 'Int', fontWeight: 700, fontSize: 34, color: '#E9EDEF', boxShadow: '0 16px 40px rgba(0,0,0,0.45)', whiteSpace: 'nowrap', display: 'flex', alignItems: 'flex-end'}}>
           <span>{m}</span>
           {out && <span style={{display: 'flex', alignItems: 'center', marginLeft: 14, fontSize: 20, color: '#8FD9C4'}}>auto-reply<Ticks c="#53BDEB" /></span>}
         </div>
@@ -721,7 +720,7 @@ export const Film: React.FC = () => {
   const leak = 1 - lin(t, leakOn, leakOn + 0.6, 0, 1, Easing.out(Easing.quad));
 
   const grade = 'contrast(1.03)';
-  const fg = staticFile(`clips/fg/f${String(vf).padStart(4, '0')}.webp`);
+  const fg = staticFile(`clips/fghi/f${String(vf).padStart(4, '0')}.webp`);
   const video = <OffthreadVideo src={staticFile('clips/main_hi.mp4')} muted style={{width: 1080, height: 1920, filter: grade}} />;
   const mine = ELS.filter((e) => e.seg === si && t >= firstAt(e) && t < (e.until ?? s.off));
   const showFg = !!scene || mine.some((e) => e.back) || ep < 1;
@@ -747,9 +746,10 @@ export const Film: React.FC = () => {
             <Img src={fg} style={{position: 'absolute', inset: 0, width: 1080, height: 1920, filter: 'brightness(1.3) saturate(1.2)'}} />
           </AbsoluteFill>
         ))}
-        <AbsoluteFill style={{...camSharp, display: showFg ? undefined : 'none', ...(scene ? {WebkitMaskImage: 'linear-gradient(90deg, transparent 0px, #000 150px, #000 920px, transparent 1070px)'} : {})}}>
+        <AbsoluteFill style={{...camSharp, display: showFg ? undefined : 'none'}}>
           <Img src={fg} style={{position: 'absolute', inset: 0, width: 1080, height: 1920, filter: grade}} />
         </AbsoluteFill>
+        {scene?.k === 'chat' && <AbsoluteFill style={{transform: `scale(${1 + (z / zb - 1) * 0.35})`, transformOrigin: '50% 45%'}}><ChatBg t={t} on={scene.on} front /></AbsoluteFill>}
         <AbsoluteFill style={textCam}>{mine.filter((e) => !e.back).map((e, i) => render(t, e, 100 + i, s.off))}</AbsoluteFill>
       </AbsoluteFill>
       {leak > 0.01 && (
