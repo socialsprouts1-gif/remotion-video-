@@ -1,5 +1,5 @@
-import { Readable } from "node:stream";
 import { db } from "@/server/db";
+import { streamBody } from "@/server/http";
 import { getUser } from "@/server/auth/session";
 import { storage } from "@/server/storage";
 import { verifySignature } from "@/server/storage/sign";
@@ -31,7 +31,7 @@ export async function GET(req: Request, ctx: { params: Promise<{ id: string }> }
   const size = await storage().size(key);
   if (size === null) return new Response("File missing", { status: 404 });
   const type = poster ? "image/jpeg" : asset.mimeType;
-  const common = { "content-type": type, "accept-ranges": "bytes", "cache-control": "private, max-age=3600", "access-control-allow-origin": "*" };
+  const common = { "content-type": type, "accept-ranges": "bytes", "cache-control": "private, max-age=3600", "access-control-allow-origin": "*", ...(url.searchParams.get("download") === "1" ? { "content-disposition": `attachment; filename*=UTF-8''${encodeURIComponent(asset.name)}` } : {}) };
 
   const range = req.headers.get("range");
   const m = range?.match(/bytes=(\d*)-(\d*)/);
@@ -42,11 +42,11 @@ export async function GET(req: Request, ctx: { params: Promise<{ id: string }> }
     end = Math.min(size - 1, end);
     if (start > end) return new Response(null, { status: 416, headers: { "content-range": `bytes */${size}` } });
     const stream = await storage().read(key, { start, end });
-    return new Response(Readable.toWeb(stream) as ReadableStream, {
+    return new Response(streamBody(stream), {
       status: 206,
       headers: { ...common, "content-length": String(end - start + 1), "content-range": `bytes ${start}-${end}/${size}` },
     });
   }
   const stream = await storage().read(key);
-  return new Response(Readable.toWeb(stream) as ReadableStream, { headers: { ...common, "content-length": String(size) } });
+  return new Response(streamBody(stream), { headers: { ...common, "content-length": String(size) } });
 }

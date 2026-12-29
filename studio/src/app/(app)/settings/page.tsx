@@ -23,7 +23,7 @@ export default async function SettingsPage() {
   const quota = PLAN_LIMITS[u.plan].storageGb * 1024 ** 3;
   return (
     <Page>
-      <PageHeader title="Settings" subtitle="Account, plan & billing, integrations and usage." />
+      <PageHeader title="Settings" />
       <div className="grid gap-6 lg:grid-cols-2">
         <SettingsClient name={u.name ?? ""} email={u.email} plans={PLANS.map((p) => ({ ...p, features: [...p.features] }))} currentPlan={u.plan} stripe={stripeConfigured()} />
 

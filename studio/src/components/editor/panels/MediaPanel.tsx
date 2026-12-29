@@ -87,8 +87,7 @@ export function MediaPanel() {
       <div className="space-y-2 p-3">
         <button onClick={() => fileRef.current?.click()} className="flex w-full flex-col items-center justify-center gap-1 rounded-xl border border-dashed border-white/15 py-4 text-xs text-ink-300 transition hover:border-accent/50 hover:text-white">
           <UploadCloud className="h-5 w-5" />
-          Upload or drop video, audio, images
-          <span className="text-[10px] text-ink-500">Chunked & resumable · up to 4 GB</span>
+          Upload
         </button>
         <input ref={fileRef} type="file" multiple accept="video/*,audio/*,image/*" className="hidden" onChange={(e) => e.target.files && upload(e.target.files).then(() => (e.target.value = ""))} />
         {uploads.map((u) => (
@@ -147,7 +146,7 @@ export function MediaPanel() {
                   <span className="truncate text-[10px] text-ink-200">{a.name}</span>
                   {a.durationSec ? <span className="ml-auto text-[9px] text-ink-500">{formatDuration(a.durationSec)}</span> : null}
                 </div>
-                <button onClick={() => add(a)} title="Add at playhead" className="absolute right-1 top-1 rounded-md bg-black/70 p-1 opacity-0 transition group-hover:opacity-100">
+                <button onClick={() => add(a)} title="Add at playhead" className="absolute right-1 top-1 rounded-md bg-black/70 p-1.5 transition hover:bg-accent focus:opacity-100 lg:opacity-0 lg:group-hover:opacity-100">
                   <Plus className="h-3 w-3" />
                 </button>
               </div>

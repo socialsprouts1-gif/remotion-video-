@@ -1,15 +1,26 @@
+import { z } from "zod";
 import fsp from "node:fs/promises";
 import path from "node:path";
 import { db } from "@/server/db";
 import { HttpError, json, route } from "@/server/http";
 import { requireUser } from "@/server/auth/session";
-import { assembleChunks, assetDto, ingestFile, ingestMode, kindForMime, removeChunks } from "@/server/services/assets";
+import { assembleChunks, assetDto, ingestFile, ingestMode, kindForMime, quickIngest, removeChunks } from "@/server/services/assets";
 import { enqueueIngest } from "@/server/queue/queues";
 import { scratchDir } from "@/server/storage";
 
 export const maxDuration = 300;
 
-export const POST = route(async (_req: Request, ctx: { params: Promise<{ id: string }> }) => {
+const ClientInfo = z
+  .object({
+    durationSec: z.number().positive().max(864000).nullable(),
+    width: z.number().int().positive().max(20000).nullable(),
+    height: z.number().int().positive().max(20000).nullable(),
+    poster: z.string().max(400_000).nullable(),
+  })
+  .partial()
+  .catch({});
+
+export const POST = route(async (req: Request, ctx: { params: Promise<{ id: string }> }) => {
   const u = await requireUser();
   const { id } = await ctx.params;
   const s = await db.uploadSession.findFirst({ where: { id, ownerId: u.id } });
@@ -22,7 +33,15 @@ export const POST = route(async (_req: Request, ctx: { params: Promise<{ id: str
   if (missing.length) throw new HttpError(409, `Missing ${missing.length} chunk(s)`, "missing_chunks");
 
   if (ingestMode() === "worker") {
-    // serverless host: hand assembly + FFmpeg processing to the worker
+    // serverless host: the stored parts become the asset right away; the worker adds poster/waveform when it can
+    const info = ClientInfo.parse(await req.json().catch(() => ({})));
+    const quick = await quickIngest(s, info);
+    if (quick) {
+      await db.uploadSession.update({ where: { id }, data: { completed: true, assetId: quick.id } });
+      await enqueueIngest(id, 2000).catch(() => undefined);
+      return json({ asset: assetDto(quick) });
+    }
+    // unusual container: the worker has to convert it with FFmpeg
     const asset = await db.asset.create({
       data: { ownerId: u.id, kind: kindForMime(s.mimeType) ?? "OTHER", name: s.fileName.slice(0, 200), mimeType: s.mimeType, sizeBytes: s.totalBytes, storageKey: `pending/${id}`, status: "processing" },
     });

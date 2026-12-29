@@ -21,7 +21,7 @@ export function ExportsList() {
   }, [jobs, load]);
 
   if (!jobs) return <div className="flex justify-center py-20"><Spinner /></div>;
-  if (!jobs.length) return <Empty icon={<Download className="h-6 w-6" />} title="No exports yet">Open a project and press Export to render it.</Empty>;
+  if (!jobs.length) return <Empty icon={<Download className="h-6 w-6" />} title="No exports yet"></Empty>;
   return (
     <div className="panel divide-y divide-white/[0.05] overflow-hidden">
       {jobs.map((j) => (
@@ -41,7 +41,7 @@ export function ExportsList() {
             ) : null}
             {j.error ? <div className="mt-1 max-w-xl text-xs text-rose-300">{j.error}</div> : null}
           </div>
-          <Badge tone={j.status === "SUCCEEDED" ? "success" : j.status === "FAILED" ? "danger" : j.status === "CANCELED" ? "default" : "info"}>{j.status.toLowerCase()}</Badge>
+          <Badge tone={j.status === "SUCCEEDED" ? "success" : j.status === "FAILED" ? "danger" : j.status === "CANCELED" ? "default" : "info"}>{({ SUCCEEDED: "Ready", FAILED: "Failed", CANCELED: "Stopped", QUEUED: "In line", RUNNING: `${Math.round(j.progress * 100)}%` } as Record<string, string>)[j.status]}</Badge>
           <div className="flex gap-1.5">
             {j.downloadUrl && j.settings.format !== "mov" ? <Button size="sm" variant="ghost" icon={<Play className="h-3.5 w-3.5" />} onClick={() => setWatch(j)}>Watch</Button> : null}
             {j.downloadUrl ? <a href={j.downloadUrl} className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-ink-750 px-3 text-xs hover:bg-ink-700"><Download className="h-3.5 w-3.5" /> Download</a> : null}

@@ -52,8 +52,8 @@ export async function workerCount(name: string) {
   }
 }
 
-export async function enqueueIngest(uploadId: string) {
-  await assertRedis();
+export async function enqueueIngest(uploadId: string, waitMs?: number) {
+  await assertRedis(waitMs);
   g.ingestQueue ??= new Queue(INGEST_QUEUE, { connection: redis() });
   await g.ingestQueue.add("ingest", { uploadId }, { jobId: `ingest-${uploadId}`, attempts: 2, backoff: { type: "exponential", delay: 3000 }, removeOnComplete: 500, removeOnFail: 500 });
 }

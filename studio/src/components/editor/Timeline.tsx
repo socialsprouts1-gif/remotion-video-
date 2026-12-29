@@ -472,31 +472,38 @@ function TimelineToolbar() {
   const groupId = selection.length ? findClip(doc, selection[0])?.clip.groupId : null;
   return (
     <div className="flex flex-wrap items-center gap-1 border-b border-white/[0.05] px-2 py-1">
-      <IconButton title="Split at playhead (S)" onClick={() => st().dispatch([{ op: "splitAt", frame: st().playhead, clipIds: selection.length ? selection : undefined }])}>
+      <ToolButton title="Split at playhead (S)" onClick={() => st().dispatch([{ op: "splitAt", frame: st().playhead, clipIds: selection.length ? selection : undefined }])}>
         <Scissors className="h-4 w-4" />
-      </IconButton>
-      <IconButton title="Delete (Del) — Shift+Del ripple deletes" disabled={!selection.length} onClick={() => st().dispatch([{ op: "removeClips", clipIds: selection }])}>
+        Split
+      </ToolButton>
+      <ToolButton title="Delete (Del) — Shift+Del ripple deletes" disabled={!selection.length} onClick={() => st().dispatch([{ op: "removeClips", clipIds: selection }])}>
         <Trash2 className="h-4 w-4" />
-      </IconButton>
-      <IconButton title="Duplicate (Ctrl+D)" disabled={!selection.length} onClick={() => { const r = st().dispatch([{ op: "duplicateClips", clipIds: selection }]); if (r.ok) st().select(r.created); }}>
+        Delete
+      </ToolButton>
+      <ToolButton title="Duplicate (Ctrl+D)" disabled={!selection.length} onClick={() => { const r = st().dispatch([{ op: "duplicateClips", clipIds: selection }]); if (r.ok) st().select(r.created); }}>
         <Copy className="h-4 w-4" />
-      </IconButton>
+        Copy
+      </ToolButton>
       {groupId ? (
-        <IconButton title="Ungroup (Ctrl+Shift+G)" onClick={() => st().dispatch([{ op: "ungroup", groupId }])}>
+        <ToolButton title="Ungroup (Ctrl+Shift+G)" onClick={() => st().dispatch([{ op: "ungroup", groupId }])}>
           <Ungroup className="h-4 w-4" />
-        </IconButton>
+        Ungroup
+        </ToolButton>
       ) : (
-        <IconButton title="Group (Ctrl+G)" disabled={selection.length < 2} onClick={() => st().dispatch([{ op: "group", clipIds: selection }])}>
+        <ToolButton title="Group (Ctrl+G)" disabled={selection.length < 2} onClick={() => st().dispatch([{ op: "group", clipIds: selection }])}>
           <Group className="h-4 w-4" />
-        </IconButton>
+        Group
+        </ToolButton>
       )}
-      <IconButton title="Add marker at playhead (M)" onClick={() => st().dispatch([{ op: "addMarker", frame: st().playhead, label: `Marker ${doc.markers.length + 1}` }])}>
+      <ToolButton title="Add marker at playhead (M)" onClick={() => st().dispatch([{ op: "addMarker", frame: st().playhead, label: `Marker ${doc.markers.length + 1}` }])}>
         <Diamond className="h-4 w-4" />
-      </IconButton>
+        Marker
+      </ToolButton>
       <div className="relative">
-        <IconButton title="Add track" onClick={() => setAddOpen(!addOpen)}>
+        <ToolButton title="Add track" onClick={() => setAddOpen(!addOpen)}>
           <Plus className="h-4 w-4" />
-        </IconButton>
+        Track
+        </ToolButton>
         {addOpen ? (
           <div className="absolute left-0 top-9 z-40 w-40 rounded-lg border border-white/10 bg-ink-800 py-1 text-xs shadow-xl" onMouseLeave={() => setAddOpen(false)}>
             {(["video", "overlay", "text", "effects", "audio"] as const).map((k) => (
@@ -508,9 +515,10 @@ function TimelineToolbar() {
         ) : null}
       </div>
       <div className="mx-1 h-5 w-px bg-white/10" />
-      <IconButton title="Snapping" active={snapping} onClick={() => st().setSnapping(!snapping)}>
+      <ToolButton title="Snapping" active={snapping} onClick={() => st().setSnapping(!snapping)}>
         <Magnet className="h-4 w-4" />
-      </IconButton>
+        Snap
+      </ToolButton>
       <div className="ml-auto flex items-center gap-1">
         <IconButton title="Zoom out (-)" onClick={() => st().setZoom(px / 1.4)}>
           <ZoomOut className="h-4 w-4" />
@@ -522,4 +530,9 @@ function TimelineToolbar() {
       </div>
     </div>
   );
+}
+
+/** Icon with its name underneath, so nobody has to guess what a button does. */
+function ToolButton({ active, className, ...rest }: React.ButtonHTMLAttributes<HTMLButtonElement> & { active?: boolean }) {
+  return <button type="button" className={cn("flex h-11 min-w-[46px] shrink-0 flex-col items-center justify-center gap-0.5 rounded-lg px-1 text-[10px] text-ink-200 transition hover:bg-white/[0.07] hover:text-white disabled:opacity-40", active && "bg-accent/15 text-accent-soft", className)} {...rest} />;
 }

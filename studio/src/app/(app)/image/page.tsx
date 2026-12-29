@@ -7,7 +7,7 @@ export const metadata = { title: "Image Studio" };
 export default function ImageStudio() {
   return (
     <Page>
-      <PageHeader eyebrow="Image Studio" title="Generate and edit images" subtitle="Keyframes, backgrounds, product shots and storyboard frames. Results land in your Assets Library, ready for image-to-video or the timeline." />
+      <PageHeader title="AI images" />
       <GenerationStudio
         tabs={[
           { capability: "text-to-image", label: "Text to image", placeholder: "Macro shot of a glass perfume bottle on black marble, golden rim light, droplets, studio product photography" },

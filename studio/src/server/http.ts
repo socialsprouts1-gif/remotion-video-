@@ -1,3 +1,4 @@
+import type { Readable } from "node:stream";
 import { NextResponse } from "next/server";
 import { ZodError } from "zod";
 
@@ -30,4 +31,23 @@ export function route<A extends unknown[]>(fn: (...args: A) => Promise<Response>
       return json({ error: "Internal server error" }, 500);
     }
   };
+}
+
+/**
+ * Node stream → response body. Unlike Readable.toWeb this doesn't throw an uncaught
+ * "Controller is already closed" when the browser hangs up mid-file (every video seek does).
+ */
+export function streamBody(r: Readable): ReadableStream<Uint8Array> {
+  const it = r[Symbol.asyncIterator]();
+  return new ReadableStream<Uint8Array>({
+    async pull(c) {
+      const { value, done } = await it.next();
+      if (done) c.close();
+      else c.enqueue(value as Uint8Array);
+    },
+    cancel() {
+      r.once("error", () => undefined);
+      r.destroy();
+    },
+  });
 }

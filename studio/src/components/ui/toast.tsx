@@ -23,7 +23,7 @@ export const toast = {
 export function Toaster() {
   const { toasts, drop } = useToasts();
   return (
-    <div className="pointer-events-none fixed bottom-4 right-4 z-[60] flex w-[min(380px,calc(100vw-2rem))] flex-col gap-2">
+    <div className="pointer-events-none fixed right-4 top-4 z-[60] flex w-[min(380px,calc(100vw-2rem))] flex-col gap-2">
       <AnimatePresence>
         {toasts.map((t) => (
           <motion.div key={t.id} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 6 }} onClick={() => drop(t.id)} className="pointer-events-auto panel flex items-start gap-2.5 bg-ink-850 px-4 py-3 text-sm">

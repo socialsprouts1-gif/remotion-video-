@@ -30,7 +30,7 @@ export const POST = route(async (req: Request) => {
   } catch {
     await db.aiJob.update({ where: { id: job.id }, data: { status: "FAILED", error: "Job queue unavailable" } });
     await refundCredits(u.id, COST, "Refund: queue unavailable", job.id);
-    throw new HttpError(503, "Job queue unavailable. Make sure Redis and `npm run worker` are running.");
+    throw new HttpError(503, "The edit queue isn't reachable right now. Please try again in a minute.");
   }
   return json({ job }, 201);
 });

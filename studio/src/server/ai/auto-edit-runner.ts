@@ -14,6 +14,7 @@ import { storage, scratchDir } from "../storage";
 import { analyzeFootage, type FootageAnalysis } from "../media/analyze";
 import { FFMPEG } from "../media/probe";
 import { createProject } from "../services/projects";
+import { refundCredits } from "../services/credits";
 import { llmConfigured, llmJson } from "./llm";
 import { providerFetch } from "./types";
 import { EDITING_PLAYBOOK, STYLE_PROFILE_GUIDE } from "../../lib/ai/playbooks";
@@ -211,7 +212,10 @@ export async function runAutoEdit(jobId: string) {
       data: { status: "SUCCEEDED", progress: 1, projectId: project.id, output: { stage: "Done", projectId: project.id, summary: plan.summary, engine, notes, styleProfile } as unknown as Prisma.InputJsonValue },
     });
   } catch (e) {
-    if ((e as Error).message === "canceled") return;
+    if ((e as Error).message === "canceled") {
+      await refundCredits(job.ownerId, job.costCredits, "Refund: auto edit canceled", job.id);
+      return;
+    }
     throw e;
   } finally {
     for (const c of cleanups) await c().catch(() => undefined);

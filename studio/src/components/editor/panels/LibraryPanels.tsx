@@ -1,8 +1,11 @@
 "use client";
+import { useMemo } from "react";
 import { Circle, Square, Star, Triangle, ArrowRight, Minus, CircleDot, SlidersHorizontal } from "lucide-react";
 import { EFFECTS, defaultParams, type EffectDef } from "@/lib/motion/effects";
 import { EFFECT_KINDS } from "@/lib/project/schema";
 import { toast } from "@/components/ui/toast";
+import { ProjectThumb } from "@/components/projects/ProjectThumb";
+import { effectDoc } from "@/lib/motion/effect-doc";
 import { useEditor } from "../store";
 
 type ClipSpec = Record<string, unknown> & { type: string };
@@ -67,6 +70,11 @@ const SHAPES = [
   { shape: "arrow", icon: ArrowRight },
   { shape: "ring", icon: CircleDot },
 ] as const;
+
+function EffectThumb({ kind }: { kind: EffectDef["kind"] }) {
+  const doc = useMemo(() => effectDoc(kind), [kind]);
+  return <ProjectThumb doc={doc} className="w-full overflow-hidden" />;
+}
 
 export function ElementsPanel() {
   const { w, h, s, fps } = useCanvas();
@@ -140,7 +148,7 @@ export function ElementsPanel() {
           <div className="grid grid-cols-2 gap-2">
             {defs.map((d) => (
               <Tile key={d.kind} label={d.label} spec={effectSpec(d)}>
-                <div className="flex h-12 items-center justify-center bg-gradient-to-br from-accent/10 to-glow-cyan/5 px-2 text-center text-[9px] leading-tight text-ink-400">{d.description}</div>
+                <EffectThumb kind={d.kind} />
               </Tile>
             ))}
           </div>

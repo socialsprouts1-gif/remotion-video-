@@ -125,7 +125,7 @@ export function Editor({ project, access }: { project: { id: string; name: strin
   useEffect(() => {
     useEditor.getState().init({ projectId: project.id, name: project.name, revision: project.revision, doc: project.document, access });
     // fit timeline to project length
-    const w = Math.max(600, window.innerWidth - 600);
+    const w = Math.max(600, window.innerWidth - 760);
     useEditor.getState().setZoom(w / Math.max(1, project.document.settings.durationInFrames + project.document.settings.fps * 2));
   }, [project, access]);
 
@@ -168,11 +168,11 @@ export function Editor({ project, access }: { project: { id: string; name: strin
 
       <div className="flex min-h-0 flex-1 flex-col lg:flex-row">
         {/* left panel */}
-        <aside className="flex h-64 shrink-0 border-b border-white/[0.06] bg-ink-900/60 lg:h-auto lg:w-[300px] lg:border-b-0 lg:border-r">
-          <nav className="flex w-14 shrink-0 flex-col items-center gap-1 border-r border-white/[0.05] py-2">
+        <aside className="flex h-64 shrink-0 border-b border-white/[0.06] bg-ink-900/60 lg:h-auto lg:w-[320px] lg:border-b-0 lg:border-r">
+          <nav className="flex w-[68px] shrink-0 flex-col items-center gap-1 border-r border-white/[0.05] py-2">
             {TABS.map((t) => (
-              <button key={t.id} onClick={() => setTab(t.id)} className={cn("flex w-11 flex-col items-center gap-0.5 rounded-lg py-1.5 text-[9px] font-medium transition", tab === t.id ? "bg-white/[0.07] text-white" : "text-ink-400 hover:text-white")}>
-                <t.icon className={cn("h-4 w-4", tab === t.id && "text-accent-soft")} />
+              <button key={t.id} onClick={() => setTab(t.id)} className={cn("flex w-14 flex-col items-center gap-1 rounded-xl py-2.5 text-[11px] font-medium transition", tab === t.id ? "bg-white/[0.07] text-white" : "text-ink-400 hover:text-white")}>
+                <t.icon className={cn("h-5 w-5", tab === t.id && "text-accent-soft")} />
                 {t.label}
               </button>
             ))}

@@ -1,11 +1,13 @@
 import Link from "next/link";
-import { ArrowRight, Clapperboard, Shapes, Sparkles, Upload, Wand2, Bot, CheckCircle2, CircleDashed } from "lucide-react";
+import { AudioLines, Clapperboard, Coins, Crop, HardDrive, LayoutTemplate, Scissors, Shapes, Type, VolumeX } from "lucide-react";
 import { db } from "@/server/db";
 import { requireUser } from "@/server/auth/session";
-import { providerStatus } from "@/server/ai/registry";
+import { PLAN_LIMITS } from "@/server/services/credits";
+import { formatBytes } from "@/lib/api";
 import { TEMPLATES } from "@/lib/templates";
 import { Page } from "@/components/shell/Page";
-import { Badge } from "@/components/ui";
+import { ActivityChart, Ring, type DayPoint } from "@/components/ui/charts";
+import { HomeDrop } from "@/components/home/HomeDrop";
 import { ProjectCard } from "@/components/projects/ProjectCard";
 import { NewProjectButton } from "@/components/projects/NewProjectDialog";
 import { TemplateCard } from "@/components/projects/TemplateCard";
@@ -14,139 +16,87 @@ import type { ProjectDoc } from "@/lib/project/schema";
 export const metadata = { title: "Home" };
 export const dynamic = "force-dynamic";
 
+const DAYS = 14;
+const SHORTCUTS = [
+  { href: "/tools?tool=silence", icon: VolumeX, label: "Cut silences", tone: "#8b7bff" },
+  { href: "/tools?tool=resize", icon: Crop, label: "Resize", tone: "#5ee1ff" },
+  { href: "/tools?tool=audio", icon: AudioLines, label: "Clean audio", tone: "#5effb1" },
+  { href: "/tools?tool=trim", icon: Scissors, label: "Trim", tone: "#ffb65e" },
+  { href: "/ai-studio", icon: Type, label: "Text to video", tone: "#ff6b9a" },
+  { href: "/motion", icon: Shapes, label: "Motion", tone: "#8b7bff" },
+  { href: "/templates", icon: LayoutTemplate, label: "Templates", tone: "#5ee1ff" },
+];
+
 export default async function HomePage() {
   const u = await requireUser();
-  const [projects, jobs, renders, usage] = await Promise.all([
+  const since = new Date(Date.now() - (DAYS - 1) * 864e5);
+  since.setUTCHours(0, 0, 0, 0);
+  const [projects, jobs, renders, full] = await Promise.all([
     db.project.findMany({ where: { ownerId: u.id, archived: false }, orderBy: { updatedAt: "desc" }, take: 6 }),
-    db.aiJob.findMany({ where: { ownerId: u.id }, orderBy: { createdAt: "desc" }, take: 6 }),
-    db.renderJob.count({ where: { ownerId: u.id, status: "SUCCEEDED" } }),
-    db.creditLedger.aggregate({ where: { userId: u.id, delta: { lt: 0 }, createdAt: { gte: new Date(Date.now() - 30 * 864e5) } }, _sum: { delta: true } }),
+    db.aiJob.findMany({ where: { ownerId: u.id, status: "SUCCEEDED", capability: { in: ["auto-edit", "tool"] }, createdAt: { gte: since } }, select: { createdAt: true } }),
+    db.renderJob.findMany({ where: { ownerId: u.id, status: "SUCCEEDED", createdAt: { gte: since } }, select: { createdAt: true } }),
+    db.user.findUniqueOrThrow({ where: { id: u.id }, select: { storageBytes: true } }),
   ]);
-  const status = providerStatus();
-  const connected = status.providers.filter((p) => p.configured && !p.isMock);
+  const days: DayPoint[] = Array.from({ length: DAYS }, (_, i) => ({ day: new Date(since.getTime() + i * 864e5).toISOString().slice(0, 10), edits: 0, exports: 0 }));
+  const at = new Map(days.map((d) => [d.day, d]));
+  for (const j of jobs) at.get(j.createdAt.toISOString().slice(0, 10))!.edits++;
+  for (const r of renders) at.get(r.createdAt.toISOString().slice(0, 10))!.exports++;
 
-  const quick = [
-    { href: "/ai-studio", icon: Sparkles, title: "Generate video with AI", body: "Describe it — the AI Director plans scenes, typography, pacing and builds an editable timeline.", tone: "from-accent/25 to-glow-cyan/10" },
-    { href: "/auto-edit", icon: Upload, title: "Edit existing video", body: "Upload raw footage, pick a style or reference — AI cuts it like an editor, then fine-tune on the timeline.", tone: "from-glow-cyan/20 to-transparent" },
-    { href: "/motion", icon: Shapes, title: "Create motion graphics", body: "Kinetic type, logo reveals, HUDs, charts, particles — all editable layers and keyframes.", tone: "from-glow-rose/20 to-transparent" },
-    { href: "/animation", icon: Wand2, title: "Generate animation", body: "Bring stills to life with image-to-video and camera motion controls.", tone: "from-glow-amber/20 to-transparent" },
+  const limits = PLAN_LIMITS[u.plan];
+  const quota = limits.storageGb * 1024 ** 3;
+  const used = Math.max(0, Number(full.storageBytes));
+  const rings = [
+    { label: "Credits left", icon: Coins, value: u.credits / Math.max(limits.monthlyCredits, u.credits), big: u.credits.toLocaleString("en-US"), small: "credits left", tone: u.credits < 30 ? "#ffb65e" : "#8b7bff" },
+    { label: "Storage used", icon: HardDrive, value: used / quota, big: formatBytes(used), small: `of ${limits.storageGb} GB`, tone: used / quota > 0.85 ? "#ffb65e" : "#17a3c4" },
   ];
 
   return (
     <Page>
-      <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
-        <div>
-          <div className="label mb-2 text-accent-soft">Lumora Studio</div>
-          <h1 className="font-display text-4xl font-bold tracking-tight">
-            <span className="text-gradient">Good to see you, {u.name?.split(" ")[0] ?? "creator"}.</span>
-          </h1>
-          <p className="mt-2 text-sm text-ink-300">What are we making today?</p>
-        </div>
-        <div className="flex gap-2">
-          <NewProjectButton variant="outline">
-            <Clapperboard className="h-4 w-4" /> New project
-          </NewProjectButton>
-          <Link href="/ai-studio" className="inline-flex h-9 items-center gap-2 rounded-lg bg-accent px-4 text-sm font-medium text-white shadow-glow transition hover:bg-accent-soft">
-            <Sparkles className="h-4 w-4" /> Generate with AI
-          </Link>
+      <div className="mb-6 flex items-center justify-between gap-4">
+        <h1 className="font-display text-2xl font-bold sm:text-3xl">Hi {u.name?.split(" ")[0] ?? "there"}</h1>
+        <NewProjectButton variant="outline"><Clapperboard className="h-4 w-4" /> Blank project</NewProjectButton>
+      </div>
+
+      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_420px]">
+        <HomeDrop />
+        <div className="grid gap-4">
+          <div className="grid grid-cols-2 gap-4">
+            {rings.map((r) => (
+              <div key={r.label} className="panel flex flex-col items-center gap-3 p-4">
+                <Ring value={r.value} size={92} tone={r.tone} label={r.label}><r.icon className="h-6 w-6 text-ink-200" /></Ring>
+                <div className="text-center"><div className="text-lg font-semibold">{r.big}</div><div className="text-xs text-ink-300">{r.small}</div></div>
+              </div>
+            ))}
+          </div>
+          <div className="panel p-4">
+            <h2 className="sr-only">Last 14 days</h2>
+            <ActivityChart data={days} />
+          </div>
         </div>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        {quick.map((q) => (
-          <Link key={q.href} href={q.href} className={`group relative overflow-hidden rounded-2xl border border-white/[0.06] bg-gradient-to-br ${q.tone} p-5 transition hover:border-white/15`}>
-            <q.icon className="h-5 w-5 text-white/90" />
-            <div className="mt-6 text-[15px] font-semibold">{q.title}</div>
-            <div className="mt-1 text-xs leading-relaxed text-ink-300">{q.body}</div>
-            <ArrowRight className="absolute right-4 top-5 h-4 w-4 text-ink-400 transition group-hover:translate-x-0.5 group-hover:text-white" />
+      <div className="mt-4 grid grid-cols-4 gap-2 sm:grid-cols-7 sm:gap-3">
+        {SHORTCUTS.map((s) => (
+          <Link key={s.href} href={s.href} className="group flex flex-col items-center gap-2 rounded-2xl border border-white/[0.06] bg-ink-900/80 px-1 py-4 text-center text-xs font-medium transition hover:-translate-y-0.5 hover:border-white/20">
+            <span className="flex h-11 w-11 items-center justify-center rounded-xl" style={{ background: `${s.tone}20`, color: s.tone }}><s.icon className="h-5 w-5" /></span>
+            {s.label}
           </Link>
         ))}
       </div>
 
-      <div className="mt-12 grid gap-8 xl:grid-cols-[1fr_320px]">
-        <section>
-          <div className="mb-4 flex items-center justify-between">
-            <h2 className="text-base font-semibold">Recent projects</h2>
-            <Link href="/projects" className="text-xs text-ink-300 hover:text-white">View all →</Link>
-          </div>
-          {projects.length ? (
-            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {projects.map((p) => (
-                <ProjectCard key={p.id} p={{ ...p, updatedAt: p.updatedAt.toISOString(), document: p.document as unknown as ProjectDoc }} />
-              ))}
-            </div>
-          ) : (
-            <div className="rounded-2xl border border-dashed border-white/10 p-10 text-center text-sm text-ink-300">No projects yet — start from a prompt, a template or a blank canvas.</div>
-          )}
-
-          <div className="mb-4 mt-12 flex items-center justify-between">
-            <h2 className="text-base font-semibold">Popular templates</h2>
-            <Link href="/templates" className="text-xs text-ink-300 hover:text-white">Browse all →</Link>
-          </div>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {TEMPLATES.slice(0, 3).map((t) => (
-              <TemplateCard key={t.id} t={t} />
-            ))}
+      {projects.length ? (
+        <section className="mt-10">
+          <div className="mb-4 flex items-center justify-between"><h2 className="text-base font-semibold">Projects</h2><Link href="/projects" className="text-xs text-ink-200 hover:text-white">See all</Link></div>
+          <div className="grid grid-cols-2 gap-4 lg:grid-cols-3">
+            {projects.map((p) => <ProjectCard key={p.id} p={{ ...p, updatedAt: p.updatedAt.toISOString(), document: p.document as unknown as ProjectDoc }} />)}
           </div>
         </section>
+      ) : null}
 
-        <aside className="space-y-5">
-          <div className="panel p-5">
-            <div className="label">Usage</div>
-            <div className="mt-3 grid grid-cols-2 gap-3">
-              <div>
-                <div className="text-2xl font-semibold tabular-nums">{u.credits.toLocaleString()}</div>
-                <div className="text-xs text-ink-400">credits left</div>
-              </div>
-              <div>
-                <div className="text-2xl font-semibold tabular-nums">{Math.abs(usage._sum.delta ?? 0).toLocaleString()}</div>
-                <div className="text-xs text-ink-400">used (30 days)</div>
-              </div>
-              <div>
-                <div className="text-2xl font-semibold tabular-nums">{renders}</div>
-                <div className="text-xs text-ink-400">exports</div>
-              </div>
-              <div>
-                <div className="text-2xl font-semibold tabular-nums">{u.plan}</div>
-                <div className="text-xs text-ink-400">plan</div>
-              </div>
-            </div>
-          </div>
-
-          <div className="panel p-5">
-            <div className="label mb-3">AI integrations</div>
-            <div className="space-y-2 text-sm">
-              <div className="flex items-center justify-between">
-                <span className="flex items-center gap-2"><Bot className="h-4 w-4 text-ink-400" /> Claude (Director & assistant)</span>
-                {status.llm.configured ? <CheckCircle2 className="h-4 w-4 text-emerald-300" /> : <Badge tone="warning">not connected</Badge>}
-              </div>
-              {status.providers.filter((p) => !p.isMock).map((p) => (
-                <div key={p.id} className="flex items-center justify-between">
-                  <span className="flex items-center gap-2"><CircleDashed className="h-4 w-4 text-ink-400" /> {p.name}</span>
-                  {p.configured ? <CheckCircle2 className="h-4 w-4 text-emerald-300" /> : <Badge>not connected</Badge>}
-                </div>
-              ))}
-            </div>
-            {connected.length === 0 ? <p className="mt-3 text-xs text-ink-400">No media-generation provider is connected. Editing, motion graphics, templates and export all work without one; see Settings → Integrations.</p> : null}
-          </div>
-
-          <div className="panel p-5">
-            <div className="label mb-3">Recent AI generations</div>
-            {jobs.length ? (
-              <ul className="space-y-2.5">
-                {jobs.map((j) => (
-                  <li key={j.id} className="flex items-center justify-between gap-2 text-xs">
-                    <span className="truncate text-ink-200">{(j.input as { prompt?: string }).prompt?.slice(0, 40) || j.capability}</span>
-                    <Badge tone={j.status === "SUCCEEDED" ? "success" : j.status === "FAILED" ? "danger" : j.status === "CANCELED" ? "default" : "info"}>{j.status.toLowerCase()}</Badge>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p className="text-xs text-ink-400">Nothing generated yet.</p>
-            )}
-          </div>
-        </aside>
-      </div>
+      <section className="mt-10">
+        <div className="mb-4 flex items-center justify-between"><h2 className="text-base font-semibold">Templates</h2><Link href="/templates" className="text-xs text-ink-200 hover:text-white">See all</Link></div>
+        <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">{TEMPLATES.slice(0, 4).map((t) => <TemplateCard key={t.id} t={t} />)}</div>
+      </section>
     </Page>
   );
 }
