@@ -761,7 +761,7 @@ button.cbtn:hover { transform: scale(1.07); }
 @media (max-width: 900px) { .demo-voice__grid { grid-template-columns: 1fr; justify-items: center; } .voice-log { width: 100%; } }
 @media (prefers-reduced-motion: reduce) { .call__wave i, .cbtn.accept, .call__avatar i { animation: none !important; } }
 
-/* bento: n8n workflow micro */
+/* bento: custom workflow micro */
 .micro-flow .flow { display: grid; gap: 7px; }
 .fnode { position: relative; display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 7px 10px; border-radius: 10px;
   background: var(--surface-2); border: 1px solid var(--line); opacity: .4; transition: opacity .35s, border-color .35s, box-shadow .35s; }
