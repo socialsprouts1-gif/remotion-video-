@@ -7,84 +7,88 @@
 @font-face{font-family:'I';src:url(assets/Inter-SemiBold.otf);font-weight:600}
 @font-face{font-family:'I';src:url(assets/Inter-Medium.otf);font-weight:500}
 @font-face{font-family:'S';src:url(assets/InstrumentSerif.ttf)}
-:root{--lime:#A8E10C;--lime2:#C6F432;--wa:#25D366;--ink:#07080A;--card:#121418;--line:#23262D;--silver:#D9DCE2;--muted:#8A8F99}
+:root{--lime:#B7EB1F;--lime2:#D4FF4F;--wa:#25D366;--ink:#060708;--line:rgba(255,255,255,.09);--silver:#C9CDD4;--muted:#7C818B}
 *{margin:0;padding:0;box-sizing:border-box}
 body{width:1080px;height:1350px;background:var(--ink);font-family:'I';color:#fff;overflow:hidden;position:relative}
-.glow{position:absolute;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,rgba(168,225,12,.16),transparent 62%);right:-260px;top:300px}
-.glow2{position:absolute;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(37,211,102,.10),transparent 60%);left:-300px;top:-200px}
-.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:54px 54px}
-.top{position:absolute;left:72px;right:72px;top:64px;display:flex;align-items:center;gap:16px}
-.top img{width:74px;height:74px;border-radius:18px}
-.brand{font-family:'ID';font-weight:800;font-size:34px;letter-spacing:.3px}
-.tag{margin-left:auto;padding:12px 20px;border:2px solid var(--line);border-radius:999px;font-weight:700;font-size:19px;letter-spacing:2.5px;color:var(--silver)}
-.kicker{position:absolute;left:72px;top:200px;display:flex;align-items:center;gap:12px;font-weight:700;font-size:22px;letter-spacing:3px;color:var(--wa)}
-.kicker i{width:12px;height:12px;border-radius:6px;background:var(--wa);box-shadow:0 0 14px var(--wa)}
-h1{position:absolute;left:72px;top:246px;width:620px;font-family:'ID';font-weight:900;font-size:92px;line-height:.98;letter-spacing:-3px}
-h1 em{font-family:'S';font-style:italic;font-weight:400;color:var(--lime2);letter-spacing:-1px;font-size:100px}
-.price{position:absolute;left:72px;top:552px;width:560px;padding:34px 36px;border-radius:34px;background:linear-gradient(160deg,#1A1E14,#0F110D);border:2px solid rgba(168,225,12,.45);box-shadow:0 0 60px rgba(168,225,12,.12)}
-.price .l1{font-weight:600;font-size:24px;color:var(--silver)}
-.price .big{font-family:'ID';font-weight:900;font-size:150px;letter-spacing:-6px;line-height:1;color:var(--lime2);margin-top:6px}
-.price .for{font-family:'ID';font-weight:800;font-size:40px;letter-spacing:-.5px;margin-top:4px}
-.price .per{display:inline-block;margin-top:18px;padding:10px 18px;border-radius:999px;background:var(--lime);color:#0B0D06;font-weight:700;font-size:23px}
-.feats{position:absolute;left:72px;top:962px;width:600px;display:flex;flex-direction:column;gap:12px}
-.f{display:flex;align-items:center;gap:16px;font-weight:600;font-size:25px;color:#EDEFF3}
-.f b{flex-shrink:0;width:34px;height:34px;border-radius:17px;background:rgba(37,211,102,.15);border:2px solid var(--wa);display:grid;place-items:center}
-.f b svg{width:18px;height:18px}
+.bg1{position:absolute;width:1100px;height:1100px;border-radius:50%;background:radial-gradient(circle,rgba(183,235,31,.13),transparent 60%);right:-420px;top:260px}
+.bg2{position:absolute;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,rgba(37,211,102,.07),transparent 60%);left:-420px;top:-380px}
+.vign{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,transparent 50%,rgba(0,0,0,.55))}
+.frame{position:absolute;inset:28px;border:1px solid var(--line);border-radius:36px}
+.top{position:absolute;left:76px;right:76px;top:74px;display:flex;align-items:center;gap:14px}
+.top img{width:56px;height:56px;border-radius:14px;border:1px solid var(--line)}
+.brand{font-family:'ID';font-weight:800;font-size:28px;letter-spacing:.2px}
+.top .r{margin-left:auto;font-weight:600;font-size:17px;letter-spacing:3.5px;color:var(--muted)}
+.eye{position:absolute;left:76px;top:196px;font-weight:700;font-size:19px;letter-spacing:4.5px;color:var(--lime)}
+.eye::before{content:'';display:inline-block;width:38px;height:2px;background:var(--lime);vertical-align:middle;margin-right:16px}
+h1{position:absolute;left:72px;top:232px;font-family:'S';font-weight:400;font-size:128px;line-height:.94;letter-spacing:-2px;color:#F4F5F7}
+h1 em{color:var(--lime2)}
+.price{position:absolute;left:76px;top:612px;width:540px}
+.price .lbl{font-weight:600;font-size:20px;letter-spacing:3px;color:var(--muted)}
+.price .big{font-family:'ID';font-weight:900;font-size:172px;letter-spacing:-8px;line-height:1;margin-top:10px;background:linear-gradient(180deg,#E6FF7A 0%,#B7EB1F 70%,#8FC20F 100%);-webkit-background-clip:text;color:transparent}
+.price .for{font-family:'ID';font-weight:800;font-size:40px;letter-spacing:-.6px;margin-top:6px;color:#F4F5F7}
+.price .per{margin-top:20px;display:inline-flex;align-items:center;gap:12px;padding:14px 22px;border-radius:999px;border:1px solid rgba(183,235,31,.5);background:rgba(183,235,31,.08);font-weight:600;font-size:22px;color:var(--lime2)}
+.price .per i{width:8px;height:8px;border-radius:4px;background:var(--lime2);box-shadow:0 0 12px var(--lime2)}
 /* phone */
-.phone{position:absolute;right:62px;top:250px;width:340px;height:690px;border-radius:52px;background:#1B1D22;border:3px solid #2E3138;padding:14px;box-shadow:0 40px 80px rgba(0,0,0,.6);transform:rotate(4deg)}
+.phone{position:absolute;right:76px;top:540px;width:316px;height:560px;border-radius:50px;background:linear-gradient(160deg,#2A2D33,#141518);padding:11px;box-shadow:0 50px 90px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.08);transform:rotate(5deg)}
 .scr{width:100%;height:100%;border-radius:40px;background:#0B141A;overflow:hidden;position:relative}
-.wah{height:84px;background:#1F2C34;display:flex;align-items:center;gap:12px;padding:22px 18px 0}
-.wah img{width:40px;height:40px;border-radius:20px}
-.wah .n{font-weight:700;font-size:19px}
-.wah .s{font-size:13px;color:#8696A0}
-.msg{margin:16px 14px 0;border-radius:4px 16px 16px 16px;background:#1F2C34;overflow:hidden}
-.ban{height:120px;background:linear-gradient(135deg,#A8E10C,#25D366);display:grid;place-items:center;font-family:'ID';font-weight:900;font-size:28px;color:#08110A;letter-spacing:.5px;text-align:center;line-height:1.05}
-.mt{padding:12px 14px 6px;font-size:16.5px;line-height:1.4;color:#E9EDEF}
-.mt .nm{color:var(--lime2);font-weight:700}
-.tm{text-align:right;padding:0 12px 10px;font-size:12px;color:#8696A0}
-.tm span{color:#53BDEB;font-weight:700}
-.btn{border-top:1px solid #2A3942;padding:12px;text-align:center;color:#53BDEB;font-weight:700;font-size:17px}
-.rep{margin:14px 60px 0 14px;padding:12px 14px 8px;border-radius:4px 16px 16px 16px;background:#1F2C34;font-size:16.5px;color:#E9EDEF}.r2{margin-top:10px}.stats{position:absolute;left:14px;right:14px;bottom:18px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.st{background:#111B21;border:1px solid #233138;border-radius:16px;padding:12px}
-.st .k{font-size:12px;color:#8696A0;font-weight:600;letter-spacing:1px}
-.st .v{font-family:'ID';font-weight:800;font-size:26px;margin-top:2px}
-.badge{position:absolute;right:240px;top:870px;padding:14px 20px;border-radius:20px;background:#fff;color:#0B0D06;display:flex;align-items:center;gap:12px;box-shadow:0 20px 40px rgba(0,0,0,.45);transform:rotate(-4deg)}
-.badge .n{font-family:'ID';font-weight:900;font-size:34px;letter-spacing:-1px}
-.badge .k{font-size:15px;font-weight:600;color:#555}
-.cta{position:absolute;left:72px;right:72px;bottom:64px;height:112px;border-radius:30px;background:var(--lime);display:flex;align-items:center;padding:0 16px 0 36px;color:#0B0D06}
-.cta .t{font-family:'ID';font-weight:900;font-size:40px;letter-spacing:-1px}
-.cta .t small{display:block;font-family:'I';font-weight:600;font-size:20px;letter-spacing:0;opacity:.75;margin-top:2px}
-.cta .go{margin-left:auto;height:80px;padding:0 28px;border-radius:22px;background:#0B0D06;color:#fff;display:flex;align-items:center;gap:12px;font-weight:700;font-size:25px}
-.cta .go i{width:34px;height:34px;border-radius:17px;background:var(--wa);display:grid;place-items:center}
+.wah{height:78px;background:#1F2C34;display:flex;align-items:center;gap:11px;padding:18px 16px 0}
+.wah img{width:36px;height:36px;border-radius:18px}
+.wah .n{font-weight:700;font-size:17px}.wah .s{font-size:12px;color:#8696A0}
+.msg{margin:16px 14px 0 34px;border-radius:16px 4px 16px 16px;background:#005C4B;overflow:hidden}
+.ban{height:112px;background:linear-gradient(135deg,#D4FF4F,#25D366);display:grid;place-items:center;text-align:center;font-family:'ID';font-weight:900;font-size:25px;line-height:1.05;color:#07130A}
+.ban small{display:block;font-family:'I';font-weight:700;font-size:13px;letter-spacing:2px;margin-bottom:4px;opacity:.7}
+.mt{padding:12px 14px 4px;font-size:15.5px;line-height:1.42;color:#E9EDEF}
+.mt b{color:#D4FF4F}
+.tm{text-align:right;padding:0 12px 9px;font-size:11.5px;color:#9FC3BC}.tm span{color:#53BDEB;font-weight:700}
+.btn{border-top:1px solid rgba(255,255,255,.12);padding:11px;text-align:center;color:#8EDCFF;font-weight:700;font-size:15.5px}
+.rep{margin:12px 60px 0 14px;padding:10px 13px 7px;border-radius:4px 16px 16px 16px;background:#1F2C34;font-size:15px;color:#E9EDEF}
+.rep .tm{padding:3px 0 0;color:#8696A0}
+.badge{position:absolute;right:300px;top:1000px;padding:14px 20px 14px 14px;border-radius:22px;background:rgba(255,255,255,.96);color:#0B0D06;display:flex;align-items:center;gap:12px;box-shadow:0 24px 50px rgba(0,0,0,.55);transform:rotate(-3deg)}
+.badge .n{font-family:'ID';font-weight:900;font-size:30px;letter-spacing:-1px;line-height:1}
+.badge .k{font-size:14px;font-weight:600;color:#5b5f66;margin-top:2px}
+/* benefits */
+.ben{position:absolute;left:76px;right:76px;top:1130px;display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line);padding-top:26px}
+.b{display:flex;gap:14px;align-items:flex-start;padding-right:16px}
+.b+.b{border-left:1px solid var(--line);padding-left:22px}
+.b svg{flex-shrink:0;margin-top:2px}
+.b .t{font-weight:700;font-size:21px;color:#F4F5F7;line-height:1.2}
+.b .d{font-weight:500;font-size:16px;color:var(--muted);margin-top:4px}
+.cta{position:absolute;left:76px;right:76px;bottom:64px;display:flex;align-items:center;justify-content:space-between}
+.cta .t{font-family:'ID';font-weight:800;font-size:30px;letter-spacing:-.4px}
+.cta .t span{color:var(--lime2)}
+.cta .go{height:64px;padding:0 26px 0 12px;border-radius:999px;background:var(--lime);color:#0A0C05;display:flex;align-items:center;gap:12px;font-weight:700;font-size:21px}
+.cta .go i{width:42px;height:42px;border-radius:21px;background:#0A0C05;display:grid;place-items:center}
 </style></head>
 <body>
-<div class="grid"></div><div class="glow"></div><div class="glow2"></div>
-<div class="top"><img src="assets/logo.png"><div class="brand">Neura Chat</div><div class="tag">WHATSAPP MARKETING</div></div>
-<div class="kicker"><i></i>OFFICIAL WHATSAPP BUSINESS API</div>
-<h1>Bulk WhatsApp <em>Marketing</em></h1>
+<div class="bg1"></div><div class="bg2"></div><div class="vign"></div><div class="frame"></div>
+<div class="top"><img src="assets/logo.png"><div class="brand">Neura Chat</div><div class="r">BULK WHATSAPP</div></div>
+<div class="eye">BULK WHATSAPP MARKETING</div>
+<h1>Reach 1,000<br>customers <em>in<br>one click.</em></h1>
+
 <div class="price">
-  <div class="l1">Ab hazaaron customers tak, ek click mein</div>
+  <div class="lbl">PRICE</div>
   <div class="big">₹1,000</div>
   <div class="for">for 1,000 messages</div>
-  <div class="per">Sirf ₹1 per message</div>
+  <div class="per"><i></i>That's just ₹1 per message</div>
 </div>
-<div class="feats">
-  <div class="f"><b><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10" stroke="#25D366" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></b>Official API, number safe rahe</div>
-  <div class="f"><b><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10" stroke="#25D366" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></b>Har customer ka naam, personal message</div>
-  <div class="f"><b><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10" stroke="#25D366" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></b>Image, offer aur button ke saath</div>
-  <div class="f"><b><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10" stroke="#25D366" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></b>Live delivered &amp; read report</div>
-</div>
+
 <div class="phone"><div class="scr">
-  <div class="wah"><img src="assets/logo.png"><div><div class="n">Your Store</div><div class="s">Business account</div></div></div>
+  <div class="wah"><img src="assets/logo.png"><div><div class="n">Your Brand</div><div class="s">Verified business</div></div></div>
   <div class="msg">
-    <div class="ban">FESTIVE SALE<br>FLAT 30% OFF</div>
-    <div class="mt">Hi <span class="nm">Riya</span> 👋<br>Aapke liye special offer! Sirf is Sunday tak.</div>
+    <div class="ban"><div><small>THIS WEEKEND</small>FESTIVE SALE<br>30% OFF</div></div>
+    <div class="mt">Hi <b>Riya</b> 👋 Our festive sale is live. Enjoy 30% off on everything.</div>
     <div class="tm">11:02 <span>✓✓</span></div>
-    <div class="btn">🛍️ Shop now</div>
+    <div class="btn">Shop now →</div>
   </div>
-  <div class="rep">Order karna hai! M size 🙌<div class="tm" style="padding:4px 0 0">11:04</div></div>
-  <div class="rep r2">Mujhe bhi bhejo link 🔥<div class="tm" style="padding:4px 0 0">11:05</div></div>
+  <div class="rep">I want to order! 🙌<div class="tm">11:04</div></div>
 </div></div>
-<div class="badge"><svg width="44" height="44" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#25D366"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div><div class="n">1,000</div><div class="k">messages delivered</div></div></div>
-<div class="cta"><div class="t">DM "BULK" to start<small>Setup hum karenge, aap bas message likho</small></div><div class="go"><i><svg width="20" height="20" viewBox="0 0 24 24"><path d="M6.5 18.5l1-3.2a6.5 6.5 0 1 1 2.4 2.3z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg></i>WhatsApp us</div></div>
+<div class="badge"><svg width="40" height="40" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#25D366"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div><div class="n">1,000</div><div class="k">messages delivered</div></div></div>
+
+<div class="ben">
+  <div class="b"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" fill="none" stroke="#B7EB1F" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.5 12l2.5 2.5 4.5-5" fill="none" stroke="#B7EB1F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div><div class="t">Official API</div><div class="d">Your number stays safe</div></div></div>
+  <div class="b"><svg width="28" height="28" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="#B7EB1F" stroke-width="1.8"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6" fill="none" stroke="#B7EB1F" stroke-width="1.8" stroke-linecap="round"/></svg><div><div class="t">Personalised</div><div class="d">Every message by name</div></div></div>
+  <div class="b"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" fill="none" stroke="#B7EB1F" stroke-width="1.8" stroke-linecap="round"/></svg><div><div class="t">Live reports</div><div class="d">Delivered, read, clicked</div></div></div>
+</div>
+
+<div class="cta"><div class="t">DM <span>“BULK”</span> to get started</div><div class="go"><i><svg width="22" height="22" viewBox="0 0 24 24"><path d="M6.5 18.5l1-3.2a6.5 6.5 0 1 1 2.4 2.3z" fill="none" stroke="#25D366" stroke-width="2" stroke-linejoin="round"/></svg></i>WhatsApp us</div></div>
 </body></html>
