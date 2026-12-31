@@ -1,0 +1,95 @@
+{
+ "total": 55.7,
+ "lines": [
+  {
+   "scene": "hook",
+   "start": 0.35,
+   "dur": 3.28,
+   "text": "Ek message, aur *hazaaron* customers tak, ek saath."
+  },
+  {
+   "scene": "hook",
+   "start": 3.73,
+   "dur": 2.753,
+   "text": "Ise kehte hain *bulk WhatsApp* marketing."
+  },
+  {
+   "scene": "scene",
+   "start": 6.722,
+   "dur": 5.101,
+   "text": "Diwali sale aa rahi hai, aur owner ke paas *5,000* customers ke number hain."
+  },
+  {
+   "scene": "problem",
+   "start": 12.064,
+   "dur": 3.589,
+   "text": "Ek ek ko message bhejega? *Poora din* nikal jayega."
+  },
+  {
+   "scene": "problem",
+   "start": 15.753,
+   "dur": 3.074,
+   "text": "Aur personal number se spam kiya, toh number *ban*."
+  },
+  {
+   "scene": "fix",
+   "start": 19.067,
+   "dur": 4.549,
+   "text": "Sahi tarika hai *WhatsApp Business API* aur approved template."
+  },
+  {
+   "scene": "list",
+   "start": 23.857,
+   "dur": 3.82,
+   "text": "Pehle, sirf un customers ki list jinhone *opt-in* kiya hai."
+  },
+  {
+   "scene": "template",
+   "start": 27.917,
+   "dur": 5.104,
+   "text": "Phir har customer ke *naam* ke saath personal message, offer aur button ke saath."
+  },
+  {
+   "scene": "send",
+   "start": 33.261,
+   "dur": 2.581,
+   "text": "Ek *click*, aur message sabko ek saath."
+  },
+  {
+   "scene": "track",
+   "start": 36.082,
+   "dur": 3.321,
+   "text": "Delivered, read aur clicks, sab *live dashboard* pe."
+  },
+  {
+   "scene": "reply",
+   "start": 39.643,
+   "dur": 3.328,
+   "text": "Aur jo reply kare, use AI *turant* jawab de."
+  },
+  {
+   "scene": "result",
+   "start": 43.211,
+   "dur": 3.335,
+   "text": "Ek message, hazaaron customers, aur number bhi *safe*."
+  },
+  {
+   "scene": "cta",
+   "start": 46.786,
+   "dur": 1.321,
+   "text": "Ye setup *chahiye*?"
+  },
+  {
+   "scene": "cta",
+   "start": 48.207,
+   "dur": 3.51,
+   "text": "Comment karo *BULK*, main poora process DM kar dunga."
+  },
+  {
+   "scene": "cta",
+   "start": 51.817,
+   "dur": 2.083,
+   "text": "Aur follow karo *Neural Talks* ko."
+  }
+ ]
+}
