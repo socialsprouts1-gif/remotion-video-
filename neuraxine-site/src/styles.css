@@ -112,7 +112,7 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
 .pill-label i { width: 8px; height: 8px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 4px rgba(185,242,39,0.18); }
 
 /* ── nav ── */
-.nav { position: fixed; top: 0; left: 0; right: 0; z-index: 60; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+.nav { position: fixed; top: var(--banner-h, 0px); left: 0; right: 0; z-index: 60; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
   padding: calc(14px + env(safe-area-inset-top, 0px)) var(--gutter) 14px; transition: background .4s, border-color .4s, backdrop-filter .4s; border-bottom: 1px solid transparent; }
 .nav.is-scrolled { background: rgba(7,8,8,0.78); backdrop-filter: blur(16px) saturate(1.2); -webkit-backdrop-filter: blur(16px); border-color: var(--line); }
 .nav__logo { justify-self: start; display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 18px; letter-spacing: -0.02em; }
@@ -819,3 +819,17 @@ button.cbtn:hover { transform: scale(1.07); }
 .mtag.t2 { background: rgba(251,188,4,0.15); color: #fbbc04; }
 .mail-draft { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--fg-2); opacity: 0; transition: opacity .4s; }
 .mail-draft.is-in { opacity: 1; }
+
+/* New Year banner */
+.ny-banner { position: fixed; top: 0; left: 0; right: 0; z-index: 61; height: 40px; display: flex; align-items: center; justify-content: center; gap: 14px; padding: 0 48px;
+  color: #0a0f00; font-size: 14px; background: linear-gradient(90deg, #b9f227, #e1f5a8 25%, #b9f227 50%, #e1f5a8 75%, #b9f227); background-size: 200% 100%; animation: ny-shine 6s linear infinite; }
+@keyframes ny-shine { to { background-position: -200% 0 } }
+.ny-banner p { margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.ny-banner b { font-weight: 700; }
+.ny-banner__spark { display: grid; animation: ny-spin 3s ease-in-out infinite; }
+@keyframes ny-spin { 50% { transform: rotate(18deg) scale(1.15) } }
+.ny-banner__cta { display: inline-flex; align-items: center; gap: 5px; flex: none; padding: 5px 12px; border-radius: 999px; background: #0a0f00; color: var(--lime); font-size: 13px; font-weight: 600; }
+.ny-banner__close { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; color: #0a0f00; }
+.ny-banner__close:hover { background: rgba(0,0,0,0.1); }
+@media (max-width: 720px) { .ny-banner { justify-content: flex-start; padding: 0 44px 0 14px; gap: 10px; font-size: 13px; } .ny-banner__more { display: none; } }
+@media (prefers-reduced-motion: reduce) { .ny-banner, .ny-banner__spark { animation: none; } }
