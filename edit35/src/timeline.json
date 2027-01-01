@@ -1,56 +1,331 @@
 {
- "duration": 106.21,
- "voice": false,
+ "duration": 81.53,
+ "voice": true,
  "lines": [
   {
    "text": "Aapke WhatsApp par roz naye customers aate hain. Lekin unmein se kaafi log bina kuch khareede chale jaate hain. Kyun? Aaj samjhte hain 5 cheezein, jo har business ko WhatsApp par karni chahiye.",
    "start": 0.5,
-   "end": 12.5
+   "end": 9.111,
+   "segs": [
+    {
+     "c": 0,
+     "s": 0.5,
+     "e": 2.587
+    },
+    {
+     "c": 49,
+     "s": 2.808,
+     "e": 5.117
+    },
+    {
+     "c": 112,
+     "s": 5.337,
+     "e": 5.529
+    },
+    {
+     "c": 118,
+     "s": 5.725,
+     "e": 6.98
+    },
+    {
+     "c": 147,
+     "s": 7.156,
+     "e": 9.111
+    }
+   ]
   },
   {
    "text": "Pehli cheez, reply ki speed. Harvard Business Review ki ek study ke mutabik, jo business ek ghante ke andar reply karta hai, uske lead qualify hone ke chances lagbhag saat guna zyada hote hain. Der se reply, matlab customer competitor ke paas.",
-   "start": 12.85,
-   "end": 28.123
+   "start": 9.286,
+   "end": 21.213,
+   "segs": [
+    {
+     "c": 0,
+     "s": 9.286,
+     "e": 9.839
+    },
+    {
+     "c": 13,
+     "s": 10.028,
+     "e": 10.93
+    },
+    {
+     "c": 29,
+     "s": 11.131,
+     "e": 12.976
+    },
+    {
+     "c": 77,
+     "s": 13.125,
+     "e": 15.147
+    },
+    {
+     "c": 125,
+     "s": 15.341,
+     "e": 18.503
+    },
+    {
+     "c": 194,
+     "s": 18.712,
+     "e": 19.374
+    },
+    {
+     "c": 208,
+     "s": 19.568,
+     "e": 21.213
+    }
+   ]
   },
   {
    "text": "Doosri, har baar same jawab type mat karo. Price kitna hai, timing kya hai, location kahan hai. Ye sawaal roz aate hain. Inke liye ready replies aur quick buttons bana ke rakho.",
-   "start": 28.473,
-   "end": 40.109
+   "start": 21.398,
+   "end": 30.081,
+   "segs": [
+    {
+     "c": 0,
+     "s": 21.398,
+     "e": 21.753
+    },
+    {
+     "c": 8,
+     "s": 21.96,
+     "e": 23.623
+    },
+    {
+     "c": 43,
+     "s": 23.815,
+     "e": 26.386
+    },
+    {
+     "c": 96,
+     "s": 26.574,
+     "e": 27.493
+    },
+    {
+     "c": 121,
+     "s": 27.697,
+     "e": 30.081
+    }
+   ]
   },
   {
    "text": "Teesri, reminder bhejo. Clinic ho ya salon, appointment se ek din pehle ek chhota sa message, no-show ko kaafi kam kar deta hai.",
-   "start": 40.459,
-   "end": 48.823
+   "start": 30.279,
+   "end": 36.575,
+   "segs": [
+    {
+     "c": 0,
+     "s": 30.279,
+     "e": 30.578
+    },
+    {
+     "c": 8,
+     "s": 30.778,
+     "e": 31.442
+    },
+    {
+     "c": 24,
+     "s": 31.622,
+     "e": 32.468
+    },
+    {
+     "c": 44,
+     "s": 32.666,
+     "e": 34.909
+    },
+    {
+     "c": 94,
+     "s": 35.099,
+     "e": 36.575
+    }
+   ]
   },
   {
    "text": "Chauthi, follow-up. Zyaadatar customers pehli baat mein nahi khareedte. Day 1, Day 3, Day 7. Ek simple follow-up plan banao, taaki koi lead bhool na jaaye.",
-   "start": 49.173,
-   "end": 58.627
+   "start": 36.766,
+   "end": 44.91,
+   "segs": [
+    {
+     "c": 0,
+     "s": 36.766,
+     "e": 37.099
+    },
+    {
+     "c": 9,
+     "s": 37.335,
+     "e": 37.655
+    },
+    {
+     "c": 20,
+     "s": 37.854,
+     "e": 42.11
+    },
+    {
+     "c": 93,
+     "s": 42.296,
+     "e": 43.66
+    },
+    {
+     "c": 125,
+     "s": 43.82,
+     "e": 44.91
+    }
+   ]
   },
   {
    "text": "Paanchvi, customers ko tag karo. Naya lead, purana customer, VIP. Taaki offer sirf unhi ko jaaye jinke kaam ka hai. Warna log aapko block kar denge.",
-   "start": 58.977,
-   "end": 68.432
+   "start": 45.11,
+   "end": 53.017,
+   "segs": [
+    {
+     "c": 0,
+     "s": 45.11,
+     "e": 45.434
+    },
+    {
+     "c": 10,
+     "s": 45.615,
+     "e": 46.697
+    },
+    {
+     "c": 33,
+     "s": 46.877,
+     "e": 47.418
+    },
+    {
+     "c": 44,
+     "s": 47.621,
+     "e": 48.374
+    },
+    {
+     "c": 61,
+     "s": 48.562,
+     "e": 49.073
+    },
+    {
+     "c": 66,
+     "s": 49.264,
+     "e": 51.535
+    },
+    {
+     "c": 116,
+     "s": 51.717,
+     "e": 53.017
+    }
+   ]
   },
   {
    "text": "Aur ek zaroori warning. Normal WhatsApp number se hazaaron logon ko bulk message mat bhejo. Number ban ho sakta hai. Iske liye official WhatsApp Business API hoti hai.",
-   "start": 68.782,
-   "end": 78.964
+   "start": 53.193,
+   "end": 61.367,
+   "segs": [
+    {
+     "c": 0,
+     "s": 53.193,
+     "e": 54.06
+    },
+    {
+     "c": 24,
+     "s": 54.268,
+     "e": 57.462
+    },
+    {
+     "c": 92,
+     "s": 57.65,
+     "e": 58.683
+    },
+    {
+     "c": 117,
+     "s": 58.863,
+     "e": 61.367
+    }
+   ]
   },
   {
    "text": "Is video ko save kar lo, aur yaad rakho. Fast reply, ready jawab, reminder, follow-up, aur sahi customer ko sahi message.",
-   "start": 79.314,
-   "end": 86.95
+   "start": 61.548,
+   "end": 68.214,
+   "segs": [
+    {
+     "c": 0,
+     "s": 61.548,
+     "e": 62.585
+    },
+    {
+     "c": 25,
+     "s": 62.76,
+     "e": 63.367
+    },
+    {
+     "c": 41,
+     "s": 63.589,
+     "e": 64.206
+    },
+    {
+     "c": 53,
+     "s": 64.392,
+     "e": 65.035
+    },
+    {
+     "c": 66,
+     "s": 65.241,
+     "e": 65.775
+    },
+    {
+     "c": 76,
+     "s": 66.002,
+     "e": 66.38
+    },
+    {
+     "c": 87,
+     "s": 66.581,
+     "e": 68.214
+    }
+   ]
   },
   {
    "text": "Ye sab roz haath se karna mushkil hai. Isliye aaj kal smart businesses ye poora system automate kar lete hain, aur ghar baithe sab dekh lete hain.",
-   "start": 87.3,
-   "end": 97.118
+   "start": 68.403,
+   "end": 74.833,
+   "segs": [
+    {
+     "c": 0,
+     "s": 68.403,
+     "e": 70.01
+    },
+    {
+     "c": 39,
+     "s": 70.214,
+     "e": 73.364
+    },
+    {
+     "c": 111,
+     "s": 73.562,
+     "e": 74.833
+    }
+   ]
   },
   {
    "text": "Agar aapko bhi ye system aapke business ke liye banana hai, toh comment kijiye, ya phir WhatsApp kijiye.",
-   "start": 97.468,
-   "end": 104.014
+   "start": 75.053,
+   "end": 79.326,
+   "segs": [
+    {
+     "c": 0,
+     "s": 75.053,
+     "e": 77.234
+    },
+    {
+     "c": 60,
+     "s": 77.42,
+     "e": 78.059
+    },
+    {
+     "c": 80,
+     "s": 78.241,
+     "e": 79.326
+    }
+   ]
   }
  ]
 }
