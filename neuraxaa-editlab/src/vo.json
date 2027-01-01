@@ -1,0 +1,107 @@
+{
+ "total": 45.069,
+ "lines": [
+  {
+   "scene": "hook",
+   "start": 0.35,
+   "dur": 2.057,
+   "text": "Here's something most editors won't tell you…"
+  },
+  {
+   "scene": "hook",
+   "start": 2.507,
+   "dur": 2.497,
+   "text": "Your best edit might be completely useless."
+  },
+  {
+   "scene": "truth",
+   "start": 5.263,
+   "dur": 5.067,
+   "text": "Because viewers don't see your transitions, sound design or crazy animations first."
+  },
+  {
+   "scene": "frame",
+   "start": 10.59,
+   "dur": 1.134,
+   "text": "They see ONE frame."
+  },
+  {
+   "scene": "frame",
+   "start": 11.824,
+   "dur": 3.126,
+   "text": "And that frame decides whether they even give you a chance."
+  },
+  {
+   "scene": "problem",
+   "start": 15.21,
+   "dur": 2.848,
+   "text": "Yet creators spend hours editing the entire video…"
+  },
+  {
+   "scene": "problem",
+   "start": 18.157,
+   "dur": 2.792,
+   "text": "and barely 5 minutes deciding how it should start."
+  },
+  {
+   "scene": "solution",
+   "start": 21.21,
+   "dur": 1.062,
+   "text": "Try this instead:"
+  },
+  {
+   "scene": "solution",
+   "start": 22.372,
+   "dur": 2.109,
+   "text": "Start with the most interesting visual."
+  },
+  {
+   "scene": "solution",
+   "start": 24.581,
+   "dur": 1.915,
+   "text": "Put your strongest statement on screen."
+  },
+  {
+   "scene": "solution",
+   "start": 26.596,
+   "dur": 3.49,
+   "text": "And create a question in the viewer's mind that they want answered."
+  },
+  {
+   "scene": "demo",
+   "start": 30.346,
+   "dur": 0.82,
+   "text": "Same video."
+  },
+  {
+   "scene": "demo",
+   "start": 31.265,
+   "dur": 1.1,
+   "text": "Different first frame."
+  },
+  {
+   "scene": "demo",
+   "start": 32.465,
+   "dur": 1.874,
+   "text": "Completely different first impression."
+  },
+  {
+   "scene": "cta",
+   "start": 34.6,
+   "dur": 3.748,
+   "text": "This is Episode 1 of The Scroll-Stop Edit Lab by Neuraxaa."
+  },
+  {
+   "scene": "cta",
+   "start": 38.448,
+   "dur": 1.46,
+   "text": "Follow for the next breakdown,"
+  },
+  {
+   "scene": "cta",
+   "start": 40.007,
+   "dur": 3.261,
+   "text": "and comment what you struggle with most when creating reels."
+  }
+ ]
+}

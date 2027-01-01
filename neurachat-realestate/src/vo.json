@@ -1,0 +1,113 @@
+{
+ "total": 58.817,
+ "lines": [
+  {
+   "scene": "hook",
+   "start": 0.45,
+   "dur": 2.532,
+   "text": "Ads pe paisa lag raha hai. Leads aa rahi hain."
+  },
+  {
+   "scene": "hook",
+   "start": 3.142,
+   "dur": 1.698,
+   "text": "Par deals… close nahi ho rahi."
+  },
+  {
+   "scene": "flood",
+   "start": 5.26,
+   "dur": 3.957,
+   "text": "Har din pachaas nayi leads. Sales team sabko call bhi nahi kar paati."
+  },
+  {
+   "scene": "late",
+   "start": 9.636,
+   "dur": 2.335,
+   "text": "Lead ne raat gyaarah baje price poocha."
+  },
+  {
+   "scene": "late",
+   "start": 12.131,
+   "dur": 2.051,
+   "text": "Reply aaya… agle din dopahar ko."
+  },
+  {
+   "scene": "late",
+   "start": 14.342,
+   "dur": 2.878,
+   "text": "Tab tak, woh teen aur builders se baat kar chuka tha."
+  },
+  {
+   "scene": "visits",
+   "start": 17.641,
+   "dur": 3.306,
+   "text": "Aur jo site visit book hoti hai… aadhe log aate hi nahi."
+  },
+  {
+   "scene": "switch",
+   "start": 21.367,
+   "dur": 2.215,
+   "text": "Ab yahi business… Neura Chat ke saath."
+  },
+  {
+   "scene": "instant",
+   "start": 24.002,
+   "dur": 5.256,
+   "text": "Lead aate hi, AI turant WhatsApp pe reply karta hai. Brochure, price, floor plan, sab."
+  },
+  {
+   "scene": "instant",
+   "start": 29.418,
+   "dur": 3.945,
+   "text": "Budget aur BHK poochh ke, serious buyer ko alag kar deta hai."
+  },
+  {
+   "scene": "visit",
+   "start": 33.783,
+   "dur": 2.233,
+   "text": "Site visit book, location bhi share."
+  },
+  {
+   "scene": "visit",
+   "start": 36.176,
+   "dur": 2.964,
+   "text": "Ek din pehle reminder. Ek ghante pehle, ek aur."
+  },
+  {
+   "scene": "nurture",
+   "start": 39.56,
+   "dur": 3.441,
+   "text": "Aur jo abhi ready nahi hai? Usse har hafte naya update, apne aap."
+  },
+  {
+   "scene": "crm",
+   "start": 43.421,
+   "dur": 1.958,
+   "text": "Har lead ka stage, ek board pe."
+  },
+  {
+   "scene": "result",
+   "start": 45.799,
+   "dur": 3.724,
+   "text": "Team sirf hot leads pe kaam karti hai. Site visits badhti hain."
+  },
+  {
+   "scene": "payoff",
+   "start": 49.943,
+   "dur": 1.347,
+   "text": "Aap deals close karo."
+  },
+  {
+   "scene": "payoff",
+   "start": 51.45,
+   "dur": 1.951,
+   "text": "Follow-ups… Neura Chat sambhalega."
+  },
+  {
+   "scene": "end",
+   "start": 53.821,
+   "dur": 3.396,
+   "text": "Neura Chat. Comment karo “PROPERTY”, link DM mein milega."
+  }
+ ]
+}

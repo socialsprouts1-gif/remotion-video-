@@ -1,0 +1,112 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:'ID';src:url(assets/InterDisplay-Black.otf);font-weight:900}
+@font-face{font-family:'ID';src:url(assets/InterDisplay-ExtraBold.otf);font-weight:800}
+@font-face{font-family:'I';src:url(assets/Inter-Bold.otf);font-weight:700}
+@font-face{font-family:'I';src:url(assets/Inter-SemiBold.otf);font-weight:600}
+@font-face{font-family:'I';src:url(assets/Inter-Medium.otf);font-weight:500}
+@font-face{font-family:'S';src:url(assets/InstrumentSerif.ttf)}
+:root{--lime:#B7EB1F;--lime2:#D4FF4F;--wa:#25D366;--ink:#060708;--line:rgba(255,255,255,.1);--muted:#80858F;--blue:#0A84C6}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1350px;background:var(--ink);font-family:'I';color:#fff;overflow:hidden;position:relative}
+.bg1{position:absolute;width:1000px;height:1000px;border-radius:50%;background:radial-gradient(circle,rgba(183,235,31,.15),transparent 60%);left:-300px;top:380px}
+.bg2{position:absolute;width:800px;height:800px;border-radius:50%;background:radial-gradient(circle,rgba(37,211,102,.08),transparent 60%);right:-360px;top:-300px}
+.frame{position:absolute;inset:28px;border:1px solid var(--line);border-radius:36px}
+.top{position:absolute;left:76px;right:76px;top:72px;display:flex;align-items:center;gap:14px}
+.top img{width:54px;height:54px;border-radius:14px;border:1px solid var(--line)}
+.brand{font-family:'ID';font-weight:800;font-size:27px}
+.top .r{margin-left:auto;font-weight:600;font-size:16px;letter-spacing:3.5px;color:var(--muted)}
+h1{position:absolute;left:76px;top:168px;font-family:'S';font-weight:400;font-size:96px;line-height:.98;letter-spacing:-1.5px;color:#F4F5F7}
+h1 em{color:var(--lime2)}
+/* phone */
+.phone{position:absolute;left:70px;top:392px;width:470px;height:770px;border-radius:62px;background:linear-gradient(160deg,#34373E,#15161A);padding:12px;box-shadow:0 50px 100px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.1),0 0 120px rgba(183,235,31,.12)}
+.scr{width:100%;height:100%;border-radius:51px;overflow:hidden;position:relative;background:#EFE7DE}
+.scr::before{content:'';position:absolute;inset:0;opacity:.35;background-image:radial-gradient(#d8cdbf 1.2px,transparent 1.3px);background-size:18px 18px}
+.notch{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:120px;height:32px;border-radius:16px;background:#000;z-index:3}
+.wah{position:relative;z-index:2;height:118px;background:#F7F7F7;border-bottom:1px solid #E2E2E2;display:flex;align-items:flex-end;gap:12px;padding:0 20px 14px}
+.wah .bk{color:var(--blue);font-size:30px;line-height:1;margin-bottom:6px}
+.wah img{width:44px;height:44px;border-radius:22px}
+.wah .n{font-weight:700;font-size:19px;color:#111;display:flex;align-items:center;gap:6px}
+.wah .s{font-size:13px;color:#7A7A7A;margin-top:1px}
+.day{position:relative;z-index:2;margin:16px auto 0;width:max-content;padding:5px 12px;border-radius:8px;background:#fff;color:#666;font-size:13px;font-weight:600;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.wrap{position:relative;z-index:2;margin:14px 18px 0 18px}
+.bub{background:#fff;border-radius:4px 18px 0 0;padding:6px 6px 0;box-shadow:0 1px 1.5px rgba(0,0,0,.12)}
+.img{height:178px;border-radius:12px;background:linear-gradient(135deg,#0E1208 0%,#1E2A0C 100%);position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:0 22px}
+.img::after{content:'';position:absolute;right:-50px;top:-50px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(212,255,79,.55),transparent 65%)}
+.img small{font-weight:700;font-size:13px;letter-spacing:3px;color:var(--lime2);position:relative;z-index:1}
+.img b{font-family:'ID';font-weight:900;font-size:46px;line-height:.95;letter-spacing:-1.5px;color:#fff;margin-top:6px;position:relative;z-index:1}
+.img b span{color:var(--lime2)}
+.txt{padding:12px 8px 4px;color:#111;font-size:17px;line-height:1.42}
+.txt .t{font-weight:700;font-size:18px}
+.ft{padding:2px 8px 0;font-size:13px;color:#8A8A8A;display:flex;justify-content:space-between;align-items:center;padding-bottom:8px}
+.btns{background:#fff;border-radius:0 0 18px 18px;box-shadow:0 1px 1.5px rgba(0,0,0,.12)}
+.btn{height:56px;border-top:1px solid #E9E9E9;display:flex;align-items:center;justify-content:center;gap:10px;color:var(--blue);font-weight:600;font-size:18px}
+.btn svg{width:20px;height:20px}
+.out{margin:12px 0 0 auto;width:max-content;background:#D9FDD3;border-radius:14px 4px 14px 14px;padding:9px 12px;color:#111;font-size:17px;box-shadow:0 1px 1.5px rgba(0,0,0,.12);display:flex;gap:10px;align-items:flex-end}.out span{font-size:12px;color:#7A8A77}.out b{color:#53BDEB}
+.stat{margin-top:34px;padding:22px 24px;border-radius:24px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.01));display:flex;align-items:center;gap:18px}.stat .n{font-family:'ID';font-weight:900;font-size:40px;letter-spacing:-1px;line-height:1}.stat .k{font-size:16px;color:var(--muted);margin-top:4px;font-weight:500}
+.tap{position:absolute;z-index:4;left:300px;top:742px;width:58px;height:58px;border-radius:50%;background:rgba(10,132,198,.18);border:2px solid rgba(10,132,198,.5)}
+.tap::after{content:'';position:absolute;inset:16px;border-radius:50%;background:rgba(10,132,198,.55)}
+/* labels pointing at buttons */
+.lbls{position:absolute;left:548px;top:830px;display:flex;flex-direction:column;gap:22px}
+.lb{display:flex;align-items:center;gap:12px;font-weight:600;font-size:19px;color:#E9EBEF}
+.lb i{display:block;width:34px;height:1px;background:rgba(255,255,255,.35)}
+.lb em{font-style:normal;color:var(--muted);font-weight:500}
+/* right column */
+.right{position:absolute;left:600px;top:420px;width:404px}
+.lbl{font-weight:600;font-size:18px;letter-spacing:3px;color:var(--muted)}
+.big{font-family:'ID';font-weight:900;font-size:124px;letter-spacing:-5px;line-height:1;margin-top:8px;background:linear-gradient(180deg,#E6FF7A 0%,#B7EB1F 70%,#8FC20F 100%);-webkit-background-clip:text;color:transparent}
+.for{font-family:'ID';font-weight:800;font-size:32px;letter-spacing:-.4px;margin-top:4px}
+.per{margin-top:18px;display:inline-flex;align-items:center;gap:10px;padding:11px 18px;border-radius:999px;border:1px solid rgba(183,235,31,.5);background:rgba(183,235,31,.08);font-weight:600;font-size:19px;color:var(--lime2)}
+.per i{width:7px;height:7px;border-radius:4px;background:var(--lime2);box-shadow:0 0 10px var(--lime2)}
+.hr{height:1px;background:var(--line);margin:34px 0 26px}
+.ben{display:flex;flex-direction:column;gap:16px}
+.b{display:flex;gap:14px;align-items:center;font-weight:600;font-size:20px;color:#F1F2F5}
+.b svg{flex-shrink:0}
+.cta{position:absolute;left:76px;right:76px;bottom:66px;display:flex;align-items:center;justify-content:space-between}
+.cta .t{font-family:'ID';font-weight:800;font-size:30px;letter-spacing:-.4px}
+.cta .t span{color:var(--lime2)}
+.cta .go{height:64px;padding:0 26px 0 12px;border-radius:999px;background:var(--lime);color:#0A0C05;display:flex;align-items:center;gap:12px;font-weight:700;font-size:21px}
+.cta .go i{width:42px;height:42px;border-radius:21px;background:#0A0C05;display:grid;place-items:center}
+</style></head>
+<body>
+<div class="bg1"></div><div class="bg2"></div><div class="frame"></div>
+<div class="top"><img src="assets/logo.png"><div class="brand">Neura Chat</div><div class="r">BULK WHATSAPP MARKETING</div></div>
+<h1>Messages with <em>buttons</em>,<br>sent to 1,000 customers.</h1>
+
+<div class="phone"><div class="scr">
+  <div class="notch"></div>
+  <div class="wah"><div class="bk">‹</div><img src="assets/logo.png"><div><div class="n">Your Brand <svg width="16" height="16" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#25D366"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="s">Business account</div></div></div>
+  <div class="day">Today</div>
+  <div class="wrap">
+    <div class="bub">
+      <div class="img"><small>THIS WEEKEND ONLY</small><b>Festive Sale<br><span>Flat 30% off</span></b></div>
+      <div class="txt"><div class="t">Hi Riya 👋</div>Our festive sale is live! Enjoy flat 30% off on everything, valid till Sunday.</div>
+      <div class="ft"><span>Reply STOP to opt out</span><span>11:02</span></div>
+    </div>
+    <div class="btns">
+      <div class="btn"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="#0A84C6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Shop now</div>
+      <div class="btn"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" fill="none" stroke="#0A84C6" stroke-width="2" stroke-linejoin="round"/></svg>Call us</div>
+      <div class="btn"><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-2" fill="none" stroke="#0A84C6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>View offers</div>
+    </div>
+    <div class="out">View offers<span>11:03 <b>✓✓</b></span></div>
+  </div>
+</div></div>
+
+<div class="right">
+  <div class="lbl">PRICE</div>
+  <div class="big">₹1,000</div>
+  <div class="for">for 1,000 messages</div>
+  <div class="per"><i></i>Just ₹1 per message</div>
+  <div class="hr"></div>
+  <div class="ben">
+    <div class="b"><svg width="26" height="26" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="#B7EB1F" stroke-width="1.8"/><circle cx="9" cy="10" r="1.6" fill="#B7EB1F"/><path d="M4 17l5-4 4 3 3-2 4 3" fill="none" stroke="#B7EB1F" stroke-width="1.8" stroke-linejoin="round"/></svg>Image + text + up to 3 buttons</div>
+    <div class="b"><svg width="26" height="26" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="#B7EB1F" stroke-width="1.8"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6" fill="none" stroke="#B7EB1F" stroke-width="1.8" stroke-linecap="round"/></svg>Each customer's name</div>
+    <div class="b"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" fill="none" stroke="#B7EB1F" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.5 12l2.5 2.5 4.5-5" fill="none" stroke="#B7EB1F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Official API, number safe</div>
+    <div class="b"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" fill="none" stroke="#B7EB1F" stroke-width="1.8" stroke-linecap="round"/></svg>Delivered &amp; read reports</div>
+  </div>
+  <div class="stat"><svg width="52" height="52" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#25D366"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div><div class="n">1,000 sent</div><div class="k">in a single click</div></div></div>
+</div>
+
+<div class="cta"><div class="t">DM <span>“BULK”</span> to get started</div><div class="go"><i><svg width="22" height="22" viewBox="0 0 24 24"><path d="M6.5 18.5l1-3.2a6.5 6.5 0 1 1 2.4 2.3z" fill="none" stroke="#25D366" stroke-width="2" stroke-linejoin="round"/></svg></i>WhatsApp us</div></div>
+</body></html>

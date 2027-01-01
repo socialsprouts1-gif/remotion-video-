@@ -1,0 +1,107 @@
+{
+ "total": 55.037,
+ "lines": [
+  {
+   "scene": "hook",
+   "start": 0.35,
+   "dur": 4.681,
+   "text": "Ek online store ko roz 100 se zyada *same* sawaal aate hain."
+  },
+  {
+   "scene": "hook",
+   "start": 5.131,
+   "dur": 2.788,
+   "text": "Aur owner har ek ka jawab *khud* deta hai."
+  },
+  {
+   "scene": "scene",
+   "start": 8.159,
+   "dur": 1.468,
+   "text": "\"Mera *order* kahan hai?\""
+  },
+  {
+   "scene": "scene",
+   "start": 9.727,
+   "dur": 1.667,
+   "text": "\"Ye *size* available hai?\""
+  },
+  {
+   "scene": "scene",
+   "start": 11.494,
+   "dur": 1.556,
+   "text": "\"*COD* milega kya?\""
+  },
+  {
+   "scene": "problem",
+   "start": 13.291,
+   "dur": 2.578,
+   "text": "Reply *late* hua, toh customer chala gaya."
+  },
+  {
+   "scene": "problem",
+   "start": 15.969,
+   "dur": 2.341,
+   "text": "Cart mein product chhoda, toh *sale* gayi."
+  },
+  {
+   "scene": "fix",
+   "start": 18.55,
+   "dur": 5.172,
+   "text": "Ab socho, ek *AI assistant* jo WhatsApp pe 24 ghante kaam kare."
+  },
+  {
+   "scene": "reply",
+   "start": 23.961,
+   "dur": 3.969,
+   "text": "Customer message karega, toh AI *turant* reply karega."
+  },
+  {
+   "scene": "order",
+   "start": 28.17,
+   "dur": 3.006,
+   "text": "Order ID se *live status* bata dega."
+  },
+  {
+   "scene": "product",
+   "start": 31.416,
+   "dur": 3.364,
+   "text": "Catalogue se price, size aur *stock* share karega."
+  },
+  {
+   "scene": "cart",
+   "start": 35.02,
+   "dur": 3.419,
+   "text": "Cart chhoda? Toh 1 ghante baad *reminder* bhejega."
+  },
+  {
+   "scene": "inbox",
+   "start": 38.679,
+   "dur": 2.832,
+   "text": "Aur har chat ek hi *inbox* mein save hogi."
+  },
+  {
+   "scene": "result",
+   "start": 41.75,
+   "dur": 2.805,
+   "text": "Owner ka kaam *kam*, aur reply *seconds* mein."
+  },
+  {
+   "scene": "cta",
+   "start": 44.796,
+   "dur": 2.439,
+   "text": "Ye pura system *banana* seekhna hai?"
+  },
+  {
+   "scene": "cta",
+   "start": 47.334,
+   "dur": 3.72,
+   "text": "Comment karo *AUTOMATION*, main workflow DM kar dunga."
+  },
+  {
+   "scene": "cta",
+   "start": 51.154,
+   "dur": 2.083,
+   "text": "Aur follow karo *Neural Talks* ko."
+  }
+ ]
+}
