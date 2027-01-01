@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef } from 'react'
 import { Icons } from '../lib/icons'
-import { moreServices } from '../site'
-import { gsap, scrollTo } from '../lib/smooth'
+import { moreServices, waLink } from '../site'
+import { gsap } from '../lib/smooth'
 import { SplitWords } from '../components/Reveal'
 import { micro } from '../demos/micro'
 
@@ -49,9 +49,9 @@ export default function MoreServices() {
                 <ul>
                   {s.points.map((p) => <li key={p}>{p}</li>)}
                 </ul>
-                <button className="link" onClick={() => scrollTo('#contact')} data-cursor="Book">
+                <a className="link" href={waLink(s.ask)} target="_blank" rel="noopener noreferrer" data-cursor="Chat">
                   Talk to us <Icons.ArrowRight size={15} />
-                </button>
+                </a>
               </div>
               <div className="bento__demo"><Demo /></div>
             </article>

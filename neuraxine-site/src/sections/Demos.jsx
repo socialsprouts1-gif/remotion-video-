@@ -1,8 +1,8 @@
 import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Check, ArrowRight } from 'lucide-react'
-import { services } from '../site'
+import { services, waLink } from '../site'
 import { SplitWords } from '../components/Reveal'
-import { gsap, scrollTo } from '../lib/smooth'
+import { gsap } from '../lib/smooth'
 import { getHealth } from '../lib/api'
 
 const demos = {
@@ -56,9 +56,9 @@ export default function Demos() {
                   <li key={p}><Check size={16} strokeWidth={2.5} />{p}</li>
                 ))}
               </ul>
-              <button className="link" onClick={() => scrollTo('#contact')} data-cursor="Book">
+              <a className="link" href={waLink(s.ask)} target="_blank" rel="noopener noreferrer" data-cursor="Chat">
                 Get this for my business <ArrowRight size={16} />
-              </button>
+              </a>
             </div>
             <div className="service__demo">
               <Suspense fallback={<div className="demo-loading">Loading demo…</div>}>

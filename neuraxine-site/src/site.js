@@ -70,6 +70,7 @@ export const journey = [
 export const services = [
   {
     id: 'whatsapp',
+    ask: "Hi Neuraxine, I'm interested in a WhatsApp AI agent. Can it reply to my customers and book appointments 24/7?",
     no: '01',
     name: 'WhatsApp AI Agents',
     line: 'A 24/7 assistant on the official WhatsApp Business API that replies, qualifies and books.',
@@ -78,6 +79,7 @@ export const services = [
   },
   {
     id: 'voice-calls',
+    ask: "Hi Neuraxine, I'm interested in AI voice calling. Can an AI agent answer and make calls for my business?",
     no: '02',
     name: 'AI Voice Calling Agents',
     line: 'An AI that picks up every call, calls new leads back in seconds and books appointments, in Hindi, English or Hinglish.',
@@ -86,6 +88,7 @@ export const services = [
   },
   {
     id: 'leads',
+    ask: "Hi Neuraxine, I'm interested in an AI lead-gen agent. Can you help me find and reach new clients?",
     no: '03',
     name: 'AI Lead-Gen Agents',
     line: 'An agent that finds businesses that match your ideal client, scores them and drafts the first message.',
@@ -94,6 +97,7 @@ export const services = [
   },
   {
     id: 'saas',
+    ask: 'Hi Neuraxine, I need a custom dashboard / software for my business. Can we discuss my requirements?',
     no: '04',
     name: 'Custom SaaS & Dashboards',
     line: 'When off-the-shelf tools don’t fit, we build the system around how you actually work.',
@@ -132,6 +136,7 @@ export const builds = [
 export const moreServices = [
   {
     id: 'workflow',
+    ask: 'Hi Neuraxine, I want to automate a workflow in my business. Can you build a custom automation for me?',
     icon: 'Workflow',
     name: 'Custom Workflow Automation',
     line: 'Workflows designed around how your business actually runs. Forms, sheets, CRM, email and payments, connected without manual work.',
@@ -141,6 +146,7 @@ export const moreServices = [
   },
   {
     id: 'chatbot',
+    ask: "Hi Neuraxine, I'm interested in an AI chatbot for my website. How does it work?",
     icon: 'MessagesSquare',
     name: 'Website AI Chatbot',
     line: 'Trained on your services, prices and FAQs. Captures the lead before the visitor leaves.',
@@ -149,6 +155,7 @@ export const moreServices = [
   },
   {
     id: 'docs',
+    ask: 'Hi Neuraxine, I want to automate invoice and document processing. Can you help?',
     icon: 'ScanText',
     name: 'Document & Invoice Processing',
     line: 'Reads invoices, bills and forms, pulls out the fields and files them where they belong.',
@@ -157,6 +164,7 @@ export const moreServices = [
   },
   {
     id: 'content',
+    ask: "Hi Neuraxine, I'm interested in content and social media automation. How can you help?",
     icon: 'CalendarDays',
     name: 'Content & Social Automation',
     line: 'A month of posts planned, written and scheduled from one brief, in your brand voice.',
@@ -165,6 +173,7 @@ export const moreServices = [
   },
   {
     id: 'crm',
+    ask: 'Hi Neuraxine, I want to automate my CRM and sales follow-ups. Can we talk?',
     icon: 'KanbanSquare',
     name: 'CRM & Sales Automation',
     line: 'Every lead gets followed up on time, so deals stop slipping through the cracks.',
@@ -173,6 +182,7 @@ export const moreServices = [
   },
   {
     id: 'dm',
+    ask: "Hi Neuraxine, I'm interested in Instagram DM automation. Can comments on my reels get auto replies?",
     icon: 'MessageCircleHeart',
     name: 'Instagram DM Automation',
     line: 'Someone comments a keyword on your reel, and the AI sends them the link, answers questions and collects their number.',
@@ -181,6 +191,7 @@ export const moreServices = [
   },
   {
     id: 'reviews',
+    ask: 'Hi Neuraxine, I want more Google reviews for my business. How does your review automation work?',
     icon: 'Star',
     name: 'Google Review Automation',
     line: 'Happy customers get a review request at the right moment, and every new review gets a reply in your tone.',
@@ -189,6 +200,7 @@ export const moreServices = [
   },
   {
     id: 'payments',
+    ask: "Hi Neuraxine, I'm interested in automatic payment reminders and collection. Can you set it up?",
     icon: 'IndianRupee',
     name: 'Payment Reminders & Collection',
     line: 'Invoices go out, polite reminders follow on WhatsApp, and the status updates itself the moment money arrives.',
@@ -197,6 +209,7 @@ export const moreServices = [
   },
   {
     id: 'reports',
+    ask: "Hi Neuraxine, I'm interested in AI reports and dashboards for my business. How does it work?",
     icon: 'BarChart3',
     name: 'AI Reports & Dashboards',
     line: 'Your sales, leads and ad numbers pulled together automatically, with a plain-language summary on WhatsApp every Monday.',
@@ -206,6 +219,7 @@ export const moreServices = [
   },
   {
     id: 'email',
+    ask: 'Hi Neuraxine, I want to automate my email inbox. Can you sort and draft replies automatically?',
     icon: 'Inbox',
     name: 'Email Inbox Automation',
     line: 'Incoming mail is sorted, tagged and drafted for you, so only the emails that need you reach you.',
@@ -214,6 +228,7 @@ export const moreServices = [
   },
   {
     id: 'web',
+    ask: "Hi Neuraxine, I'm interested in an AI-built website for my business. Can we discuss?",
     icon: 'LayoutTemplate',
     name: 'AI-Built Websites',
     line: 'Fast, premium websites and landing pages with chat, booking and tracking built in.',
@@ -242,3 +257,6 @@ export const faqs = [
   { q: 'Can it work with the tools I already use?', a: 'Usually, yes. If a tool has an API, a webhook or even a spreadsheet export, we can connect it. We’ll tell you in the audit if something can’t be done.' },
   { q: 'Do I own what you build?', a: 'Yes. Workflows, code and documentation are handed over to you. We can maintain it on a retainer, but you’re never locked in.' },
 ]
+
+// WhatsApp link with a pre-filled message
+export const waLink = (text) => `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text || site.whatsappMessage)}`
