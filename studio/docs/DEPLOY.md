@@ -82,6 +82,15 @@ The worker still has to run on Railway or another Docker host: AI edits, Quick T
 - **Large files** stay in 32 MB parts, so Supabase's free-plan limit of 50 MB per file doesn't apply.
 - The sidebar shows whether the worker is running (**Engine on/off**).
 
+## Free: run the engine on a Mac
+
+`mac/Start Engine.command` runs the worker on a Mac instead of a paid server, next to the site on Vercel. Double-click it to start; close the window to stop. Edits and exports only run while it's open and the Mac is awake.
+
+- It needs macOS 12 or newer and no admin password. Everything (Node, FFmpeg, the code, the caption model, `settings.txt` with the keys) goes into `~/Lumora`. Delete that folder to uninstall.
+- At each start it downloads the production branch if it changed, so the engine matches the site. That needs the repository to stay public, or the Mac keeps the version it has.
+- It checks the database, queue, storage and `APP_SECRET` first and says which setting is wrong. The port-6543 database address from Vercel is switched to 5432 automatically.
+- For other people to use the site at any hour, run the worker on an always-on server instead.
+
 ## Captions
 
 Captions are free and need no key. Claude can't listen to audio, so the worker runs an open speech-to-text model (Whisper) and Claude then fixes misheard words and writes Hindi as Hinglish. The Docker image includes the best model (`turbo`, about 2 GB RAM while it listens). Machines with less than about 4.5 GB RAM in total download a smaller, less accurate one instead; `SPEECH_MODEL=turbo`, `small` or `base` picks it yourself. If `ELEVENLABS_API_KEY` is set, ElevenLabs is used first.
