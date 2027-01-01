@@ -94,7 +94,6 @@ const SHAPES: { v: Aspect; w: number; h: number; label: string }[] = [
 export function AutoEditStudio() {
   const router = useRouter();
   const params = useSearchParams();
-  const status = useStatus();
   const { assets, loaded, load } = useAssets();
   const [step, setStep] = useState(params.get("assets") ? 1 : 0);
   const [videos, setVideos] = useState<string[]>(() => params.get("assets")?.split(",").filter(Boolean) ?? []);
@@ -104,8 +103,9 @@ export function AutoEditStudio() {
   const [reference, setReference] = useState<string | null>(null);
   const [music, setMusic] = useState<string | null>(null);
   const [aspect, setAspect] = useState<Aspect>("9:16");
-  const [duration, setDuration] = useState("30");
+  const [duration, setDuration] = useState("full");
   const [captions, setCaptions] = useState(true);
+  const [language, setLanguage] = useState<"" | "hi" | "en">("");
   const [more, setMore] = useState(false);
   const jobId = params.get("job");
   const [busy, setBusy] = useState(false);
@@ -124,6 +124,9 @@ export function AutoEditStudio() {
   const vids = useMemo(() => assets.filter((a) => a.kind === "VIDEO"), [assets]);
   const chosen = videos.map((id) => assets.find((a) => a.id === id)).filter((a): a is Asset => !!a);
   const total = chosen.reduce((s, a) => s + (a.durationSec ?? 0), 0);
+  // the video's own length is the default; only shorter lengths are offered
+  const lengths = ["full", ...["15", "30", "60", "90"].filter((d) => Number(d) < total - 1), "auto"];
+  const length = lengths.includes(duration) ? duration : "full";
   const poster = chosen.find((a) => a.poster)?.poster ?? null;
   const styles = [...BUILTIN_STYLES.map((s) => ({ id: s.id, s: s as StyleProfile, icon: ICONS[s.id] ?? Star, custom: null as string | null })), ...custom.map((c) => ({ id: `custom:${c.id}`, s: { ...c.profile, name: c.name }, icon: Star, custom: c.id }))];
   const style = styles.find((s) => s.id === styleId) ?? styles[0];
@@ -135,7 +138,7 @@ export function AutoEditStudio() {
     try {
       const r = await api<{ job: AiJob }>("/api/ai/auto-edit", {
         method: "POST",
-        body: { assetIds: videos, styleId, prompt, referenceAssetId: reference, musicAssetId: music, aspect, targetDurationSec: duration === "auto" ? null : Number(duration), captions: captions && !!status?.captions },
+        body: { assetIds: videos, styleId, prompt, referenceAssetId: reference, musicAssetId: music, aspect, targetDurationSec: length === "auto" ? null : length === "full" ? total || null : Number(length), captions, language },
       });
       router.replace(`/auto-edit?job=${r.job.id}`); // keeps the progress screen across refreshes
       router.refresh(); // credits in the sidebar
@@ -202,15 +205,22 @@ export function AutoEditStudio() {
             </div>
             <div className="panel p-5">
               <div className="mb-4 flex items-center gap-2 text-sm font-semibold"><Clock className="h-4 w-4 text-accent-soft" /> Length</div>
-              <div className="grid grid-cols-5 gap-2">
-                {["15", "30", "60", "90", "auto"].map((d) => (
-                  <button key={d} type="button" aria-pressed={duration === d} onClick={() => setDuration(d)} className={cn("rounded-xl border py-3 text-sm font-semibold tabular-nums transition", duration === d ? "border-accent bg-accent/10" : "border-white/[0.07] text-ink-200 hover:border-white/25")}>{d === "auto" ? "Auto" : `${d}s`}</button>
+              <div className="flex gap-2">
+                {lengths.map((d) => (
+                  <button key={d} type="button" aria-pressed={length === d} onClick={() => setDuration(d)} title={d === "full" ? "Keep the whole video" : d === "auto" ? "AI picks the best length" : `Shorten to ${d} seconds`} className={cn("flex-1 whitespace-nowrap rounded-xl border py-3 text-sm font-semibold tabular-nums transition", length === d ? "border-accent bg-accent/10" : "border-white/[0.07] text-ink-200 hover:border-white/25")}>{d === "full" ? (total ? `Full ${formatDuration(total)}` : "Full") : d === "auto" ? "AI picks" : `${d}s`}</button>
                 ))}
               </div>
-              <button type="button" role="switch" aria-checked={captions && !!status?.captions} disabled={!status?.captions} onClick={() => setCaptions((c) => !c)} title={status?.captions ? "Auto captions" : "Needs an ElevenLabs key"} className="mt-3 flex w-full items-center gap-3 rounded-xl border border-white/[0.07] px-3 py-2.5 text-sm disabled:opacity-60">
-                <Captions className="h-4 w-4 text-accent-soft" /> Captions {status && !status.captions ? <span className="text-xs text-ink-300">needs ElevenLabs key</span> : null}
-                <span className={cn("ml-auto flex h-5 w-9 items-center rounded-full p-0.5 transition", captions && status?.captions ? "justify-end bg-accent" : "bg-white/15")}><i className="h-4 w-4 rounded-full bg-white" /></span>
-              </button>
+              <div className="mt-3 flex items-center gap-2 rounded-xl border border-white/[0.07] px-3 py-2.5 text-sm">
+                <Captions className="h-4 w-4 text-accent-soft" /> Captions
+                {captions ? (
+                  <span role="group" aria-label="Spoken language" className="ml-auto flex rounded-lg bg-white/[0.05] p-0.5 text-xs">
+                    {([["", "Auto"], ["hi", "Hindi"], ["en", "English"]] as const).map(([v, l]) => (
+                      <button key={v} type="button" aria-pressed={language === v} onClick={() => setLanguage(v)} className={cn("rounded-md px-2 py-1 transition", language === v ? "bg-accent/25 text-white" : "text-ink-300 hover:text-white")}>{l}</button>
+                    ))}
+                  </span>
+                ) : null}
+                <button type="button" role="switch" aria-label="Captions" aria-checked={captions} onClick={() => setCaptions((c) => !c)} className={cn("flex h-5 w-9 shrink-0 items-center rounded-full p-0.5 transition", !captions && "ml-auto", captions ? "justify-end bg-accent" : "bg-white/15")}><i className="h-4 w-4 rounded-full bg-white" /></button>
+              </div>
             </div>
           </div>
 
@@ -279,6 +289,7 @@ function EditProgress({ job, onAgain, onStyleSaved }: { job: AiJob | undefined; 
   const out = (job?.output ?? {}) as AutoOutput;
   const doc = useProjectDoc(out.projectId);
   const [saved, setSaved] = useState(false);
+  const engine = useStatus()?.engine;
 
   if (job?.status === "SUCCEEDED" && out.projectId)
     return (
@@ -336,7 +347,7 @@ function EditProgress({ job, onAgain, onStyleSaved }: { job: AiJob | undefined; 
         </>
       ) : (
         <>
-          <p className="mt-6 text-sm text-ink-200" aria-live="polite">{job?.status === "QUEUED" ? "In line" : (out.stage ?? "Starting")}</p>
+          <p className="mt-6 text-sm text-ink-200" aria-live="polite">{job?.status === "QUEUED" ? (engine === false ? "Waiting for the render engine" : "In line") : (out.stage ?? "Starting")}</p>
           <div className="mt-6 grid grid-cols-4 gap-2">
             {STAGES.map((s, i) => {
               const done = i < active;

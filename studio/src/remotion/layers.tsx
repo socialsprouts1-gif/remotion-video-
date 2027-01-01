@@ -108,7 +108,9 @@ export const TextContent: React.FC<{ clip: ClipOf<"text">; motion: Motion; local
     letterSpacing: `${s.letterSpacing}em`,
     lineHeight: s.lineHeight,
     textTransform: s.textTransform,
-    WebkitTextStroke: s.strokeWidth > 0 && s.strokeColor ? `${s.strokeWidth}px ${s.strokeColor}` : undefined,
+    // the outline goes behind the letters (half of it is hidden, so double it); on top it swallows thin scripts like Hindi
+    WebkitTextStroke: s.strokeWidth > 0 && s.strokeColor ? `${s.strokeWidth * 2}px ${s.strokeColor}` : undefined,
+    paintOrder: "stroke fill",
     textShadow: shadows.length ? shadows.join(", ") : undefined,
     whiteSpace: "pre-wrap",
     wordBreak: "break-word",

@@ -13,13 +13,14 @@ import { db } from "../db";
 import { storage, scratchDir } from "../storage";
 import { analyzeFootage, type FootageAnalysis } from "../media/analyze";
 import { FFMPEG } from "../media/probe";
+import { transcribeLocally } from "../media/speech";
 import { createProject } from "../services/projects";
 import { refundCredits } from "../services/credits";
 import { llmConfigured, llmJson } from "./llm";
 import { providerFetch } from "./types";
 import { EDITING_PLAYBOOK, STYLE_PROFILE_GUIDE } from "../../lib/ai/playbooks";
 import { BUILTIN_STYLES, StyleProfile, builtinStyle } from "../../lib/ai/edit-styles";
-import { EditPlan, basicEditPlan, buildEditDoc, type SourceInfo } from "../../lib/ai/auto-edit";
+import { EditPlan, basicEditPlan, buildEditDoc, isFullLength, type SourceInfo } from "../../lib/ai/auto-edit";
 import { wordsFromTranscript, type Word } from "../../lib/ai/captions";
 import { nanoid } from "../../lib/id";
 
@@ -32,8 +33,10 @@ export const AutoEditInput = z.object({
   referenceAssetId: z.string().nullable().optional(),
   musicAssetId: z.string().nullable().optional(),
   aspect: z.enum(["16:9", "9:16", "1:1", "4:5"]).default("9:16"),
-  targetDurationSec: z.number().min(3).max(600).nullable().optional(),
+  targetDurationSec: z.number().min(0.5).max(4 * 3600).nullable().optional(),
   captions: z.boolean().default(true),
+  /** spoken language for captions; "" = detect it */
+  language: z.enum(["", "hi", "en"]).default(""),
 });
 export type AutoEditInput = z.infer<typeof AutoEditInput>;
 
@@ -51,16 +54,27 @@ async function resolveStyle(ownerId: string, styleId: string): Promise<StyleProf
   return builtinStyle(styleId) ?? BUILTIN_STYLES[1];
 }
 
-/** Speech-to-text on a local file with ElevenLabs Scribe (word timestamps). Returns null when unavailable. */
-async function transcribe(file: string, workDir: string): Promise<Word[] | null> {
-  if (!process.env.ELEVENLABS_API_KEY) return null;
+/** Speech-to-text with ElevenLabs Scribe (only used when its key is set; captions are built in otherwise). */
+async function transcribeElevenLabs(key: string, file: string, workDir: string): Promise<Word[]> {
   const audio = path.join(workDir, `audio-${nanoid()}.mp3`);
   await run(FFMPEG, ["-v", "error", "-y", "-i", file, "-vn", "-ac", "1", "-ar", "16000", "-b:a", "48k", audio], { timeout: 10 * 60_000 });
   const form = new FormData();
   form.append("model_id", process.env.ELEVENLABS_STT_MODEL || "scribe_v1");
   form.append("file", new Blob([await fs.readFile(audio)]), "audio.mp3");
-  const res = await providerFetch("https://api.elevenlabs.io/v1/speech-to-text", { method: "POST", headers: { "xi-api-key": process.env.ELEVENLABS_API_KEY }, body: form, timeoutMs: 15 * 60_000 });
+  const res = await providerFetch("https://api.elevenlabs.io/v1/speech-to-text", { method: "POST", headers: { "xi-api-key": key }, body: form, timeoutMs: 15 * 60_000 });
   return wordsFromTranscript(await res.json());
+}
+
+async function transcribe(file: string, workDir: string, language: string, onProgress: (p: number) => void): Promise<Word[]> {
+  const key = process.env.ELEVENLABS_API_KEY;
+  if (key) {
+    try {
+      return await transcribeElevenLabs(key, file, workDir);
+    } catch (e) {
+      console.warn(`[auto-edit] ElevenLabs failed, using built-in captions: ${(e as Error).message}`);
+    }
+  }
+  return transcribeLocally(file, workDir, language, onProgress);
 }
 
 function analysisSummary(a: FootageAnalysis, words?: Word[] | null) {
@@ -97,6 +111,7 @@ OUTPUT — return ONLY JSON:
 Rules:
 - start/end must be inside each source's duration; prefer boundaries at shot changes, silences or word boundaries (use transcript timestamps; never cut inside a word).
 - Total timeline length (sum of (end-start)/speed) must match the target duration within ±10% when one is given.
+- When keepFullLength is true the user wants the video at its own length: the segments must cover each source completely, in order, without gaps, at speed 1 (this overrides removeSilences). Edit with cuts, zooms, titles and the look instead of removing footage.
 - Don't add titles that repeat what's being said; captions are added automatically from the transcript when the style uses them.
 - Use only fonts: Inter, Space Grotesk, Montserrat, Poppins, Manrope, Syne, Bebas Neue, Oswald, Anton, Unbounded, Playfair Display, DM Serif Display, Cormorant Garamond, JetBrains Mono, Caveat.`;
 
@@ -124,12 +139,13 @@ export async function runAutoEdit(jobId: string) {
       const an = await analyzeFootage(local.path, { workDir: path.join(work, `src${i}`), maxFrames: llmConfigured() ? framesPer : 0 });
       let words: Word[] | null = null;
       if (input.captions && style.captions !== "none" && an.hasAudio) {
-        await setStage(jobId, `Transcribing speech ${i + 1}/${ordered.length}`, 0.08 + (0.35 * i) / ordered.length);
+        await setStage(jobId, `Writing captions ${i + 1}/${ordered.length}`, 0.08 + (0.35 * i) / ordered.length);
         try {
-          words = await transcribe(local.path, work);
-          if (!words) notes.push("Captions skipped: add ELEVENLABS_API_KEY for automatic transcription.");
+          const from = 0.08 + (0.35 * i) / ordered.length;
+          words = await transcribe(local.path, work, input.language, (p) => void db.aiJob.updateMany({ where: { id: jobId, status: "RUNNING" }, data: { progress: from + (p * 0.25) / ordered.length } }).catch(() => undefined));
+          if (!words.length) notes.push("No speech was found, so there are no captions.");
         } catch (e) {
-          notes.push(`Transcription failed: ${(e as Error).message.slice(0, 120)}`);
+          notes.push(`Captions failed: ${(e as Error).message.slice(0, 120)}`);
         }
       }
       analyses.push(an);
@@ -173,6 +189,7 @@ export async function runAutoEdit(jobId: string) {
             userBrief: input.prompt || "(no extra instructions — follow the style)",
             style,
             targetDurationSec: input.targetDurationSec ?? null,
+            keepFullLength: isFullLength(sources, input.targetDurationSec),
             aspectRatio: input.aspect,
             music: music ? { durationSec: music.durationSec, beatsSec: music.beats.slice(0, 400) } : null,
             sources: analyses.map((a, i) => ({ index: i, name: sources[i].name, ...analysisSummary(a, sources[i].words) })),

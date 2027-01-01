@@ -1,3 +1,4 @@
+import { builtin } from "./providers/builtin";
 import { elevenlabs } from "./providers/elevenlabs";
 import { fal } from "./providers/fal";
 import { mock } from "./providers/mock";
@@ -9,7 +10,7 @@ import type { Capability, ModelSpec, ProviderAdapter } from "./types";
  * Runway, Luma, Google Veo and OpenAI are listed as planned so the UI can show them as
  * "integration not built yet" rather than pretending they work.
  */
-export const PROVIDERS: ProviderAdapter[] = [fal, replicate, elevenlabs, mock];
+export const PROVIDERS: ProviderAdapter[] = [fal, replicate, elevenlabs, builtin, mock];
 
 export const PLANNED_PROVIDERS = [
   { id: "runway", name: "Runway", envKeys: ["RUNWAYML_API_SECRET"], capabilities: ["image-to-video", "video-to-video"] },

@@ -174,7 +174,10 @@ export function buildEditDoc(opts: { plan: EditPlan; style: StyleProfile; source
     let segStart = 0;
     plan.segments.forEach((s, i) => {
       const src = sources[s.source];
-      const words = (src.words ?? []).filter((w) => w.start >= s.start && w.end <= s.end + 0.05);
+      // a word cut in two belongs to the shot that holds its middle, so no word goes missing
+      const words = (src.words ?? [])
+        .filter((w) => (w.start + w.end) / 2 >= s.start && (w.start + w.end) / 2 < s.end)
+        .map((w) => ({ ...w, start: Math.max(w.start, s.start), end: Math.min(w.end, s.end) }));
       if (words.length) {
         const capStyle =
           style.captions === "clean"
@@ -220,16 +223,23 @@ export function buildEditDoc(opts: { plan: EditPlan; style: StyleProfile; source
   return ProjectDoc.parse(doc);
 }
 
+/** Did the user ask to keep the whole video? */
+export function isFullLength(sources: { durationSec: number }[], targetDurationSec: number | null | undefined) {
+  return !!targetDurationSec && targetDurationSec >= sources.reduce((n, s) => n + s.durationSec, 0) - 0.25;
+}
+
 /**
  * BASIC AUTO EDITOR (no AI): removes silences, splits at shot changes into
  * style-length pieces, keeps footage in order until the target duration.
  */
 export function basicEditPlan(sources: SourceInfo[], style: StyleProfile, targetDurationSec: number | null): EditPlan {
   const pieces: EditPlan["segments"] = [];
+  // the user asked for the video's own length: keep the pauses too
+  const whole = isFullLength(sources, targetDurationSec);
   sources.forEach((src, si) => {
     // non-silent ranges
     let ranges: { start: number; end: number }[] = [{ start: 0, end: src.durationSec }];
-    if (style.removeSilences && src.silences.length) {
+    if (style.removeSilences && !whole && src.silences.length) {
       ranges = [];
       let t = 0;
       for (const s of src.silences) {
@@ -283,5 +293,5 @@ export function basicEditPlan(sources: SourceInfo[], style: StyleProfile, target
   }
   const zoomFor = (i: number) => (style.zoom === "punch-in" ? (i % 3 === 1 ? "punch-in" : "none") : style.zoom === "slow-push" ? "slow-push" : style.zoom === "mixed" ? (["punch-in", "slow-push", "none"] as const)[i % 3] : "none");
   segs = segs.map((s, i) => ({ ...s, zoom: zoomFor(i), transition: style.transitions.length && i > 0 && i % 2 === 0 ? style.transitions[i % style.transitions.length] : null }));
-  return EditPlan.parse({ title: `${style.name} edit`, summary: "Basic auto edit (no AI): silences removed, cut at shot changes and paced to the style.", segments: segs.length ? segs : [{ source: 0, start: 0, end: Math.min(sources[0].durationSec, targetDurationSec ?? 15) }], titles: [], keepOriginalAudio: true });
+  return EditPlan.parse({ title: `${style.name} edit`, summary: `Basic auto edit (no AI): ${whole || !style.removeSilences ? "" : "silences removed, "}cut at shot changes and paced to the style.`, segments: segs.length ? segs : [{ source: 0, start: 0, end: Math.min(sources[0].durationSec, targetDurationSec ?? 15) }], titles: [], keepOriginalAudio: true });
 }
