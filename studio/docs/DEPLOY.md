@@ -82,6 +82,15 @@ The worker still has to run on Railway or another Docker host: AI edits, Quick T
 - **Large files** stay in 32 MB parts, so Supabase's free-plan limit of 50 MB per file doesn't apply.
 - The sidebar shows whether the worker is running (**Engine on/off**).
 
+## Forgot-password emails
+
+Set these on the **web** app (Vercel) and redeploy. Until then the "Forgot password?" page says that emails aren't set up.
+
+- `SMTP_USER`: the Gmail address that sends the emails.
+- `SMTP_PASS`: an app password from myaccount.google.com/apppasswords (needs 2-Step Verification), not the normal password.
+
+For another mail service also set `SMTP_HOST`, `SMTP_PORT` and `MAIL_FROM`. `APP_URL` must be the site's public address, because the link in the email uses it.
+
 ## Costs (rough)
 
 - Railway: web ~$5/month, worker ~$5–20/month depending on how much you render.
