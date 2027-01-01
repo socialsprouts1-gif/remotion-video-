@@ -3,6 +3,7 @@ import { initSmoothScroll, gsap, ScrollTrigger } from './lib/smooth'
 import { store } from './store'
 import Nav from './components/Nav'
 import NewYearBanner from './components/NewYearBanner'
+import NewYearCelebration from './components/NewYearCelebration'
 import Cursor from './components/Cursor'
 import WhatsAppFab from './components/WhatsAppFab'
 import Hero from './sections/Hero'
@@ -44,6 +45,7 @@ export default function App() {
       <Cursor />
       <ScrollProgress />
       <NewYearBanner />
+      <NewYearCelebration />
       <Nav />
       <WhatsAppFab show />
       <main className="is-loaded">
