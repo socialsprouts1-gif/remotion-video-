@@ -1,6 +1,6 @@
 import React from 'react';
 import {Img, staticFile} from 'remotion';
-import {C, clamp, ease, FONT, LINES, lerp, pop, pt} from './lib';
+import {C, charTime, clamp, ease, FONT, LINES, lerp, pop, pt} from './lib';
 
 /* ---------- generic ---------- */
 export const Abs: React.FC<{x: number; y: number; w?: number; children: React.ReactNode; style?: React.CSSProperties; center?: boolean}> = ({x, y, w, children, style, center}) => (
@@ -95,12 +95,11 @@ export const Captions: React.FC<{t: number; y?: number}> = ({t, y = 1560}) => {
   const line = LINES.find((l) => t >= l.start - 0.05 && t <= l.end + 0.25);
   if (!line) return null;
   const words = line.text.split(' ');
-  const total = line.text.length;
   let acc = 0;
   const ws = words.map((w) => {
-    const s = line.start + (acc / total) * (line.end - line.start);
+    const s = charTime(line, acc);
+    const e = charTime(line, acc + w.length);
     acc += w.length + 1;
-    const e = line.start + (acc / total) * (line.end - line.start);
     return {w, s, e};
   });
   // chunks: break after punctuation or every 3 words

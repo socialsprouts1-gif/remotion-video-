@@ -1,61 +1,263 @@
 {
- "duration": 84.75,
- "voice": false,
+ "duration": 80.7,
+ "voice": true,
  "lines": [
   {
    "text": "Clinic ho, property ka business ho, ya kapdon ki dukaan. Har business ka WhatsApp din bhar bajta rehta hai. Sabko reply kaun karega? Neura Chat.",
-   "start": 0.5,
-   "end": 9.591
+   "start": 0.61,
+   "end": 9.239,
+   "segs": [
+    {
+     "c": 0,
+     "s": 0.61,
+     "e": 1.13
+    },
+    {
+     "c": 11,
+     "s": 1.383,
+     "e": 3.604
+    },
+    {
+     "c": 57,
+     "s": 4.087,
+     "e": 6.619
+    },
+    {
+     "c": 108,
+     "s": 7.087,
+     "e": 8.175
+    },
+    {
+     "c": 133,
+     "s": 8.648,
+     "e": 9.239
+    }
+   ]
   },
   {
    "text": "Clinic? Patient WhatsApp par hi doctor ka slot book karta hai. Ek din pehle reminder khud chala jaata hai. No-show? Khatam.",
-   "start": 9.941,
-   "end": 17.577
+   "start": 9.696,
+   "end": 16.578,
+   "segs": [
+    {
+     "c": 0,
+     "s": 9.696,
+     "e": 10.028
+    },
+    {
+     "c": 8,
+     "s": 10.466,
+     "e": 12.663
+    },
+    {
+     "c": 63,
+     "s": 13.073,
+     "e": 15.08
+    },
+    {
+     "c": 107,
+     "s": 15.505,
+     "e": 15.957
+    },
+    {
+     "c": 116,
+     "s": 16.269,
+     "e": 16.578
+    }
+   ]
   },
   {
    "text": "Real estate? Ad se aayi har lead ko AI khud qualify karta hai: budget, location, aur kab lena hai. Hot lead ka site visit book, aur follow-up kabhi miss nahi hota.",
-   "start": 17.927,
-   "end": 29.2
+   "start": 17.087,
+   "end": 26.674,
+   "segs": [
+    {
+     "c": 0,
+     "s": 17.087,
+     "e": 17.686
+    },
+    {
+     "c": 13,
+     "s": 18.098,
+     "e": 20.823
+    },
+    {
+     "c": 63,
+     "s": 21.162,
+     "e": 23.085
+    },
+    {
+     "c": 99,
+     "s": 23.491,
+     "e": 26.674
+    }
+   ]
   },
   {
    "text": "Kapdon ki dukaan? Customer poochta hai, ye kurti M size mein hai? Bot turant photo, size, price aur payment link bhej deta hai.",
-   "start": 29.55,
-   "end": 37.914
+   "start": 27.168,
+   "end": 34.959,
+   "segs": [
+    {
+     "c": 0,
+     "s": 27.168,
+     "e": 27.873
+    },
+    {
+     "c": 18,
+     "s": 28.28,
+     "e": 30.849
+    },
+    {
+     "c": 66,
+     "s": 31.227,
+     "e": 34.959
+    }
+   ]
   },
   {
    "text": "Coaching, salon, gym, travel agency. Admission ho, booking ho, membership ho ya tour package. Har business ke liye ek hi jawab.",
-   "start": 38.264,
-   "end": 45.9
+   "start": 35.442,
+   "end": 43.356,
+   "segs": [
+    {
+     "c": 0,
+     "s": 35.442,
+     "e": 37.989
+    },
+    {
+     "c": 37,
+     "s": 38.389,
+     "e": 41.43
+    },
+    {
+     "c": 94,
+     "s": 41.783,
+     "e": 43.356
+    }
+   ]
   },
   {
    "text": "Koi mushkil sawaal? Chat seedha aapki team ke shared inbox mein, sahi insaan ke paas.",
-   "start": 46.25,
-   "end": 51.705
+   "start": 43.876,
+   "end": 48.559,
+   "segs": [
+    {
+     "c": 0,
+     "s": 43.876,
+     "e": 44.621
+    },
+    {
+     "c": 20,
+     "s": 44.997,
+     "e": 48.559
+    }
+   ]
   },
   {
    "text": "Offer bhejna hai? Ek click mein hazaaron customers ko, unke naam ke saath. Kitno ne padha, kitno ne kharida, sab live.",
-   "start": 52.055,
-   "end": 59.691
+   "start": 48.986,
+   "end": 56.435,
+   "segs": [
+    {
+     "c": 0,
+     "s": 48.986,
+     "e": 49.675
+    },
+    {
+     "c": 18,
+     "s": 50.053,
+     "e": 51.859
+    },
+    {
+     "c": 55,
+     "s": 52.135,
+     "e": 53.137
+    },
+    {
+     "c": 75,
+     "s": 53.53,
+     "e": 55.37
+    },
+    {
+     "c": 109,
+     "s": 55.62,
+     "e": 56.435
+    }
+   ]
   },
   {
    "text": "Shopify, Google Sheets, Zapier. Jo tools aap already use karte ho, sab connect ho jaate hain.",
-   "start": 60.041,
-   "end": 65.859
+   "start": 56.835,
+   "end": 62.322,
+   "segs": [
+    {
+     "c": 0,
+     "s": 56.835,
+     "e": 59.034
+    },
+    {
+     "c": 32,
+     "s": 59.303,
+     "e": 62.322
+    }
+   ]
   },
   {
    "text": "Aur aap ghar baithe poora business dekh sakte ho. Saari chats, saari leads, ek phone par.",
-   "start": 66.209,
-   "end": 72.027
+   "start": 62.741,
+   "end": 68.056,
+   "segs": [
+    {
+     "c": 0,
+     "s": 62.741,
+     "e": 65.051
+    },
+    {
+     "c": 50,
+     "s": 65.422,
+     "e": 68.056
+    }
+   ]
   },
   {
    "text": "Ye hai Neura Chat. AI chatbot, campaigns, CRM aur follow-ups. Har business ke liye, bina code ke.",
-   "start": 72.377,
-   "end": 78.559
+   "start": 68.465,
+   "end": 75.315,
+   "segs": [
+    {
+     "c": 0,
+     "s": 68.465,
+     "e": 69.618
+    },
+    {
+     "c": 19,
+     "s": 69.992,
+     "e": 73.183
+    },
+    {
+     "c": 62,
+     "s": 73.472,
+     "e": 75.315
+    }
+   ]
   },
   {
    "text": "Demo book karo, aaj hi. Link pinned comment mein hai.",
-   "start": 78.909,
-   "end": 82.545
+   "start": 75.718,
+   "end": 78.499,
+   "segs": [
+    {
+     "c": 0,
+     "s": 75.718,
+     "e": 76.989
+    },
+    {
+     "c": 24,
+     "s": 77.335,
+     "e": 78.499
+    }
+   ]
   }
  ]
 }

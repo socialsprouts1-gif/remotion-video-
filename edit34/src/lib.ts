@@ -53,7 +53,7 @@ export const pop = (t: number, a: number, k = 9) => {
   return 1 - Math.exp(-k * x * 0.9) * Math.cos(k * x * 1.15);
 };
 
-export type Line = {text: string; start: number; end: number};
+export type Line = {text: string; start: number; end: number; segs?: {c: number; s: number; e: number}[]};
 export const TL = timeline as {duration: number; voice: boolean; lines: Line[]};
 export const LINES = TL.lines;
 /** start of scene i (= its line start), and the start of the next scene */
@@ -67,15 +67,22 @@ export const sceneAt = (t: number) => {
 };
 
 /** global time of the moment the narrator reaches `word` (first match at/after `from`) in line i: uniform per character */
+/** time a character of a line is spoken: inside the real speech segment when the voice gave segments */
+export const charTime = (l: Line, idx: number) => {
+  const g = l.segs;
+  if (!g || !g.length) return l.start + (idx / l.text.length) * (l.end - l.start);
+  let k = 0;
+  while (k + 1 < g.length && idx >= g[k + 1].c) k++;
+  const c1 = k + 1 < g.length ? g[k + 1].c - 1 : l.text.length;
+  return g[k].s + clamp((idx - g[k].c) / Math.max(1, c1 - g[k].c), 0, 1) * (g[k].e - g[k].s);
+};
+
 export const wordAt = (i: number, word: string, nth = 0) => {
   const l = LINES[i];
-  const idx = (() => {
-    let p = -1;
-    for (let k = 0; k <= nth; k++) p = l.text.toLowerCase().indexOf(word.toLowerCase(), p + 1);
-    return p;
-  })();
-  if (idx < 0) return l.start;
-  return l.start + (idx / l.text.length) * (l.end - l.start);
+  let p = -1;
+  for (let k = 0; k <= nth; k++) p = l.text.toLowerCase().indexOf(word.toLowerCase(), p + 1);
+  if (p < 0) return l.start;
+  return charTime(l, p);
 };
 
 export const rnd = (s: number) => {

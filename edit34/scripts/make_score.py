@@ -168,12 +168,19 @@ L = TL["lines"]
 def S(i):
     return 0.0 if i == 0 else L[i]["start"] - 0.12
 def W(i, word, nth=0):
-    txt = L[i]["text"]; p = -1
+    l = L[i]; txt = l["text"]; p = -1
     for _ in range(nth + 1):
         p = txt.lower().find(word.lower(), p + 1)
     if p < 0:
-        return L[i]["start"]
-    return L[i]["start"] + p / len(txt) * (L[i]["end"] - L[i]["start"])
+        return l["start"]
+    g = l.get("segs") or []
+    if not g:
+        return l["start"] + p / len(txt) * (l["end"] - l["start"])
+    k = 0
+    while k + 1 < len(g) and p >= g[k + 1]["c"]:
+        k += 1
+    c1 = g[k + 1]["c"] - 1 if k + 1 < len(g) else len(txt)
+    return g[k]["s"] + min(1, max(0, (p - g[k]["c"]) / max(1, c1 - g[k]["c"]))) * (g[k]["e"] - g[k]["s"])
 
 beat_on = (W(0, "Neura"), S(9) + 0.2)  # drums + bass between these
 end_fade = DUR - 2.0

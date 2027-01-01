@@ -11,7 +11,8 @@ out = []
 if os.path.exists(real):
     spans = json.load(open(real))
     for txt, s in zip(lines, spans):
-        out.append({'text': txt, 'start': round(LEAD + s['start'], 3), 'end': round(LEAD + s['end'], 3)})
+        out.append({'text': txt, 'start': round(LEAD + s['start'], 3), 'end': round(LEAD + s['end'], 3),
+                    'segs': [{'c': g['c'], 's': round(LEAD + g['s'], 3), 'e': round(LEAD + g['e'], 3)} for g in s.get('segs', [])]})
 else:
     t = LEAD
     for txt in lines:

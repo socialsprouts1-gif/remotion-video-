@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, Audio, staticFile, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame} from 'remotion';
 import {ThreeCanvas} from '@remotion/three';
 import {C, FPS, H, S, sceneAt, TL, W, LINES} from './lib';
 import {shotAt} from './shots';
@@ -39,7 +39,11 @@ export const Reel: React.FC = () => {
       </AbsoluteFill>
       <Captions t={t} />
       <Audio src={staticFile('audio/score.wav')} />
-      {TL.voice && <Audio src={staticFile('audio/voice.mp3')} startFrom={0} />}
+      {TL.voice && (
+        <Sequence from={Math.round(0.5 * FPS)} layout="none">
+          <Audio src={staticFile('audio/voice.mp3')} />
+        </Sequence>
+      )}
     </AbsoluteFill>
   );
 };
