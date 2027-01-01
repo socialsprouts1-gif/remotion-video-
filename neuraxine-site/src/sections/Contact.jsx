@@ -101,7 +101,7 @@ export default function Contact() {
           <p className="muted">AI agents, voice calling, WhatsApp automation and custom workflows for growing businesses. Made in {site.country}.</p>
         </div>
         <div className="footer__row">
-          <span>© 2026 Neuraxine</span>
+          <span>© 2027 Neuraxine · <a href="/privacy-policy">Privacy Policy</a> · <a href="/terms">Terms</a></span>
           <button onClick={() => scrollTo(0, { duration: 3 })}>Back to top ↑</button>
         </div>
       </footer>
