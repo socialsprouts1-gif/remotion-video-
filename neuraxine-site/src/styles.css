@@ -820,7 +820,7 @@ button.cbtn:hover { transform: scale(1.07); }
 .mail-draft { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--fg-2); opacity: 0; transition: opacity .4s; }
 .mail-draft.is-in { opacity: 1; }
 
-/* New Year banner */
+/* New Year banner (auto-removed after 3 Jan 2027) */
 .ny-banner { position: fixed; top: 0; left: 0; right: 0; z-index: 61; height: 40px; display: flex; align-items: center; justify-content: center; gap: 14px; padding: 0 48px;
   color: #0a0f00; font-size: 14px; background: linear-gradient(90deg, #b9f227, #e1f5a8 25%, #b9f227 50%, #e1f5a8 75%, #b9f227); background-size: 200% 100%; animation: ny-shine 6s linear infinite; }
 @keyframes ny-shine { to { background-position: -200% 0 } }

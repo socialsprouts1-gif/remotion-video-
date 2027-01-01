@@ -2,8 +2,8 @@ import { useEffect, useState } from 'react'
 import { X, Sparkles, ArrowRight } from 'lucide-react'
 import { scrollTo } from '../lib/smooth'
 
-// Shown until the end of January 2027; a visitor can close it.
-const END = new Date('2027-02-01T00:00:00+05:30')
+// Shown until 3 Jan 2027, 9 PM IST (same as the celebration); a visitor can close it.
+const END = new Date('2027-01-03T21:00:00+05:30')
 const KEY = 'nx-ny-2027-closed'
 
 export default function NewYearBanner() {
