@@ -1,24 +1,24 @@
 "use client";
 import { useEffect } from "react";
 import { create } from "zustand";
-import { Bot, Captions, Cpu } from "lucide-react";
+import { Bot, Cpu } from "lucide-react";
 import { api } from "@/lib/api";
 import { cn } from "@/lib/cn";
 
-export interface AppStatus { engine: boolean; lastSeen: string | null; ai: boolean; captions: boolean; admin: boolean }
+export interface AppStatus { engine: boolean; lastSeen: string | null; ai: boolean; admin: boolean }
 const useStore = create<{ s: AppStatus | null; load(): void }>((set) => ({
   s: null,
   load: () => void api<AppStatus>("/api/status").then((s) => set({ s }), () => undefined),
 }));
 
-/** Live status, refreshed every minute while the tab is visible. */
+/** Live status, refreshed while the tab is visible (more often while the engine is off). */
 export function useStatus() {
   const { s, load } = useStore();
   useEffect(() => {
     if (!useStore.getState().s) load();
-    const t = setInterval(() => document.visibilityState === "visible" && load(), 60_000);
+    const t = setInterval(() => document.visibilityState === "visible" && load(), s?.engine === false ? 15_000 : 60_000);
     return () => clearInterval(t);
-  }, [load]);
+  }, [load, s?.engine]);
   return s;
 }
 
@@ -28,7 +28,6 @@ export function StatusLights({ className }: { className?: string }) {
   const items = [
     { icon: Cpu, name: "Engine", on: s.engine, off: "Render engine is off: edits and exports wait until it starts" },
     { icon: Bot, name: "AI", on: s.ai, off: "Claude isn't connected: edits use basic cuts" },
-    { icon: Captions, name: "Captions", on: s.captions, off: "Auto captions need an ElevenLabs key" },
   ];
   return (
     <div className={cn("flex gap-1.5", className)}>
@@ -53,7 +52,7 @@ export function EngineOff() {
     <div className="mb-5 flex items-center gap-3 rounded-xl border border-amber-400/25 bg-amber-400/[0.06] px-4 py-3 text-sm">
       <Cpu className="h-5 w-5 shrink-0 text-amber-300" />
       <div>
-        <b>Render engine is off.</b> <span className="text-ink-200">Your work is saved and starts when it&apos;s back.</span>
+        <b>Render engine is off.</b> <span className="text-ink-200">Edits and exports can&apos;t run until it&apos;s switched on. Anything you start is saved and begins by itself.</span>
         {s.admin ? <div className="mt-0.5 text-xs text-ink-300">Railway → your service → Deployments: it should say “Active”. Upload and the editor work without it.</div> : null}
       </div>
     </div>

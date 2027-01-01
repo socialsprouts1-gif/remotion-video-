@@ -58,7 +58,7 @@ S3_SECRET_ACCESS_KEY="<from Supabase>"
 
 ANTHROPIC_API_KEY="sk-ant-..."
 ANTHROPIC_MODEL="claude-sonnet-5-5"      # optional: cheaper than the default Opus
-ELEVENLABS_API_KEY=""                     # optional: captions / voiceover
+ELEVENLABS_API_KEY=""                     # optional: voiceover (captions are built in and free)
 FAL_KEY=""                                # optional: AI video & image generation
 ```
 
@@ -81,6 +81,19 @@ The worker still has to run on Railway or another Docker host: AI edits, Quick T
 - **Uploads** go to storage in parts and are ready to use at once (the browser and the file header supply size, length and poster). When the worker is running it adds the waveform and exact metadata.
 - **Large files** stay in 32 MB parts, so Supabase's free-plan limit of 50 MB per file doesn't apply.
 - The sidebar shows whether the worker is running (**Engine on/off**).
+
+## Captions
+
+Captions are free and need no key. Claude can't listen to audio, so the worker runs an open speech-to-text model (Whisper) and Claude then fixes misheard words and writes Hindi as Hinglish. The Docker image includes the best model (`turbo`, about 2 GB RAM while it listens). Machines with less than about 4.5 GB RAM in total download a smaller, less accurate one instead; `SPEECH_MODEL=turbo`, `small` or `base` picks it yourself. If `ELEVENLABS_API_KEY` is set, ElevenLabs is used first.
+
+## Forgot-password emails
+
+Set these on the **web** app (Vercel) and redeploy. Until then the "Forgot password?" page says that emails aren't set up.
+
+- `SMTP_USER`: the Gmail address that sends the emails.
+- `SMTP_PASS`: an app password from myaccount.google.com/apppasswords (needs 2-Step Verification), not the normal password.
+
+For another mail service also set `SMTP_HOST`, `SMTP_PORT` and `MAIL_FROM`. `APP_URL` must be the site's public address, because the link in the email uses it.
 
 ## Costs (rough)
 

@@ -68,6 +68,11 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
             <Field label="Password" hint={mode === "signup" ? "At least 8 characters." : undefined}>
               <input className="field" type="password" required minLength={mode === "signup" ? 8 : 1} value={password} onChange={(e) => setPassword(e.target.value)} autoComplete={mode === "signup" ? "new-password" : "current-password"} />
             </Field>
+            {mode === "login" ? (
+              <div className="-mt-1 text-right text-sm">
+                <Link className="text-accent-soft hover:underline" href="/forgot">Forgot password?</Link>
+              </div>
+            ) : null}
             {error ? <Notice tone="danger" title={error} /> : null}
             <Button variant="primary" size="lg" className="w-full" loading={loading} type="submit">
               {mode === "login" ? "Sign in" : "Create account"}

@@ -62,7 +62,7 @@ All secrets stay on the server. Nothing below is ever sent to the browser.
 | `ANTHROPIC_API_KEY` | – | Claude: AI Director, editing assistant, motion generator, script-to-video (`ANTHROPIC_MODEL` overrides the model) |
 | `FAL_KEY` | – | fal.ai: text/image-to-video, text-to-image, background removal, transcription |
 | `REPLICATE_API_TOKEN` | – | Replicate: text-to-image, text-to-video, music |
-| `ELEVENLABS_API_KEY` | – | ElevenLabs: voiceover (TTS), speech-to-text, sound effects |
+| `ELEVENLABS_API_KEY` | – | ElevenLabs: voiceover (TTS), sound effects, optional speech-to-text |
 | `FAL_MODEL_*`, `REPLICATE_MODEL_*`, `ELEVENLABS_*_MODEL` | – | Override model ids (see `.env.example`) |
 | `ENABLE_MOCK_PROVIDER` | – | Dev only: a labelled mock provider that produces synthetic test media so the job pipeline can be exercised without paid keys. Ignored when `NODE_ENV=production` |
 | `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `STRIPE_PRICE_CREATOR`, `STRIPE_PRICE_STUDIO` | – | Subscriptions. Webhook endpoint: `/api/billing/webhook` |

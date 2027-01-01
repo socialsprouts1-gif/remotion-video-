@@ -52,3 +52,35 @@ export function captionClips(words: Word[], opts: { fps: number; offsetFrames: n
     })
     .filter((c) => c.start >= opts.offsetFrames - 1);
 }
+
+/** One spoken passage from the built-in speech-to-text; `voiced` = the moments with an audible voice. */
+export interface SpokenLine { text: string; start: number; end: number; voiced: [number, number][] }
+
+/**
+ * Give each word a time: longer words take longer, and words only occupy the moments
+ * where there is a voice, so pauses keep the captions in sync.
+ */
+export function placeWords(lines: SpokenLine[]): Word[] {
+  return lines.flatMap((line) => {
+    const parts = line.text.trim().split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w));
+    if (!parts.length) return [];
+    const ranges = line.voiced.length ? line.voiced : ([[line.start, line.end]] as [number, number][]);
+    const weight = parts.map((w) => 1.5 + [...w.replace(/[^\p{L}\p{N}\p{M}]/gu, "")].length);
+    const perUnit = ranges.reduce((n, [a, b]) => n + b - a, 0) / weight.reduce((a, b) => a + b, 0);
+    /** seconds of voice → time in the video. At a pause, a word ends before it and the next starts after it. */
+    const at = (voice: number, edge: "start" | "end") => {
+      let left = voice;
+      for (const [a, b] of ranges) {
+        if (edge === "start" ? left < b - a - 0.01 : left <= b - a + 0.01) return a + Math.min(left, b - a);
+        left -= b - a;
+      }
+      return ranges[ranges.length - 1][1];
+    };
+    let done = 0;
+    return parts.map((text, i) => {
+      const start = at(done * perUnit, "start");
+      done += weight[i];
+      return { text, start, end: Math.max(start + 0.05, at(done * perUnit, "end")) };
+    });
+  });
+}

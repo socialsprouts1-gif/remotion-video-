@@ -7,5 +7,5 @@ import { llmConfigured } from "@/server/ai/llm";
 export const GET = route(async () => {
   const u = await requireUser();
   const engine = await engineStatus();
-  return json({ engine: engine.online, lastSeen: engine.lastSeen, ai: llmConfigured(), captions: !!process.env.ELEVENLABS_API_KEY, admin: u.role === "ADMIN" });
+  return json({ engine: engine.online, lastSeen: engine.lastSeen, ai: llmConfigured(), admin: u.role === "ADMIN" });
 });

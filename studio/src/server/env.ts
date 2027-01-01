@@ -9,6 +9,12 @@ export const env = {
   googleClientSecret: process.env.GOOGLE_CLIENT_SECRET ?? "",
   adminEmails: (process.env.ADMIN_EMAILS ?? "").split(",").map((s) => s.trim().toLowerCase()).filter(Boolean),
   mockProvider: process.env.ENABLE_MOCK_PROVIDER === "true" && process.env.NODE_ENV !== "production",
+  smtpHost: process.env.SMTP_HOST || "smtp.gmail.com",
+  smtpPort: Number(process.env.SMTP_PORT) || 465,
+  smtpUser: (process.env.SMTP_USER ?? "").trim(),
+  // Google shows app passwords in groups of four: accept them pasted with the spaces
+  smtpPass: (process.env.SMTP_PASS ?? "").replace(/\s+/g, ""),
+  mailFrom: process.env.MAIL_FROM || (process.env.SMTP_USER ?? "").trim(),
   stripeKey: process.env.STRIPE_SECRET_KEY ?? "",
 };
 

@@ -345,7 +345,7 @@ function CaptionsTab() {
         <Captions className="h-4 w-4 text-accent-soft" /> Auto captions with word-level highlight
       </div>
       {!models.length ? (
-        <Notice tone="warning" title="No speech-to-text provider connected">Add ELEVENLABS_API_KEY or FAL_KEY to transcribe speech. You can still type captions with the Text tools.</Notice>
+        <Notice tone="warning" title="No speech-to-text provider connected">You can still type captions with the Text tools.</Notice>
       ) : !target ? (
         <p className="text-xs text-ink-400">Add a video or audio clip with speech first.</p>
       ) : (
