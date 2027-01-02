@@ -150,7 +150,7 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
 /* ── journey ── */
 .journey { height: 600vh; }
 .journey__scrim { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(7,8,8,0.96) 0%, rgba(7,8,8,0.82) 30%, rgba(7,8,8,0) 52%); pointer-events: none; }
-.journey__head { position: absolute; top: 104px; left: var(--gutter); display: grid; gap: 12px; }
+.journey__head { position: absolute; top: calc(104px + var(--banner-h, 0px)); left: var(--gutter); display: grid; gap: 12px; }
 .journey__head .h2 { font-size: clamp(1.9rem, 3.2vw, 3.2rem); }
 .journey__card { position: absolute; left: var(--gutter); top: 54%; translate: 0 -46%; width: min(460px, 36vw); padding: 26px; border: 1px solid var(--line-strong); border-radius: var(--radius);
   background: rgba(14,16,17,0.94); box-shadow: 0 30px 80px -20px rgba(0,0,0,0.7); display: grid; }
@@ -500,7 +500,7 @@ input[type='range']::-moz-range-thumb { width: 14px; height: 14px; border-radius
   .hero__title { font-size: 13.4vw; }
   .hero__strip { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 16px 0 20px; }
   .journey__scrim { background: linear-gradient(0deg, rgba(7,8,8,0.97) 0%, rgba(7,8,8,0.88) 45%, rgba(7,8,8,0) 64%); }
-  .journey__head { top: 82px; }
+  .journey__head { top: calc(82px + var(--banner-h, 0px)); }
   .journey__head .h2 { font-size: 1.6rem; }
   .journey__card { top: auto; bottom: 10vh; translate: none; left: var(--gutter); right: var(--gutter); width: auto; padding: 18px; }
   .journey__card .muted { font-size: 14.5px; }

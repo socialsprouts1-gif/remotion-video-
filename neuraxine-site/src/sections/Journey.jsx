@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { journey } from '../site'
 import { ScrollTrigger } from '../lib/smooth'
-import { JOURNEY_TRAVEL } from '../store'
+import { store } from '../store'
 import BrandIcon from '../components/BrandIcon'
 
 const ease = [0.76, 0, 0.24, 1]
@@ -78,22 +78,29 @@ export default function Journey() {
 
   useLayoutEffect(() => {
     const n = journey.length
-    const st = ScrollTrigger.create({
-      trigger: ref.current,
-      start: 'top top',
-      end: 'bottom top',
-      onUpdate: (self) => {
-        const p = Math.min(1, self.progress / JOURNEY_TRAVEL)
-        setIndex(Math.min(n - 1, Math.floor(p * (n - 1) + 0.12)))
-        bar.current.style.transform = `scaleX(${p})`
-      },
-    })
-    return () => st.kill()
+    // Measure the section on every update (not once at load), so late-loading
+    // content above it can't throw the progress off. All steps finish while
+    // the section is still pinned.
+    const update = () => {
+      const el = ref.current
+      if (!el) return
+      const r = el.getBoundingClientRect()
+      const pinned = Math.max(1, el.offsetHeight - window.innerHeight)
+      const p = Math.min(1, Math.max(0, -r.top / (pinned * 0.92)))
+      store.journey = p
+      setIndex(Math.min(n - 1, Math.floor(p * (n - 1) + 0.15)))
+      bar.current.style.transform = `scaleX(${p})`
+    }
+    const st = ScrollTrigger.create({ trigger: ref.current, start: 'top bottom', end: 'bottom top', onUpdate: update, onRefresh: update })
+    window.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', update)
+    update()
+    return () => { st.kill(); window.removeEventListener('scroll', update); window.removeEventListener('resize', update) }
   }, [])
 
   const step = journey[index]
   return (
-    <section id="journey" className="journey">
+    <section id="journey" className="journey" ref={ref}>
       <div className="sticky">
         <div className="journey__scrim" aria-hidden="true" />
         <div className="journey__head">

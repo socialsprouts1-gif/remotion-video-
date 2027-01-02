@@ -38,6 +38,6 @@ export function updateScroll() {
   store.s = i + Math.min(1, Math.max(0, (y - t[i]) / Math.max(1, end - t[i])))
 }
 
-// Journey: share of the sticky part the packet uses to travel the whole path.
-export const JOURNEY_TRAVEL = 0.8
-export const journeyProgress = () => Math.min(1, Math.max(0, (store.s - 1) / JOURNEY_TRAVEL))
+// Journey progress 0..1, measured live by the Journey section (shared with the 3D path).
+store.journey = 0
+export const journeyProgress = () => store.journey
